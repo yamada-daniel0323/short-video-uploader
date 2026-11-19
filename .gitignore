@@ -1,0 +1,10 @@
+work/
+output/
+*.db
+token.json
+client_secret.json
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.env

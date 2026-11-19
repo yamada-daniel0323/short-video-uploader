@@ -1,0 +1,85 @@
+# YouTube Shorts 自動切り抜きパイプライン設定
+
+# 監視対象の再生リストID（複数可）
+playlists:
+  - PLJH5NfOl4cVk
+
+paths:
+  ffmpeg: ffmpeg            # ffmpeg 実行ファイル or bin ディレクトリのパス
+  work_dir: work            # 作業用一時ファイル
+  output_dir: output        # 完成動画の納品先フォルダ
+  db: db/pipeline.db
+  client_secret: client_secret.json   # Google OAuthクライアント
+  token: token.json
+  font_dir: fonts              # 字幕フォントのディレクトリ（任意）
+
+gemini:
+  model: gemini-3.5-flash-lite   # 公式: gemini-2.5-flash の後継(新規提供終了のため)。環境変数 GEMINI_API_KEY を使用
+  translate_model: gemini-3.5-flash   # 翻訳は品質重視で上位Flashを使用
+  max_clips_per_video: 3
+  min_clip_sec: 20
+  max_clip_sec: 150
+  hook_sec: 2.0
+
+whisper:
+  model_size: small
+  language: en            # 元動画の言語（字幕は日本語へ翻訳して焼き込み）
+  compute_type: int8
+  device: cpu               # CUDA(cublas)未導入環境向け。GPU利用時は cuda
+
+editor:
+  # 参考ショート風レイアウト: 黒背景 / 上部に縁取りタイトル / 中央に5:4クロップ動画 / 下部にCTA
+  font_name: "Keifont"             # 字幕（fonts/keifont.ttf）
+  title_font_name: "Keifont"       # タイトル・CTA
+  subtitle_font_size: 68
+  subtitle_max_chars: 14
+  subtitle_margin_v: 560             # 画面下端から字幕下端まで（動画下部に重なる位置）
+  title_font_size: 104
+  title_wrap: 10
+  title_margin_v: 290                # 画面上端からタイトル上端まで
+  cta_text: "チャンネル登録\\Nよろしくお願いします"
+  cta_enabled: false                 # 下部の固定コメント/CTA表示のオン/オフ
+  cta_font_size: 80
+  cta_wrap: 12
+  cta_margin_v: 1500                 # 画面上端から下部コメント上端まで
+  tail_pad_sec: 0.2                  # ループ向けに最後のセリフ終了直後でカット
+  loop_fade_sec: 0.03                # 冒頭・末尾の音声微小フェード（ループ時のプチノイズ防止）
+  loop_seamless: false               # [後半(hook〜end) + 前半(start〜hook)] で終わりと冒頭を繋ぐ無限ループ構成
+  hook_enabled: false                # loop_seamless=false 時、冒頭2秒フックを重複先出しするか
+  bgm_enabled: true                  # 関連BGMの自動ミックス
+  bgm_volume: 0.08                   # BGM音量比（話し声を邪魔しない控えめ音量）
+  zoom_enabled: false                # 動的ズームのオン/オフ（オフ時 zoom_pattern_count は無視）
+  video_y: 528                       # 動画(1080x864)の上端Y座標
+  silence_noise_db: -35
+  silence_min_sec: 0.5
+  silence_keep_sec: 0.15
+  fps: 30
+
+# テーマカラー（タイトル色/縁/CTA色/縁/強調語色/背景）。クリップごとに自動ローテーション
+palettes:
+  - { title: "#2979FF", title_outline: "#FFFFFF", cta: "#FFC107", cta_outline: "#7A4300", emphasis: "#FFEB3B", bg: "#000000" }
+  - { title: "#FFEB3B", title_outline: "#000000", cta: "#FF5252", cta_outline: "#FFFFFF", emphasis: "#4DD0E1", bg: "#0B0B14" }
+  - { title: "#FF4081", title_outline: "#FFFFFF", cta: "#69F0AE", cta_outline: "#00381F", emphasis: "#FFEB3B", bg: "#000000" }
+  - { title: "#FFFFFF", title_outline: "#D50000", cta: "#FFD740", cta_outline: "#3E2723", emphasis: "#FF8A65", bg: "#0A0A0A" }
+  - { title: "#00E5FF", title_outline: "#002B36", cta: "#FFFFFF", cta_outline: "#6A1B9A", emphasis: "#FFF176", bg: "#000000" }
+
+# ズームパターン数（editor.py の ZOOM_PATTERNS と一致させる）。クリップごとに自動ローテーション
+zoom_pattern_count: 4
+
+upload:
+  timezone: Asia/Tokyo
+  # 予約投稿のピーク時間帯（ローカル時刻）。1日あたり最大 max_uploads_per_day 枠を使う
+  post_windows: ["07:30", "12:15", "18:30", "20:30", "22:00"]
+  max_uploads_per_day: 5    # videos.insert=1,600ユニット × 5 = 8,000 (上限10,000内)
+  insert_cost_units: 1600
+  daily_quota_units: 10000
+  category_id: "24"
+  tags: ["Shorts", "切り抜き"]
+  credit_footer: "元動画: {source_url}\n※本動画は元動画の一部を編集して紹介するものです。"
+
+digest:
+  enabled: true
+  target_min_sec: 600
+  target_max_sec: 900
+  lookback_days: 7
+  publish_weekday: 6        # 0=月 ... 6=日
