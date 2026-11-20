@@ -120,7 +120,7 @@
 
 </details>
 
-## ⏳ 未編集（作成予定・候補）: 11 本
+## ⏳ 未編集（作成予定・候補）: 20 本
 
 | ID | 状態 | タイトル | 区間 | スコア | 元動画 |
 |---:|:---:|---|---|---:|---|
@@ -135,11 +135,23 @@
 | 28 | `planned` | エミネムが子供たちへ送った毒舌すぎるアドバイス | 148s〜185s | 92 | `x4cjvuk18vo` |
 | 29 | `planned` | エミネムがガチの生放送でぶっこんだヤバすぎる発言 | 280s〜315s | 95 | `x4cjvuk18vo` |
 | 31 | `planned` | 人気ラッパーがカメラの前で人生初の黒歴史をうっかり自白した話 | 943s〜963s | 96 | `UvJmjnngkG8` |
+| 32 | `candidate` | オバマ前大統領について本音を聞かれた男のまさかの返答 | 115s〜138s | 82 | `VrFjxiQgq_4` |
+| 33 | `planned` | 大物ラッパーの衝撃のイチャイチャ事情を暴露された話 | 141s〜175s | 90 | `VrFjxiQgq_4` |
+| 34 | `planned` | 人気絶頂のラッパーがカメラの前でまさかの癖を告白した話 | 238s〜279s | 88 | `VrFjxiQgq_4` |
+| 35 | `planned` | 真面目なインタビューで激昂した男が実は〇〇だった話 | 480s〜515s | 95 | `VrFjxiQgq_4` |
+| 36 | `candidate` | 奇才ラッパーが人生で本当に嫌いな人間をガチで語った話 | 733s〜763s | 85 | `VrFjxiQgq_4` |
+| 37 | `planned` | リルウェインがライブ前にまさかの〇〇を見ていた話 | 190s〜226s | 98 | `T_o6BmTb48A` |
+| 38 | `planned` | リルウェインが新曲を作るたびに〇〇してしまう理由 | 226s〜261s | 90 | `T_o6BmTb48A` |
+| 39 | `planned` | テリー・クルーズが下積み時代に〇〇だった話 | 0s〜34s | 92 | `r-Qrx-BMQSE` |
+| 40 | `planned` | 伝説のバーニーマックを〇〇で即決した話 | 435s〜470s | 95 | `r-Qrx-BMQSE` |
 
-## 🎧 収集済み元動画ソース一覧（[`1_ネタ倉庫/`]）: 11 本
+## 🎧 収集済み元動画ソース一覧（[`1_ネタ倉庫/`]）: 14 本
 
 | video_id | 状態 | 入手経路 | 元動画タイトル | 尺 |
 |---|---|---|---|---:|
+| `r-Qrx-BMQSE` | `analyzed` | `discover:news` | Terry Crews Went From Ice Cube’s Bodyguard To Hollywood Star I CLUB SHAY SHAY | 537s |
+| `T_o6BmTb48A` | `analyzed` | `discover:popular` | Lil Wayne Talks Tha Carter V and Memorizing His Own Song Lyrics for Performances | 306s |
+| `VrFjxiQgq_4` | `analyzed` | `discover:popular` | Tyler, The Creator Funny Moments | 828s |
 | `UvJmjnngkG8` | `analyzed` | `discover:news` | Rappers SHOCKED By Nardwuar | 1021s |
 | `x4cjvuk18vo` | `analyzed` | `discover:popular` | Eminem’s most savage moments | 364s |
 | `pgWrYL4fEp8` | `analyzed` | `discover:news` | The Moment Akademiks Realizes Drake Lost Against Kendrick Lamar | 417s |

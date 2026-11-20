@@ -35,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--publish", nargs="*", default=None, help="status で『3_公開済み(uploaded)』にするクリップIDまたはファイル名")
     ap.add_argument("--draft", nargs="*", default=None, help="status で『2_未投稿ストック(edited)』に戻すクリップIDまたはファイル名")
     ap.add_argument("--trash", nargs="*", default=None, help="status で『4_ボツ置き場(trashed)』にするクリップIDまたはファイル名")
+    ap.add_argument("--reason", type=str, default=None, help="status --trash 時に記録するボツ理由")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
@@ -80,8 +81,8 @@ def main(argv: list[str] | None = None) -> int:
                 ids = uploader.update_clip_publish_state(con, target, published=False, state="edited")
                 log.info("未投稿ストックに更新: %s → clip_ids=%s", target, ids)
             for target in (args.trash or []):
-                ids = uploader.update_clip_publish_state(con, target, published=False, state="trashed")
-                log.info("ボツ置き場に更新: %s → clip_ids=%s", target, ids)
+                ids = uploader.update_clip_publish_state(con, target, published=False, state="trashed", reason=args.reason)
+                log.info("ボツ置き場に更新: %s → clip_ids=%s (理由: %s)", target, ids, args.reason or "-")
             con.commit()
             ledger = uploader.export_video_ledger(cfg, con)
             log.info("フォルダ同期＆動画管理台帳を更新しました: %s", ledger)

@@ -493,6 +493,26 @@ def test_web_ui_payloads(tmp_path):
     assert len(sources) == 1 and sources[0]["clip_count"] == 2
 
 
+def test_trash_reason_storage_and_ledger(tmp_path):
+    db = tmp_path / "trash.db"
+    init_db(db)
+    ledger_md = tmp_path / "VIDEOS.md"
+    with connect(db) as con:
+        con.execute("INSERT INTO videos(video_id, playlist_id, title) VALUES ('v1', 'p1', '元動画')")
+        con.execute(
+            """INSERT INTO clips(video_id, start_sec, end_sec, hook_start, hook_end, title, headline, status)
+               VALUES ('v1', 0, 30, 0, 0, 'ボツテスト', '見出し', 'edited')"""
+        )
+        uploader.update_clip_publish_state(con, "1", state="trashed", reason="字幕・翻訳のズレ")
+        uploader.export_video_ledger(CFG, con, ledger_path=ledger_md)
+        text = ledger_md.read_text(encoding="utf-8")
+        assert "字幕・翻訳のズレ" in text
+        uploader.update_clip_publish_state(con, "1", state="edited")
+        r = con.execute("SELECT trash_reason FROM clips WHERE id=1").fetchone()
+        assert r["trash_reason"] is None
+
+
+
 
 
 

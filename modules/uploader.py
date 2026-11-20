@@ -523,6 +523,7 @@ def update_clip_publish_state(
     target: str,
     published: bool = True,
     state: str | None = None,
+    reason: str | None = None,
 ) -> list[int]:
     """clip_id またはファイル名（部分一致可）を指定して『公開(uploaded)』『下書き(edited)』『ボツ(trashed)』に更新する。"""
     t = target.strip()
@@ -544,9 +545,16 @@ def update_clip_publish_state(
                 (cid,),
             )
         elif new_st == "trashed":
-            con.execute("UPDATE clips SET status='trashed' WHERE id=?", (cid,))
+            clean_reason = (reason or "").strip() or None
+            con.execute(
+                "UPDATE clips SET status='trashed', trash_reason=COALESCE(?, trash_reason) WHERE id=?",
+                (clean_reason, cid),
+            )
         else:
-            con.execute("UPDATE clips SET status='edited', uploaded_at=NULL WHERE id=?", (cid,))
+            con.execute(
+                "UPDATE clips SET status='edited', uploaded_at=NULL, trash_reason=NULL WHERE id=?",
+                (cid,),
+            )
         updated.append(cid)
     return updated
 
@@ -561,7 +569,7 @@ def export_video_ledger(cfg: dict[str, Any], con: sqlite3.Connection, ledger_pat
                   c.title, c.title_sub, c.title_main, c.headline, c.bottom_comment, c.cta_text,
                   c.description, c.emphasis, c.output_path, c.youtube_id, c.publish_at, c.uploaded_at,
                   c.views, c.likes, c.comments, c.avg_view_sec, c.avg_view_pct,
-                  c.subscribers_gained, c.stats_updated_at
+                  c.subscribers_gained, c.stats_updated_at, c.trash_reason
            FROM clips c ORDER BY c.id ASC"""
     ).fetchall()
     videos_rows = con.execute(
@@ -671,11 +679,12 @@ def export_video_ledger(cfg: dict[str, Any], con: sqlite3.Connection, ledger_pat
             "",
             f"## 🗑️ ボツ置き場（[`4_ボツ置き場/`]）: {len(trashed_rows)} 本",
             "",
-            "| ID | ファイル名 | タイトル | 元動画 |",
-            "|---:|---|---|---|",
+            "| ID | ファイル名 | タイトル | ボツ理由 | 元動画 |",
+            "|---:|---|---|---|---|",
         ]
         for r in trashed_rows:
-            lines.append(f"| {r['id']} | `{_fname(r['output_path'])}` | {r['title']} | `{r['video_id']}` |")
+            reason = r["trash_reason"] or "-"
+            lines.append(f"| {r['id']} | `{_fname(r['output_path'])}` | {r['title']} | {reason} | `{r['video_id']}` |")
 
     if videos_rows:
         lines += [

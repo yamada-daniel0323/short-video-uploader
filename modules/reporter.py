@@ -377,6 +377,20 @@ def generate_report(
                 "",
             ]
 
+    trashed_rows = con.execute(
+        "SELECT id, title, trash_reason, video_id FROM clips WHERE status='trashed' ORDER BY id DESC"
+    ).fetchall()
+    if trashed_rows:
+        lines += [
+            "## 🗑️ ボツ動画とボツ理由（企画・編集の振り返り）",
+            "",
+            "| ID | タイトル | ボツ理由 | 元動画 |",
+            "|---:|---|---|---|",
+        ]
+        for tr in trashed_rows:
+            lines.append(f"| {tr['id']} | {tr['title']} | {tr['trash_reason'] or '理由未記録'} | `{tr['video_id']}` |")
+        lines.append("")
+
     report_file = out_path or resolve_path(cfg.get("paths", {}).get("report", "REPORT.md"))
     report_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return report_file

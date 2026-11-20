@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS clips (
     avg_view_pct REAL,
     subscribers_gained INTEGER NOT NULL DEFAULT 0,
     stats_updated_at TEXT,
+    trash_reason TEXT,
     created_at   TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS digests (
@@ -108,6 +109,8 @@ def init_db(path: Path) -> None:
             con.execute("ALTER TABLE clips ADD COLUMN subscribers_gained INTEGER NOT NULL DEFAULT 0")
         if "stats_updated_at" not in cols:
             con.execute("ALTER TABLE clips ADD COLUMN stats_updated_at TEXT")
+        if "trash_reason" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN trash_reason TEXT")
 
 
 @contextmanager

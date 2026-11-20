@@ -160,7 +160,7 @@ def build_clips_payload(cfg: dict[str, Any]) -> list[dict[str, Any]]:
                       title, headline, title_sub, title_main, bottom_comment, cta_text,
                       bgm_query, description, emphasis, output_path,
                       youtube_id, publish_at, uploaded_at,
-                      views, likes, comments, avg_view_sec, avg_view_pct, error
+                      views, likes, comments, avg_view_sec, avg_view_pct, error, trash_reason
                FROM clips ORDER BY id DESC"""
         ).fetchall()
     out: list[dict[str, Any]] = []
@@ -196,6 +196,7 @@ def build_clips_payload(cfg: dict[str, Any]) -> list[dict[str, Any]]:
                 "comments": int(r["comments"] or 0),
                 "avg_view_pct": r["avg_view_pct"],
                 "error": r["error"] or "",
+                "trash_reason": r["trash_reason"] or "",
             }
         )
     return out
@@ -347,6 +348,24 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
   <div id="stepContent"></div>
 </div>
+<div id="trashModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:90; align-items:center; justify-content:center;">
+  <div class="panel" style="max-width:460px; width:92%; margin:0;">
+    <h3 style="margin-top:0">🗑️ ボツ理由を記録（Clip #<span id="trashClipId"></span>）</h3>
+    <p id="trashClipTitle" style="font-size:13px; color:var(--muted); margin-top:0;"></p>
+    <div class="btn-row" style="margin-bottom:10px;">
+      <button onclick="pickTrashReason('内容が弱い・オチが薄い')">内容が弱い</button>
+      <button onclick="pickTrashReason('字幕・翻訳のズレ')">字幕・翻訳ミス</button>
+      <button onclick="pickTrashReason('冒頭フックが弱い')">フックが弱い</button>
+      <button onclick="pickTrashReason('映像・音声・画質が悪い')">映像/音声が悪い</button>
+      <button onclick="pickTrashReason('尺・テンポが悪い')">尺/テンポが悪い</button>
+    </div>
+    <input id="trashReasonInput" type="text" placeholder="その他の理由やメモを入力（任意）..." style="width:100%; margin-bottom:12px;" />
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button onclick="closeTrashModal()">キャンセル</button>
+      <button class="danger" onclick="confirmTrash()">🗑️ ボツ置き場へ移動</button>
+    </div>
+  </div>
+</div>
 <div id="toast" class="toast"></div>
 
 <script>
@@ -430,14 +449,38 @@ async function copyText(text, label) {
   toast(label + " をコピーしました");
 }
 
-async function setClipStatus(id, status) {
+async function setClipStatus(id, status, reason) {
   await api("/api/action/status", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ id, status }),
+    body: JSON.stringify({ id, status, reason }),
   });
   toast(`Clip #${id} を更新しました`);
   await refreshAll();
+}
+
+let TRASH_TARGET_ID = null;
+function openTrashModal(id, title) {
+  TRASH_TARGET_ID = id;
+  document.getElementById("trashClipId").textContent = id;
+  document.getElementById("trashClipTitle").textContent = title;
+  document.getElementById("trashReasonInput").value = "";
+  document.getElementById("trashModal").style.display = "flex";
+}
+function closeTrashModal() {
+  document.getElementById("trashModal").style.display = "none";
+  TRASH_TARGET_ID = null;
+}
+function pickTrashReason(text) {
+  const inp = document.getElementById("trashReasonInput");
+  inp.value = inp.value ? (inp.value + " / " + text) : text;
+}
+async function confirmTrash() {
+  if (TRASH_TARGET_ID === null) return;
+  const reason = document.getElementById("trashReasonInput").value.trim();
+  const id = TRASH_TARGET_ID;
+  closeTrashModal();
+  await setClipStatus(id, "trashed", reason);
 }
 
 async function runJob(job) {
@@ -563,7 +606,7 @@ function renderStep() {
               <button onclick='copyText(${JSON.stringify(c.copy_title)}, "タイトル")'>📋 タイトル</button>
               <button onclick='copyText(${JSON.stringify(c.copy_description)}, "概要欄")'>📋 概要欄</button>
               <button class="success" onclick="setClipStatus(${c.id}, 'uploaded')">✅ 公開済みにする</button>
-              <button class="danger" onclick="setClipStatus(${c.id}, 'trashed')">🗑️ ボツ</button>
+              <button class="danger" onclick='openTrashModal(${c.id}, ${JSON.stringify(c.title)})'>🗑️ ボツ</button>
             </div>
           </div>
         </div>
@@ -573,11 +616,11 @@ function renderStep() {
         <details>
           <summary>🗑️ 4_ボツ置き場 (${trashed.length} 本) を表示</summary>
           <table style="margin-top:10px;">
-            <thead><tr><th>ID</th><th>タイトル</th><th>ファイル</th><th>操作</th></tr></thead>
+            <thead><tr><th>ID</th><th>タイトル</th><th>ボツ理由</th><th>ファイル</th><th>操作</th></tr></thead>
             <tbody>${trashed.length ? trashed.map(c => `<tr>
-              <td>${c.id}</td><td>${esc(c.title)}</td><td>${esc(c.file_name)}</td>
+              <td>${c.id}</td><td>${esc(c.title)}</td><td>${esc(c.trash_reason || "-")}</td><td>${esc(c.file_name)}</td>
               <td><button onclick="setClipStatus(${c.id}, 'edited')">↩️ 未投稿へ戻す</button></td>
-            </tr>`).join("") : "<tr><td colspan='4'>ボツ置き場は空です</td></tr>"}</tbody>
+            </tr>`).join("") : "<tr><td colspan='5'>ボツ置き場は空です</td></tr>"}</tbody>
           </table>
         </details>
       </div>`;
@@ -775,7 +818,8 @@ def make_handler(cfg_ref: dict[str, Any]):
                         if st == "planned":
                             con.execute("UPDATE clips SET status='planned', error=NULL WHERE id=?", (cid,))
                         else:
-                            uploader.update_clip_publish_state(con, str(cid), state=st)
+                            reason = body.get("reason")
+                            uploader.update_clip_publish_state(con, str(cid), state=st, reason=reason)
                         con.commit()
                         uploader.export_video_ledger(cfg, con)
                     self._send_json({"ok": True, "id": cid, "status": st})
