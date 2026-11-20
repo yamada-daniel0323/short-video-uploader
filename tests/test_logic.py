@@ -470,6 +470,30 @@ def test_reporter_diagnosis_and_markdown(tmp_path):
         assert "深夜帯に公開（01時台" in text
 
 
+def test_web_ui_payloads(tmp_path):
+    from modules import web_ui
+
+    db = tmp_path / "ui.db"
+    init_db(db)
+    local_cfg = {**CFG, "paths": {**CFG["paths"], "db": str(db)}}
+    with connect(db) as con:
+        con.execute("INSERT INTO videos(video_id, playlist_id, title, duration) VALUES ('v1', 'discover:news', '元動画', 300)")
+        con.execute(
+            """INSERT INTO clips(video_id, start_sec, end_sec, hook_start, hook_end, title, headline, status, views)
+               VALUES ('v1', 0, 30, 0, 2, 'テスト動画', '見出し', 'edited', 0),
+                      ('v1', 35, 65, 35, 35, '公開済みテスト', '見出し2', 'uploaded', 1200)"""
+        )
+    ov = web_ui.build_overview_payload(local_cfg)
+    assert ov["counts"]["edited"] == 1
+    assert ov["counts"]["uploaded"] == 1
+    assert ov["totals"]["views"] == 1200
+    clips = web_ui.build_clips_payload(local_cfg)
+    assert len(clips) == 2 and clips[0]["copy_title"].endswith("#Shorts")
+    sources = web_ui.build_sources_payload(local_cfg)
+    assert len(sources) == 1 and sources[0]["clip_count"] == 2
+
+
+
 
 
 

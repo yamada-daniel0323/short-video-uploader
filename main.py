@@ -4,6 +4,7 @@
   python main.py run [--limit N]
   python main.py discover
   python main.py add --url <YouTube_URL_or_ID>
+  python main.py ui [--port 8765]
   python main.py init-db | auth | watch | analyze | edit | upload | stats | report | digest | status
   python main.py rank --plan <yaml_path>
   python main.py status [--publish <id_or_file> ...] [--draft <id_or_file> ...]
@@ -16,7 +17,7 @@ import sys
 from pathlib import Path
 
 from db.database import connect, init_db
-from modules import analyzer, digest, editor, reporter, uploader, watcher
+from modules import analyzer, digest, editor, reporter, uploader, watcher, web_ui
 from modules.config import load_settings, log, resolve_path
 
 
@@ -24,9 +25,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="YouTube Shorts 自動切り抜きパイプライン")
     ap.add_argument(
         "command",
-        choices=["init-db", "auth", "watch", "discover", "add", "analyze", "edit", "upload", "stats", "report", "digest", "rank", "status", "run"],
+        choices=["init-db", "ui", "auth", "watch", "discover", "add", "analyze", "edit", "upload", "stats", "report", "digest", "rank", "status", "run"],
     )
-    ap.add_argument("--limit", type=int, default=None, help="edit / run で処理する最大クリップ数")
+    ap.add_argument("--limit", type=int, default=None, help="edit / run / upload で処理する最大クリップ数")
+    ap.add_argument("--port", type=int, default=8765, help="ui サーバーのポート番号")
+    ap.add_argument("--no-browser", action="store_true", help="ui 起動時にブラウザを自動で開かない")
     ap.add_argument("--plan", type=str, default=None, help="rank で使用するランキング定義YAMLのパス")
     ap.add_argument("--url", type=str, default=None, help="add で追加するYouTube動画URLまたはvideo_id")
     ap.add_argument("--publish", nargs="*", default=None, help="status で『3_公開済み(uploaded)』にするクリップIDまたはファイル名")
@@ -42,6 +45,10 @@ def main(argv: list[str] | None = None) -> int:
     init_db(db_path)  # 冪等
     if args.command == "init-db":
         log.info("DB 初期化済み: %s", db_path)
+        return 0
+
+    if args.command == "ui":
+        web_ui.serve_ui(cfg, port=args.port, open_browser=not args.no_browser)
         return 0
 
     if args.command == "auth":
