@@ -239,47 +239,58 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <title>YouTube Shorts 自動切り抜きスタジオ</title>
 <style>
   :root {
-    --bg: #0f1117; --card: #181b24; --border: #262b38; --text: #eef1f7;
-    --muted: #98a2b3; --accent: #3b82f6; --green: #22c55e; --yellow: #eab308;
-    --red: #ef4444; --purple: #a855f7;
+    --bg: #0d1017; --card: #161a24; --border: #262c3d; --text: #eef1f7;
+    --muted: #94a3b8; --accent: #3b82f6; --green: #22c55e; --yellow: #eab308;
+    --red: #ef4444;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", sans-serif; background: var(--bg); color: var(--text); }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-bottom: 1px solid var(--border); background: #13161f; position: sticky; top: 0; z-index: 10; }
-  header h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
-  .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #1f2937; color: var(--muted); border: 1px solid var(--border); }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--border); background: #121620; position: sticky; top: 0; z-index: 20; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+  .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #1e293b; color: var(--muted); border: 1px solid var(--border); }
   .badge.ok { color: #86efac; border-color: #166534; background: #052e16; }
   .badge.warn { color: #fde047; border-color: #854d0e; background: #422006; }
-  .container { max-width: 1320px; margin: 0 auto; padding: 20px 24px 60px; }
-  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-  .stat-label { font-size: 12px; color: var(--muted); }
-  .stat-val { font-size: 24px; font-weight: 700; margin-top: 4px; }
-  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 20px 24px 64px; }
+
+  /* 3ステップ・フローナビ */
+  .flow-nav { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 10px; margin-bottom: 18px; }
+  .flow-step { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 14px 16px; text-align: left; cursor: pointer; transition: .15s; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
+  .flow-step:hover { border-color: #475569; background: #1c2230; }
+  .flow-step.active { border-color: var(--accent); background: #17233b; box-shadow: 0 0 0 1px rgba(59,130,246,.35); }
+  .step-num { font-size: 11px; font-weight: 700; color: #60a5fa; letter-spacing: .04em; }
+  .step-title { font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .step-sub { font-size: 12px; color: var(--muted); }
+  .flow-arrow { display: flex; align-items: center; justify-content: center; font-size: 20px; color: #475569; font-weight: 700; user-select: none; }
+  @media (max-width: 820px) { .flow-nav { grid-template-columns: 1fr; } .flow-arrow { display: none; } }
+
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+  .step-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-left: 4px solid var(--accent); padding-left: 14px; margin-bottom: 16px; }
+  .step-bar h2 { margin: 0; font-size: 18px; }
+  .step-bar p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  button { cursor: pointer; border: 1px solid var(--border); background: #232836; color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; transition: .15s; }
-  button:hover { background: #2f3649; }
-  button:disabled { opacity: .45; cursor: not-allowed; }
+  button { cursor: pointer; border: 1px solid var(--border); background: #232a3b; color: var(--text); padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; transition: .15s; }
+  button:hover { background: #2e374d; }
   button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   button.primary:hover { background: #2563eb; }
   button.success { background: #15803d; border-color: #166534; color: #fff; }
   button.danger { background: #991b1b; border-color: #7f1d1d; color: #fff; }
-  input[type=text] { background: #0d1017; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 13px; min-width: 280px; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
-  .tab { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 8px 14px; border-radius: 8px; }
-  .tab.active { background: #232836; border-color: var(--border); color: var(--text); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  input[type=text] { background: #0a0d14; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 13px; min-width: 260px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
   .clip-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-  .clip-card video { width: 100%; max-height: 420px; background: #000; }
+  .clip-card video { width: 100%; max-height: 410px; background: #000; }
   .clip-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .clip-title { font-size: 15px; font-weight: 700; line-height: 1.4; }
-  .meta-line { font-size: 12px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
-  .copy-box { background: #0d1017; border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 12px; color: #cbd5e1; max-height: 84px; overflow: auto; white-space: pre-wrap; }
+  .meta-line { font-size: 12px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; }
+  .copy-box { background: #0a0d14; border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 12px; color: #cbd5e1; max-height: 80px; overflow: auto; white-space: pre-wrap; }
+
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
   th { color: var(--muted); font-weight: 600; font-size: 12px; }
-  pre.logbox { background: #0a0c10; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; color: #cbd5e1; margin: 10px 0 0; white-space: pre-wrap; }
-  pre.mdbox { background: #0d1017; border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow: auto; max-height: 680px; }
+  pre.logbox { background: #080a0f; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12px; line-height: 1.5; max-height: 200px; overflow: auto; color: #cbd5e1; margin: 10px 0 0; white-space: pre-wrap; }
+  pre.mdbox { background: #0a0d14; border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow: auto; max-height: 640px; }
+  details summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: 4px 0; }
   a { color: #60a5fa; text-decoration: none; }
   a:hover { text-decoration: underline; }
   .toast { position: fixed; right: 20px; bottom: 20px; background: #1e293b; border: 1px solid var(--accent); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; }
@@ -289,56 +300,70 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <header>
   <h1>🎬 YouTube Shorts 自動切り抜きスタジオ <span id="authBadge" class="badge">確認中...</span></h1>
   <div class="btn-row">
+    <button class="primary" onclick="runJob('run')">🚀 全自動実行 (STEP 1→2)</button>
+    <button onclick="togglePanel('settingsDrawer')">⚙️ 設定</button>
+    <button onclick="togglePanel('logDrawer')">🖥️ ログ</button>
     <button onclick="refreshAll()">🔄 再読込</button>
   </div>
 </header>
 
 <div class="container">
-  <div class="stats-grid" id="statsGrid"></div>
-
-  <div class="panel">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-      <strong>⚡ パイプライン操作パネル</strong>
-      <div class="btn-row">
-        <input id="addUrlInput" type="text" placeholder="YouTube URL または video_id を追加..." />
-        <button onclick="addVideoUrl()">➕ URL追加</button>
-      </div>
+  <div id="logDrawer" class="panel" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong id="jobStatusLabel">🖥️ 実行ログ</strong>
+      <button onclick="togglePanel('logDrawer', false)">閉じる</button>
     </div>
-    <div class="btn-row">
-      <button class="primary" onclick="runJob('run')">🚀 全自動実行 (run)</button>
-      <button onclick="runJob('discover')">🎧 ネタ収集 (discover)</button>
-      <button onclick="runJob('analyze')">✂️ 字幕解析 (analyze)</button>
-      <button onclick="runJob('edit')">🎬 動画編集 (edit)</button>
-      <button onclick="runJob('stats')">📊 YouTube統計同期 (stats)</button>
-      <button onclick="runJob('report')">📝 分析レポート生成 (report)</button>
-      <button onclick="runJob('upload_one')">📤 テスト投稿 1本</button>
-      <button onclick="runJob('status')">📂 フォルダ同期</button>
-    </div>
-    <pre id="jobLog" class="logbox">待機中（上のボタンを押すとリアルタイムでログが表示されます）</pre>
+    <pre id="jobLog" class="logbox">待機中</pre>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab('drafts', this)">📝 2_未投稿ストック (<span id="cntDraft">0</span>)</button>
-    <button class="tab" onclick="switchTab('published', this)">🟢 3_公開済み＆分析 (<span id="cntPub">0</span>)</button>
-    <button class="tab" onclick="switchTab('report', this)">📊 原因分析レポート (REPORT.md)</button>
-    <button class="tab" onclick="switchTab('sources', this)">🎧 1_ネタ倉庫＆未編集 (<span id="cntSrc">0</span>)</button>
-    <button class="tab" onclick="switchTab('trashed', this)">🗑️ 4_ボツ置き場 (<span id="cntTrash">0</span>)</button>
-    <button class="tab" onclick="switchTab('settings', this)">⚙️ 設定確認</button>
+  <div id="settingsDrawer" class="panel" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong>⚙️ 現在のパイプライン設定 (config/settings.yaml)</strong>
+      <button onclick="togglePanel('settingsDrawer', false)">閉じる</button>
+    </div>
+    <div id="settingsBody"></div>
   </div>
 
-  <div id="tabContent"></div>
+  <!-- 見る順番がひと目で分かる 3ステップ・フロー -->
+  <div class="flow-nav">
+    <div id="nav-step1" class="flow-step active" onclick="switchStep('step1')">
+      <span class="step-num">STEP 1（最初に見る）</span>
+      <div class="step-title"><span>🎧 ネタ集め</span><span id="badgeStep1" class="badge">0件</span></div>
+      <div class="step-sub">元動画の収集 → AI字幕解析 → 編集予定キュー</div>
+    </div>
+    <div class="flow-arrow">➜</div>
+    <div id="nav-step2" class="flow-step" onclick="switchStep('step2')">
+      <span class="step-num">STEP 2（次に確認・投稿）</span>
+      <div class="step-title"><span>🎬 動画</span><span id="badgeStep2" class="badge">0本</span></div>
+      <div class="step-sub">完成動画プレビュー・投稿文コピー・予約投稿</div>
+    </div>
+    <div class="flow-arrow">➜</div>
+    <div id="nav-step3" class="flow-step" onclick="switchStep('step3')">
+      <span class="step-num">STEP 3（公開後に振り返る）</span>
+      <div class="step-title"><span>📊 公開後の分析レポート</span><span id="badgeStep3" class="badge">0再生</span></div>
+      <div class="step-sub">再生数・維持率同期 ＋ 伸びた／伸びない原因分析</div>
+    </div>
+  </div>
+
+  <div id="stepContent"></div>
 </div>
 <div id="toast" class="toast"></div>
 
 <script>
 let STATE = { overview: null, clips: [], sources: [], report: "" };
-let CURRENT_TAB = "drafts";
+let CURRENT_STEP = "step1";
 
 function toast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
   el.style.display = "block";
   setTimeout(() => { el.style.display = "none"; }, 2600);
+}
+
+function togglePanel(id, force) {
+  const el = document.getElementById(id);
+  const show = force !== undefined ? force : (el.style.display === "none");
+  el.style.display = show ? "block" : "none";
 }
 
 async function api(url, opts) {
@@ -357,7 +382,7 @@ async function refreshAll() {
   ]);
   STATE = { overview: ov, clips, sources, report: rep.report_md || "" };
   renderHeader();
-  renderTab();
+  renderStep();
 }
 
 function renderHeader() {
@@ -372,25 +397,28 @@ function renderHeader() {
     ab.textContent = "YouTube API 未認証";
     ab.className = "badge warn";
   }
-  document.getElementById("cntDraft").textContent = c.edited;
-  document.getElementById("cntPub").textContent = c.uploaded;
-  document.getElementById("cntSrc").textContent = c.sources;
-  document.getElementById("cntTrash").textContent = c.trashed;
+  document.getElementById("badgeStep1").textContent = `元動画 ${c.sources} / 企画 ${c.planned + c.candidate}`;
+  document.getElementById("badgeStep2").textContent = `未投稿 ${c.edited}本`;
+  document.getElementById("badgeStep3").textContent = `公開 ${c.uploaded}本 / ${ov.totals.views.toLocaleString()}再生`;
 
-  document.getElementById("statsGrid").innerHTML = `
-    <div class="stat-card"><div class="stat-label">1_ネタ倉庫 (未解析: ${c.sources_new})</div><div class="stat-val">${c.sources} 本</div></div>
-    <div class="stat-card"><div class="stat-label">未編集 (予定: ${c.planned} / 候補: ${c.candidate})</div><div class="stat-val">${c.planned + c.candidate} 本</div></div>
-    <div class="stat-card"><div class="stat-label">2_未投稿ストック</div><div class="stat-val" style="color:#60a5fa">${c.edited} 本</div></div>
-    <div class="stat-card"><div class="stat-label">3_公開済み</div><div class="stat-val" style="color:#4ade80">${c.uploaded} 本</div></div>
-    <div class="stat-card"><div class="stat-label">累計再生数 (高評価: ${ov.totals.likes.toLocaleString()})</div><div class="stat-val">${ov.totals.views.toLocaleString()}</div></div>
-  `;
+  const s = ov.settings;
+  document.getElementById("settingsBody").innerHTML = `<table><tbody>
+    <tr><th>自動YouTubeアップロード (upload.enabled)</th><td>${s.upload_enabled ? "✅ オン" : "⏸️ オフ（2_未投稿ストック出力まで）"}</td></tr>
+    <tr><th>海外ヒップホップ自動ネタ収集 (discovery.enabled)</th><td>${s.discovery_enabled ? "✅ オン" : "オフ"}</td></tr>
+    <tr><th>冒頭フック先出し (editor.hook_enabled)</th><td>${s.hook_enabled ? "✅ オン" : "⚠️ オフ"}</td></tr>
+    <tr><th>BGM自動ミックス (editor.bgm_enabled)</th><td>${s.bgm_enabled ? "✅ オン" : "オフ"}</td></tr>
+    <tr><th>1回の自動生成本数 (automation.edit_per_run)</th><td>${s.edit_per_run} 本</td></tr>
+    <tr><th>予約投稿時間帯 (upload.post_windows)</th><td>${esc((s.post_windows || []).join(", "))}</td></tr>
+    <tr><th>解析Geminiモデル</th><td>${esc(s.gemini_model)}</td></tr>
+  </tbody></table>`;
 }
 
-function switchTab(name, btn) {
-  CURRENT_TAB = name;
-  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  renderTab();
+function switchStep(step) {
+  CURRENT_STEP = step;
+  ["step1", "step2", "step3"].forEach(s => {
+    document.getElementById("nav-" + s).classList.toggle("active", s === step);
+  });
+  renderStep();
 }
 
 function esc(s) {
@@ -408,7 +436,7 @@ async function setClipStatus(id, status) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id, status }),
   });
-  toast(`Clip #${id} を ${status} へ更新しました`);
+  toast(`Clip #${id} を更新しました`);
   await refreshAll();
 }
 
@@ -420,6 +448,7 @@ async function runJob(job) {
       body: JSON.stringify({ job }),
     });
     toast(r.message);
+    togglePanel("logDrawer", true);
     pollJobs();
   } catch (e) {
     toast(e.message);
@@ -437,91 +466,53 @@ async function addVideoUrl() {
       body: JSON.stringify({ url }),
     });
     inp.value = "";
-    toast("追加完了: " + r.video_id);
+    toast("ネタ倉庫へ追加しました: " + r.video_id);
     await refreshAll();
   } catch (e) {
     toast("エラー: " + e.message);
   }
 }
 
-function renderTab() {
-  const box = document.getElementById("tabContent");
-  if (CURRENT_TAB === "drafts") {
-    const list = STATE.clips.filter(c => c.status === "edited");
-    if (!list.length) { box.innerHTML = "<div class='panel'>2_未投稿ストックに動画がありません。「🎬 動画編集」または「🚀 全自動実行」で作成できます。</div>"; return; }
-    box.innerHTML = `<div class="cards">${list.map(c => `
-      <div class="clip-card">
-        ${c.has_file ? `<video controls preload="metadata" src="/video/${c.id}"></video>` : `<div style="padding:24px;color:#98a2b3">動画ファイル未検出</div>`}
-        <div class="clip-body">
-          <div class="meta-line">
-            <span class="badge">ID ${c.id}</span>
-            <span class="badge">Score ${c.viral_score}</span>
-            <span class="badge">${Math.round(c.end_sec - c.start_sec)}秒</span>
-            <span class="badge">${c.has_hook ? "フックあり" : "フックなし"}</span>
-          </div>
-          <div class="clip-title">${esc(c.title)}</div>
-          <div class="meta-line">見出し: ${esc(c.title_sub)} / ${esc(c.title_main)}</div>
-          <div class="copy-box">${esc(c.copy_description)}</div>
-          <div class="btn-row" style="margin-top:auto; padding-top:6px;">
-            <button onclick='copyText(${JSON.stringify(c.copy_title)}, "タイトル")'>📋 タイトル</button>
-            <button onclick='copyText(${JSON.stringify(c.copy_description)}, "概要欄")'>📋 概要欄</button>
-            <button class="success" onclick="setClipStatus(${c.id}, 'uploaded')">✅ 公開済みにする</button>
-            <button class="danger" onclick="setClipStatus(${c.id}, 'trashed')">🗑️ ボツ</button>
-          </div>
-        </div>
-      </div>
-    `).join("")}</div>`;
-    return;
-  }
+function renderStep() {
+  const box = document.getElementById("stepContent");
 
-  if (CURRENT_TAB === "published") {
-    const list = STATE.clips.filter(c => c.status === "uploaded").sort((a, b) => b.views - a.views);
-    box.innerHTML = `<div class="panel"><table>
-      <thead><tr><th>ID</th><th>タイトル</th><th>再生数</th><th>高評価</th><th>コメント</th><th>維持率</th><th>フック</th><th>公開/予約</th><th>操作</th></tr></thead>
-      <tbody>${list.map(c => `<tr>
-        <td>${c.id}</td>
-        <td><strong>${esc(c.title)}</strong><br><small style="color:#98a2b3">${c.youtube_id ? `<a target="_blank" href="https://www.youtube.com/shorts/${c.youtube_id}">https://youtube.com/shorts/${c.youtube_id}</a>` : esc(c.file_name)}</small></td>
-        <td><strong>${c.views.toLocaleString()}</strong></td>
-        <td>${c.likes.toLocaleString()}</td>
-        <td>${c.comments.toLocaleString()}</td>
-        <td>${c.avg_view_pct !== null ? c.avg_view_pct + "%" : "集計待ち"}</td>
-        <td>${c.has_hook ? "あり" : "なし"}</td>
-        <td><small>${esc(c.publish_at || c.uploaded_at || "-")}</small></td>
-        <td><button onclick="setClipStatus(${c.id}, 'edited')">↩️ 未投稿へ戻す</button></td>
-      </tr>`).join("")}</tbody></table></div>`;
-    return;
-  }
-
-  if (CURRENT_TAB === "report") {
-    box.innerHTML = `<div class="panel">
-      <div class="btn-row" style="justify-content:space-between; margin-bottom:10px;">
-        <strong>📊 動画ごとの伸びた／伸びなかった原因分析レポート (REPORT.md)</strong>
-        <button onclick="runJob('report')">🔄 AIレポート再生成</button>
-      </div>
-      <pre class="mdbox">${esc(STATE.report || "まだレポートがありません。「📝 分析レポート生成」を押してください。")}</pre>
-    </div>`;
-    return;
-  }
-
-  if (CURRENT_TAB === "sources") {
+  if (CURRENT_STEP === "step1") {
     const planned = STATE.clips.filter(c => ["planned", "candidate", "failed"].includes(c.status));
     box.innerHTML = `
       <div class="panel">
-        <h3 style="margin-top:0">⏳ 未編集の切り抜き企画・候補 (${planned.length} 本)</h3>
+        <div class="step-bar">
+          <div>
+            <h2>STEP 1: 🎧 ネタ集め（収集・字幕解析・編集キュー）</h2>
+            <p>海外ヒップホップの人気動画／最新ニュースを集め、AIが切り抜き企画（30〜55秒）を抽出します。</p>
+          </div>
+          <div class="btn-row">
+            <button class="primary" onclick="runJob('discover')">🎧 自動でネタを集める</button>
+            <button onclick="runJob('analyze')">✂️ 字幕解析して企画を作る</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <input id="addUrlInput" type="text" placeholder="個別に使いたい YouTube URL / video_id を入力..." />
+          <button onclick="addVideoUrl()">➕ 手動でネタ追加</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">⏳ 次に動画化する切り抜き企画 (${planned.length} 本)</h3>
         <table>
           <thead><tr><th>ID</th><th>状態</th><th>スコア</th><th>区間</th><th>タイトル</th><th>操作</th></tr></thead>
-          <tbody>${planned.map(c => `<tr>
+          <tbody>${planned.length ? planned.map(c => `<tr>
             <td>${c.id}</td><td><span class="badge">${esc(c.status)}</span></td><td><strong>${c.viral_score}</strong></td>
             <td>${Math.round(c.start_sec)}s〜${Math.round(c.end_sec)}s</td>
             <td>${esc(c.title)}${c.error ? `<br><small style="color:#f87171">${esc(c.error)}</small>` : ""}</td>
-            <td>${c.status !== "planned" ? `<button onclick="setClipStatus(${c.id}, 'planned')">⬆️ 編集予定へ昇格</button>` : "-"}</td>
-          </tr>`).join("")}</tbody>
+            <td>${c.status !== "planned" ? `<button onclick="setClipStatus(${c.id}, 'planned')">⬆️ 編集予定にする</button>` : "編集待ち"}</td>
+          </tr>`).join("") : "<tr><td colspan='6'>未編集の企画はありません。「🎧 自動でネタを集める」→「✂️ 字幕解析」を押してください。</td></tr>"}</tbody>
         </table>
       </div>
+
       <div class="panel">
-        <h3 style="margin-top:0">🎧 1_ネタ倉庫 収集済み元動画 (${STATE.sources.length} 本)</h3>
+        <h3 style="margin-top:0">📂 1_ネタ倉庫 収集済み元動画 (${STATE.sources.length} 本)</h3>
         <table>
-          <thead><tr><th>video_id</th><th>状態</th><th>入手経路</th><th>タイトル</th><th>尺</th><th>MP4保存</th><th>企画数</th></tr></thead>
+          <thead><tr><th>video_id</th><th>状態</th><th>入手枠</th><th>元動画タイトル</th><th>尺</th><th>MP4保存</th><th>抽出企画</th></tr></thead>
           <tbody>${STATE.sources.map(s => `<tr>
             <td><a target="_blank" href="https://www.youtube.com/watch?v=${s.video_id}">${s.video_id}</a></td>
             <td><span class="badge">${esc(s.status)}</span></td>
@@ -536,44 +527,113 @@ function renderTab() {
     return;
   }
 
-  if (CURRENT_TAB === "trashed") {
-    const list = STATE.clips.filter(c => c.status === "trashed");
-    box.innerHTML = `<div class="panel"><table>
-      <thead><tr><th>ID</th><th>タイトル</th><th>ファイル</th><th>操作</th></tr></thead>
-      <tbody>${list.length ? list.map(c => `<tr>
-        <td>${c.id}</td><td>${esc(c.title)}</td><td>${esc(c.file_name)}</td>
-        <td><button onclick="setClipStatus(${c.id}, 'edited')">↩️ 未投稿へ戻す</button></td>
-      </tr>`).join("") : "<tr><td colspan='4'>ボツ置き場は空です</td></tr>"}</tbody>
-    </table></div>`;
+  if (CURRENT_STEP === "step2") {
+    const drafts = STATE.clips.filter(c => c.status === "edited");
+    const trashed = STATE.clips.filter(c => c.status === "trashed");
+    box.innerHTML = `
+      <div class="panel">
+        <div class="step-bar">
+          <div>
+            <h2>STEP 2: 🎬 動画（生成・プレビュー・投稿準備）</h2>
+            <p>STEP 1の企画から縦型ショート動画を作成し、プレビュー確認・コピペ投稿または予約投稿を行います。</p>
+          </div>
+          <div class="btn-row">
+            <button class="primary" onclick="runJob('edit')">🎬 企画から動画を作成する</button>
+            <button onclick="runJob('upload_one')">📤 1本予約投稿テスト</button>
+            <button onclick="runJob('status')">📂 フォルダ同期</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 12px;">📝 2_未投稿ストック (${drafts.length} 本)</h3>
+      ${drafts.length ? `<div class="cards">${drafts.map(c => `
+        <div class="clip-card">
+          ${c.has_file ? `<video controls preload="metadata" src="/video/${c.id}"></video>` : `<div style="padding:24px;color:#94a3b8">動画ファイル未検出</div>`}
+          <div class="clip-body">
+            <div class="meta-line">
+              <span class="badge">ID ${c.id}</span>
+              <span class="badge">Score ${c.viral_score}</span>
+              <span class="badge">${Math.round(c.end_sec - c.start_sec)}秒</span>
+              <span class="badge">${c.has_hook ? "フックあり" : "フックなし"}</span>
+            </div>
+            <div class="clip-title">${esc(c.title)}</div>
+            <div class="meta-line">見出し: ${esc(c.title_sub)} / ${esc(c.title_main)}</div>
+            <div class="copy-box">${esc(c.copy_description)}</div>
+            <div class="btn-row" style="margin-top:auto; padding-top:6px;">
+              <button onclick='copyText(${JSON.stringify(c.copy_title)}, "タイトル")'>📋 タイトル</button>
+              <button onclick='copyText(${JSON.stringify(c.copy_description)}, "概要欄")'>📋 概要欄</button>
+              <button class="success" onclick="setClipStatus(${c.id}, 'uploaded')">✅ 公開済みにする</button>
+              <button class="danger" onclick="setClipStatus(${c.id}, 'trashed')">🗑️ ボツ</button>
+            </div>
+          </div>
+        </div>
+      `).join("")}</div>` : "<div class='panel'>2_未投稿ストックに動画がありません。上の「🎬 企画から動画を作成する」を押してください。</div>"}
+
+      <div class="panel" style="margin-top:18px;">
+        <details>
+          <summary>🗑️ 4_ボツ置き場 (${trashed.length} 本) を表示</summary>
+          <table style="margin-top:10px;">
+            <thead><tr><th>ID</th><th>タイトル</th><th>ファイル</th><th>操作</th></tr></thead>
+            <tbody>${trashed.length ? trashed.map(c => `<tr>
+              <td>${c.id}</td><td>${esc(c.title)}</td><td>${esc(c.file_name)}</td>
+              <td><button onclick="setClipStatus(${c.id}, 'edited')">↩️ 未投稿へ戻す</button></td>
+            </tr>`).join("") : "<tr><td colspan='4'>ボツ置き場は空です</td></tr>"}</tbody>
+          </table>
+        </details>
+      </div>`;
     return;
   }
 
-  if (CURRENT_TAB === "settings") {
-    const s = STATE.overview.settings;
-    box.innerHTML = `<div class="panel">
-      <h3 style="margin-top:0">⚙️ 現在の設定 (config/settings.yaml)</h3>
-      <table>
-        <tbody>
-          <tr><th>自動YouTubeアップロード (upload.enabled)</th><td>${s.upload_enabled ? "✅ オン" : "⏸️ オフ（2_未投稿ストック出力まで）"}</td></tr>
-          <tr><th>海外ヒップホップ自動ネタ収集 (discovery.enabled)</th><td>${s.discovery_enabled ? "✅ オン" : "オフ"}</td></tr>
-          <tr><th>冒頭フック先出し (editor.hook_enabled)</th><td>${s.hook_enabled ? "✅ オン" : "⚠️ オフ"}</td></tr>
-          <tr><th>BGM自動ミックス (editor.bgm_enabled)</th><td>${s.bgm_enabled ? "✅ オン" : "オフ"}</td></tr>
-          <tr><th>1回の自動生成本数 (automation.edit_per_run)</th><td>${s.edit_per_run} 本</td></tr>
-          <tr><th>予約投稿時間帯 (upload.post_windows)</th><td>${esc((s.post_windows || []).join(", "))}</td></tr>
-          <tr><th>解析Geminiモデル</th><td>${esc(s.gemini_model)}</td></tr>
-        </tbody>
-      </table>
-    </div>`;
+  if (CURRENT_STEP === "step3") {
+    const pub = STATE.clips.filter(c => c.status === "uploaded").sort((a, b) => b.views - a.views);
+    box.innerHTML = `
+      <div class="panel">
+        <div class="step-bar">
+          <div>
+            <h2>STEP 3: 📊 公開後の分析レポート（実績・原因分析）</h2>
+            <p>YouTube API から最新の再生数・高評価・維持率を取得し、動画ごとに伸びた／伸びなかった原因を分析します。</p>
+          </div>
+          <div class="btn-row">
+            <button class="primary" onclick="runJob('stats')">📊 YouTube最新データを取得 (stats)</button>
+            <button onclick="runJob('report')">📝 AI原因分析レポートを更新 (report)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">🟢 3_公開済み＆予約中動画の実績 (${pub.length} 本)</h3>
+        <table>
+          <thead><tr><th>ID</th><th>タイトル</th><th>再生数</th><th>高評価</th><th>コメント</th><th>維持率</th><th>フック</th><th>公開/予約</th><th>操作</th></tr></thead>
+          <tbody>${pub.length ? pub.map(c => `<tr>
+            <td>${c.id}</td>
+            <td><strong>${esc(c.title)}</strong><br><small style="color:#94a3b8">${c.youtube_id ? `<a target="_blank" href="https://www.youtube.com/shorts/${c.youtube_id}">https://youtube.com/shorts/${c.youtube_id}</a>` : esc(c.file_name)}</small></td>
+            <td><strong>${c.views.toLocaleString()}</strong></td>
+            <td>${c.likes.toLocaleString()}</td>
+            <td>${c.comments.toLocaleString()}</td>
+            <td>${c.avg_view_pct !== null ? c.avg_view_pct + "%" : "集計待ち"}</td>
+            <td>${c.has_hook ? "あり" : "なし"}</td>
+            <td><small>${esc(c.publish_at || c.uploaded_at || "-")}</small></td>
+            <td><button onclick="setClipStatus(${c.id}, 'edited')">↩️ 未投稿へ戻す</button></td>
+          </tr>`).join("") : "<tr><td colspan='9'>公開済み動画がまだありません</td></tr>"}</tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">📋 動画ごとの原因分析レポート (REPORT.md)</h3>
+        <pre class="mdbox">${esc(STATE.report || "まだレポートがありません。上の「📝 AI原因分析レポートを更新」を押してください。")}</pre>
+      </div>`;
   }
 }
 
 async function pollJobs() {
   const j = await api("/api/jobs");
   const logEl = document.getElementById("jobLog");
+  const lbl = document.getElementById("jobStatusLabel");
   if (j.logs && j.logs.length) {
     logEl.textContent = j.logs.join("\n");
     logEl.scrollTop = logEl.scrollHeight;
   }
+  lbl.textContent = j.running ? `⏳ 実行中: ${j.current_cmd}` : `✅ 完了: ${j.current_cmd || "待機中"}`;
   if (j.running) {
     setTimeout(pollJobs, 1500);
   } else if (j.finished_at) {
@@ -585,6 +645,8 @@ refreshAll();
 setInterval(async () => {
   const j = await api("/api/jobs");
   if (j.running) {
+    togglePanel("logDrawer", true);
+    document.getElementById("jobStatusLabel").textContent = `⏳ 実行中: ${j.current_cmd}`;
     const logEl = document.getElementById("jobLog");
     logEl.textContent = j.logs.join("\n");
     logEl.scrollTop = logEl.scrollHeight;
