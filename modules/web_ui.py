@@ -126,6 +126,49 @@ def update_settings_yaml(updates: dict[str, Any], settings_path: Path | None = N
     p.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
+def feedback_file_path(cfg: dict[str, Any] | None = None) -> Path:
+    """修正要望メモファイル (FEEDBACK.md) のパスを返す。"""
+    p = (cfg or {}).get("paths", {}).get("feedback", "FEEDBACK.md")
+    return resolve_path(p)
+
+
+def read_feedback_items(path: Path | None = None) -> list[dict[str, Any]]:
+    """FEEDBACK.md から要望リストを読み込む。"""
+    fp = path or feedback_file_path()
+    if not fp.exists():
+        return []
+    items: list[dict[str, Any]] = []
+    for raw in fp.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^- \[([ xX])\]\s+\[([^\]]+)\]\s+\(([^)]+)\)\s+(.+)$", raw.strip())
+        if m:
+            done_flag, ts, target, text = m.groups()
+            items.append({
+                "id": len(items),
+                "done": done_flag.lower() == "x",
+                "created_at": ts,
+                "target": target,
+                "text": text,
+            })
+    return items
+
+
+def write_feedback_items(items: list[dict[str, Any]], path: Path | None = None) -> Path:
+    """要望リストを FEEDBACK.md に書き出す。"""
+    fp = path or feedback_file_path()
+    lines = [
+        "# 💬 修正要望・改善メモ（UI連携）",
+        "",
+        "UIの「💬 要望メモ」から登録した改善リクエスト・動画へのメモ一覧です。",
+        "AIに「`FEEDBACK.md` の未対応を直して」と伝えるとそのまま実装できます。",
+        "",
+    ]
+    for it in items:
+        mark = "x" if it.get("done") else " "
+        lines.append(f"- [{mark}] [{it['created_at']}] ({it['target']}) {it['text']}")
+    fp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return fp
+
+
 def build_overview_payload(cfg: dict[str, Any]) -> dict[str, Any]:
     """ダッシュボード用の集計・設定情報を返す。"""
     db_path = resolve_path(cfg["paths"]["db"])
@@ -347,6 +390,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <h1>🎬 YouTube Shorts 自動切り抜きスタジオ <span id="authBadge" class="badge">確認中...</span></h1>
   <div class="btn-row">
     <button class="primary" onclick="runJob('run')">🚀 全自動実行 (STEP 1→2)</button>
+    <button onclick="togglePanel('feedbackDrawer')">💬 要望メモ <span id="fbBadge" class="badge">0</span></button>
     <button onclick="togglePanel('settingsDrawer')">⚙️ 設定変更</button>
     <button onclick="togglePanel('logDrawer')">🖥️ ログ</button>
     <button onclick="refreshAll()">🔄 再読込</button>
@@ -354,6 +398,23 @@ HTML_PAGE = r"""<!DOCTYPE html>
 </header>
 
 <div class="container">
+  <div id="feedbackDrawer" class="panel" style="display:none; border-color:#3b82f6;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong>💬 修正要望・改善メモ（FEEDBACK.md に保存されます）</strong>
+      <button class="sm" onclick="togglePanel('feedbackDrawer', false)">閉じる</button>
+    </div>
+    <div class="btn-row" style="margin-bottom:10px;">
+      <select id="fbTarget" style="background:#0a0d14; border:1px solid var(--border); color:var(--text); padding:8px; border-radius:8px; font-size:13px;">
+        <option value="全体・UI">全体・UI</option>
+        <option value="字幕・翻訳ルール">字幕・翻訳ルール</option>
+        <option value="ネタ収集・企画">ネタ収集・企画</option>
+        <option value="分析レポート">分析レポート</option>
+      </select>
+      <input id="fbInput" type="text" placeholder="『ここをこう直してほしい』『〇〇機能を追加して』など..." style="flex:1; min-width:260px;" />
+      <button class="primary" onclick="addFeedback()">📝 メモを保存</button>
+    </div>
+    <div id="feedbackList"></div>
+  </div>
   <div id="logDrawer" class="panel" style="display:none;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <strong id="jobStatusLabel">🖥️ 実行ログ</strong>
@@ -415,7 +476,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <div id="toast" class="toast"></div>
 
 <script>
-let STATE = { overview: null, clips: [], sources: [], report: { overall_summary: "", cards: [], report_md: "" } };
+let STATE = { overview: null, clips: [], sources: [], report: { overall_summary: "", cards: [], report_md: "" }, feedback: [] };
 let CURRENT_STEP = localStorage.getItem("yt_ui_step") || "step2";
 let SELECTED_DRAFT_ID = null;
 
@@ -440,19 +501,79 @@ async function api(url, opts) {
 }
 
 async function refreshAll() {
-  const [ov, clips, sources, rep] = await Promise.all([
+  const [ov, clips, sources, rep, fb] = await Promise.all([
     api("/api/overview"),
     api("/api/clips"),
     api("/api/sources"),
     api("/api/report"),
+    api("/api/feedback"),
   ]);
-  STATE = { overview: ov, clips, sources, report: rep };
+  STATE = { overview: ov, clips, sources, report: rep, feedback: fb };
   const drafts = clips.filter(c => c.status === "edited");
   if (!drafts.some(d => d.id === SELECTED_DRAFT_ID)) {
     SELECTED_DRAFT_ID = drafts.length ? drafts[0].id : null;
   }
   renderHeader();
+  renderFeedback();
   switchStep(CURRENT_STEP, false);
+}
+
+function renderFeedback() {
+  const list = STATE.feedback || [];
+  const openCnt = list.filter(x => !x.done).length;
+  const badge = document.getElementById("fbBadge");
+  if (badge) {
+    badge.textContent = openCnt;
+    badge.className = "badge" + (openCnt ? " warn" : "");
+  }
+  const el = document.getElementById("feedbackList");
+  if (!el) return;
+  if (!list.length) {
+    el.innerHTML = `<div style="font-size:12px; color:var(--muted);">まだ要望メモはありません。「ここを直して」「こういう動画にしたい」などを自由に書き残せます。</div>`;
+    return;
+  }
+  el.innerHTML = `<table><tbody>${list.slice().reverse().map(f => `<tr>
+    <td style="width:90px;"><span class="badge ${f.done ? "ok" : "warn"}">${f.done ? "対応済み" : "未対応"}</span></td>
+    <td style="width:120px;"><span class="badge">${esc(f.target)}</span></td>
+    <td style="${f.done ? "text-decoration:line-through;color:var(--muted);" : ""}">${esc(f.text)}<br><small style="color:var(--muted);">${esc(f.created_at)}</small></td>
+    <td style="width:150px; text-align:right;">
+      <button class="sm" onclick="toggleFeedback(${f.id})">${f.done ? "↩️ 未対応" : "✅ 完了"}</button>
+      <button class="sm danger" onclick="deleteFeedback(${f.id})">🗑️</button>
+    </td>
+  </tr>`).join("")}</tbody></table>`;
+}
+
+async function addFeedback(customTarget, customInputId) {
+  const target = customTarget || document.getElementById("fbTarget").value;
+  const inp = document.getElementById(customInputId || "fbInput");
+  const text = (inp.value || "").trim();
+  if (!text) return toast("要望内容を入力してください");
+  await api("/api/action/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ op: "add", target, text }),
+  });
+  inp.value = "";
+  toast("要望メモを FEEDBACK.md に保存しました");
+  await refreshAll();
+}
+
+async function toggleFeedback(id) {
+  await api("/api/action/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ op: "toggle", id }),
+  });
+  await refreshAll();
+}
+
+async function deleteFeedback(id) {
+  await api("/api/action/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ op: "delete", id }),
+  });
+  await refreshAll();
 }
 
 function renderHeader() {
@@ -754,6 +875,10 @@ function renderStep() {
               <textarea id="edSubs" rows="7" placeholder="読み込み中..."></textarea>
             </label>
             <button id="rerenderBtn" class="primary" onclick="submitRerender(${cur.id})">🔄 文字・字幕だけ高速再出力（約5秒）</button>
+            <div class="btn-row" style="margin-top:4px; padding-top:8px; border-top:1px solid var(--border);">
+              <input id="clipFbInput" type="text" placeholder="この動画(Clip #${cur.id})の直したい所をメモ..." style="flex:1; min-width:0;" />
+              <button class="sm" onclick="addFeedback('Clip #${cur.id}', 'clipFbInput')">💬 要望保存</button>
+            </div>
           </div>
         </div>
       </div>` : `<div class="panel">2_未投稿ストックに動画がありません。「🎬 企画から新規作成」を押してください。</div>`}
@@ -909,6 +1034,9 @@ def make_handler(cfg_ref: dict[str, Any]):
                 with connect(resolve_path(cfg["paths"]["db"])) as con:
                     self._send_json(reporter.collect_report_cards(cfg, con))
                 return
+            if path == "/api/feedback":
+                self._send_json(read_feedback_items(feedback_file_path(cfg)))
+                return
             if path.startswith("/api/clip_ass/"):
                 cid_str = path.split("/", 3)[-1]
                 if not cid_str.isdigit():
@@ -1016,6 +1144,37 @@ def make_handler(cfg_ref: dict[str, Any]):
                 if path == "/api/action/settings":
                     update_settings_yaml(body)
                     self._send_json({"ok": True})
+                    return
+
+                if path == "/api/action/feedback":
+                    fp = feedback_file_path(cfg)
+                    items = read_feedback_items(fp)
+                    op = str(body.get("op") or "add")
+                    if op == "add":
+                        from datetime import datetime as _dt
+
+                        text = str(body.get("text") or "").strip()
+                        if not text:
+                            self._send_json({"error": "メモ内容が空です"}, 400)
+                            return
+                        target = str(body.get("target") or "全体・UI").strip()
+                        items.append({
+                            "id": len(items),
+                            "done": False,
+                            "created_at": _dt.now().strftime("%Y-%m-%d %H:%M"),
+                            "target": target,
+                            "text": text,
+                        })
+                    elif op == "toggle":
+                        fid = int(body["id"])
+                        if 0 <= fid < len(items):
+                            items[fid]["done"] = not items[fid]["done"]
+                    elif op == "delete":
+                        fid = int(body["id"])
+                        if 0 <= fid < len(items):
+                            items.pop(fid)
+                    write_feedback_items(items, fp)
+                    self._send_json({"ok": True, "count": len(items)})
                     return
 
                 if path == "/api/action/add_url":

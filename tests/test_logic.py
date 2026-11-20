@@ -547,6 +547,15 @@ def test_ass_text_update_and_settings_yaml(tmp_path):
     cards = reporter.collect_report_cards(CFG, connect(resolve_path_or_tmp := (tmp_path / "r.db")).__enter__()) if False else None
     assert cards is None
 
+    fb_path = tmp_path / "FEEDBACK.md"
+    web_ui.write_feedback_items(
+        [{"id": 0, "done": False, "created_at": "2026-11-20 16:15", "target": "Clip #6", "text": "字幕のタイミングを直す"}],
+        path=fb_path,
+    )
+    loaded_fb = web_ui.read_feedback_items(path=fb_path)
+    assert len(loaded_fb) == 1 and loaded_fb[0]["target"] == "Clip #6" and not loaded_fb[0]["done"]
+
+
 
 
 
