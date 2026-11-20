@@ -27,18 +27,61 @@ NORM_A = "aresample=48000,aformat=channel_layouts=stereo"
 # --- 純粋ロジック（テスト容易）---------------------------------------
 
 
-def compute_keep_segments(silences: list[tuple[float, float]], duration: float, keep: float) -> list[tuple[float, float]]:
-    """無音区間リストから残す区間を算出する。無音の前後 keep 秒は残して自然さを保つ。"""
+def compute_keep_segments(
+    silences: list[tuple[float, float]],
+    duration: float,
+    keep: float,
+    pad_after: float | None = None,
+) -> list[tuple[float, float]]:
+    """無音区間リストから残す区間を算出する。
+    発話終了後（無音開始 s 側）には pad_after、発話開始前（無音終了 e 側）には keep の余白を残して語尾切れを防ぐ。
+    """
+    after = keep if pad_after is None else pad_after
     segs: list[tuple[float, float]] = []
     cur = 0.0
     for s, e in silences:
-        end = min(s + keep, e)
+        end = min(s + after, e)
         if end - cur > 0.05:
             segs.append((cur, end))
         cur = max(e - keep, end)
     if duration - cur > 0.05:
         segs.append((cur, duration))
     return segs or [(0.0, duration)]
+
+
+def pad_segment_bounds(
+    segs: list[tuple[float, float, str]],
+    idx: int,
+    pad_before: float = 0.12,
+    pad_after: float = 0.22,
+    total_dur: float | None = None,
+) -> tuple[float, float]:
+    """指定セグメント idx の前後に余白 (pad_before=0.10〜0.15s, pad_after=0.20〜0.25s) を追加する。
+    隣接セグメントと重複する場合は中間点で分割し、語尾の余韻を残しつつ隣の発話が混入しないようにする。
+    """
+    st, en, _t = segs[idx]
+    p_start = max(0.0, st - max(0.0, pad_before))
+    if idx > 0:
+        prev_end = segs[idx - 1][1]
+        if p_start < prev_end:
+            p_start = min(st, (prev_end + st) / 2.0)
+
+    p_end = en + max(0.0, pad_after)
+    if idx + 1 < len(segs):
+        next_start = segs[idx + 1][0]
+        if p_end > next_start:
+            p_end = max(en, (en + next_start) / 2.0)
+    if total_dur is not None and total_dur > 0:
+        p_end = min(p_end, total_dur)
+    return (round(p_start, 4), round(max(p_start + 0.1, p_end), 4))
+
+
+def build_audio_edge_fade(seg_dur: float, fade_sec: float = 0.03) -> str:
+    """カット境界のクリックノイズ（プツッという音）を除去するための極短(30ms)フェードイン・アウトフィルタ。"""
+    if fade_sec <= 0 or seg_dur <= fade_sec * 2.5:
+        return "anull"
+    out_st = max(0.0, seg_dur - fade_sec)
+    return f"afade=t=in:st=0:d={fade_sec:.3f},afade=t=out:st={out_st:.3f}:d={fade_sec:.3f}"
 
 
 def hex_to_ass(color: str, alpha: int = 0) -> str:
@@ -105,31 +148,78 @@ def wrap_headline(text: str, width: int = 9) -> str:
 
 def build_ass(words: list[tuple[Any, ...]], headline: str, emphasis: list[str],
               palette: dict[str, str], total: float, ed: dict[str, Any],
-              bottom_comment: str | None = None) -> str:
-    """参考ショート風レイアウトのASS: 上部に縁取りタイトル、下部に動的コメント、動画下部に強調色付き字幕。"""
+              bottom_comment: str | None = None, cta_text: str | None = None,
+              annotation_start: float | None = None,
+              title_sub: str | None = None, title_main: str | None = None) -> str:
+    """参考ショート風レイアウトのASS (PlayResX: 1080, PlayResY: 1920):
+    - 上部タイトル2段: HeadSub(上段・人物/状況・14字以内・白・小さめ) + Head(下段・強い引き・10字以内・アクセント色・大きめ)
+    - メイン字幕(Sub): Alignment=2, MarginV=640
+    - 注釈(Annotation) & コメント誘導(Cta): Alignment=2, MarginV=520
+    """
+    from modules.analyzer import normalize_annotation, normalize_cta
+
     emph = hex_to_ass(palette["emphasis"])
     white = hex_to_ass("#FFFFFF")
     black = hex_to_ass("#000000")
     font, bold_font = ed["font_name"], ed.get("title_font_name", ed["font_name"])
+    sub_margin_v = int(ed.get("subtitle_margin_v", 640))
+    sub_max_chars = int(ed.get("title_sub_max_chars", 12))
+    main_max_chars = int(ed.get("title_main_max_chars", 12))
+    tsub = (title_sub or "").replace("\\N", " ").splitlines()[0].strip()[:sub_max_chars] if title_sub else ""
+    tmain = (title_main or "").replace("\\N", " ").splitlines()[0].strip()[:main_max_chars] if title_main else ""
+    head_sub_size = int(ed.get("title_sub_font_size", ed.get("title_font_size", 86)))
+    head_sub_margin_v = int(ed.get("title_sub_margin_v", 175))
+    head_main_size = int(ed.get("title_main_font_size", ed.get("title_font_size", 86)))
+    head_margin_v = int(ed.get("title_main_margin_v", 285) if tsub else ed.get("title_margin_v", 200))
+    sub_color = hex_to_ass(palette.get("title_sub", "#2979FF"))
+    sub_outline = hex_to_ass(palette.get("title_sub_outline", "#FFFFFF"))
+    main_color = hex_to_ass(palette["title"])
+    main_outline = hex_to_ass(palette["title_outline"])
+    ann_margin_v = int(ed.get("annotation_margin_v", 520))
+    cta_margin_v = int(ed.get("cta_margin_v", 520))
+    ann_font_size = max(34, min(38, int(ed.get("annotation_font_size", 36))))
+    ann_outline = float(ed.get("annotation_outline", 1.5))
+    cta_font_size = int(ed.get("cta_font_size", 54))
     fmt = ("Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,"
            "Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,"
            "MarginL,MarginR,MarginV,Encoding")
     head = [
         "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 2", "",
         "[V4+ Styles]", fmt,
-        f"Style: Sub,{font},{ed['subtitle_font_size']},{white},{white},{black},&H80000000,1,0,0,0,100,100,0,0,1,6,2,2,30,30,{ed['subtitle_margin_v']},1",
-        f"Style: Head,{bold_font},{ed['title_font_size']},{hex_to_ass(palette['title'])},{white},{hex_to_ass(palette['title_outline'])},&H00000000,1,0,0,0,100,100,2,0,1,9,3,8,30,30,{ed['title_margin_v']},1",
-        f"Style: Cta,{bold_font},{ed['cta_font_size']},{hex_to_ass(palette['cta'])},{white},{hex_to_ass(palette['cta_outline'])},&H00000000,1,0,0,0,100,100,2,0,1,8,3,8,30,30,{ed['cta_margin_v']},1",
+        f"Style: Sub,{font},{ed['subtitle_font_size']},{white},{white},{black},&H80000000,1,0,0,0,100,100,0,0,1,6,2,2,30,30,{sub_margin_v},1",
+        f"Style: HeadSub,{bold_font},{head_sub_size},{sub_color},{white},{sub_outline},&H00000000,1,0,0,0,100,100,1,0,1,9,3,8,15,15,{head_sub_margin_v},1",
+        f"Style: Head,{bold_font},{head_main_size},{main_color},{white},{main_outline},&H00000000,1,0,0,0,100,100,1,0,1,9,3,8,15,15,{head_margin_v},1",
+        f"Style: Annotation,{font},{ann_font_size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,{ann_outline:g},0,2,30,30,{ann_margin_v},1",
+        f"Style: Cta,{bold_font},{cta_font_size},{hex_to_ass(palette['cta'])},{white},{hex_to_ass(palette['cta_outline'])},&H00000000,1,0,0,0,100,100,2,0,1,8,3,2,30,30,{cta_margin_v},1",
         "", "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text",
     ]
     t0, t1 = ass_time(0), ass_time(total)
-    ev = [f"Dialogue: 0,{t0},{t1},Head,,0,0,0,,{wrap_headline(headline, ed.get('title_wrap', 10))}"]
+    ev: list[str] = []
+    if tsub:
+        ev.append(f"Dialogue: 0,{t0},{t1},HeadSub,,0,0,0,,{tsub}")
+    main_text = tmain if tmain else wrap_headline(headline, ed.get("title_wrap", 10))
+    ev.append(f"Dialogue: 0,{t0},{t1},Head,,0,0,0,,{main_text}")
+
+    # 注釈（Annotation）: 「※」で始まる22文字以内の1行、5秒間のみ表示、終了上限を total - 4.0 にクランプ
+    ann = normalize_annotation(bottom_comment, max_len=22)
+    if ann:
+        a_start = float(ed.get("annotation_start_sec", 2.0) if annotation_start is None else annotation_start)
+        a_dur = min(float(ed.get("annotation_duration_sec", 5.0)), 5.0)
+        max_ann_end = total - 4.0
+        a_end = min(a_start + a_dur, max_ann_end)
+        if a_end > a_start + 0.2:
+            ev.append(f"Dialogue: 0,{ass_time(a_start)},{ass_time(a_end)},Annotation,,0,0,0,,{{\\fad(200,300)}}{ann}")
+
+    # コメント誘導（CTA）: 15文字以内の短い問いかけ、ラスト3.5秒に下の黒余白へフェードイン表示
     if ed.get("cta_enabled", True):
-        cta = ed.get("cta_text", "") if bottom_comment is None else bottom_comment
+        cta_max = int(ed.get("cta_max_chars", 15))
+        cta = normalize_cta(cta_text, max_len=cta_max, default=ed.get("cta_text", ""))
         if cta:
-            if "\\N" not in cta:
-                cta = wrap_headline(cta, ed.get("cta_wrap", 12))
-            ev.append(f"Dialogue: 0,{t0},{t1},Cta,,0,0,0,,{cta}")
+            cta_last = float(ed.get("cta_last_sec", 3.5))
+            cta_st = max(0.0, total - cta_last)
+            if total > cta_st + 0.1:
+                ev.append(f"Dialogue: 0,{ass_time(cta_st)},{t1},Cta,,0,0,0,,{{\\fad(250,0)}}{cta}")
+
     lines = group_lines(words, max_chars=ed.get("subtitle_max_chars", 14))
     for idx, line in enumerate(lines):
         flags = emphasis_flags([w[2] for w in line], emphasis)
@@ -157,8 +247,21 @@ def probe_duration(ff: str, path: Path) -> float:
 
 
 def download_section(cfg: dict[str, Any], video_id: str, start: float, end: float, out: Path) -> Path:
-    """yt-dlp --download-sections で必要区間のみ取得する（一時的な403対策で最大3回試行）。"""
+    """sources/ に保存済みの元動画 .mp4 があればそこから高速切り出しし、無ければ yt-dlp で区間DLする。"""
     import time
+    from modules import watcher
+
+    local_mp4 = watcher.find_local_source_mp4(cfg, video_id)
+    if local_mp4 is not None:
+        dst = out.with_suffix(".mp4")
+        ff = ffmpeg_bin(cfg)
+        log.info("保存済みネタ動画(%s)から区間切り出し: %.1fs〜%.1fs", local_mp4.name, start, end)
+        run([
+            ff, "-y", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(local_mp4),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
+            str(dst),
+        ])
+        return dst
 
     cmd = ytdlp_cmd(cfg) + [
         "--download-sections", f"*{start:.2f}-{end:.2f}", "--force-keyframes-at-cuts",
@@ -191,15 +294,25 @@ def detect_silences(ff: str, path: Path, noise_db: float, min_sec: float) -> lis
 
 
 def cut_silence(cfg: dict[str, Any], src: Path, dst: Path) -> None:
-    """無音区間をカットし、1920x1080/30fps に正規化して出力する。"""
+    """無音区間をカット（前後に余白を確保＋各カット境界に30ms音声フェード適用）し、1920x1080/30fps に正規化する。"""
     ff, ed = ffmpeg_bin(cfg), cfg["editor"]
     dur = probe_duration(ff, src)
-    segs = compute_keep_segments(detect_silences(ff, src, ed["silence_noise_db"], ed["silence_min_sec"]),
-                                 dur, ed["silence_keep_sec"])
+    pad_before = float(ed.get("cut_padding_before", ed.get("silence_keep_sec", 0.12)))
+    pad_after = float(ed.get("cut_padding_after", 0.22))
+    edge_fade = float(ed.get("cut_audio_fade_sec", 0.03))
+    segs = compute_keep_segments(
+        detect_silences(ff, src, ed["silence_noise_db"], ed["silence_min_sec"]),
+        dur,
+        keep=pad_before,
+        pad_after=pad_after,
+    )
     parts = []
     for i, (a, b) in enumerate(segs):
+        seg_dur = max(0.05, b - a)
+        afade = build_audio_edge_fade(seg_dur, fade_sec=edge_fade)
+        af_tail = f",{afade}" if afade != "anull" else ""
         parts.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[v{i}]")
-        parts.append(f"[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS[a{i}]")
+        parts.append(f"[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS{af_tail}[a{i}]")
     ins = "".join(f"[v{i}][a{i}]" for i in range(len(segs)))
     parts.append(f"{ins}concat=n={len(segs)}:v=1:a=1[vc][ac]")
     parts.append(f"[vc]{NORM_V.format(fps=FPS)}[v]")
@@ -208,20 +321,143 @@ def cut_silence(cfg: dict[str, Any], src: Path, dst: Path) -> None:
     script.write_text(";\n".join(parts), encoding="utf-8")
     run([ff, "-y", "-i", str(src), "-filter_complex_script", str(script), "-map", "[v]", "-map", "[a]",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(dst)])
-    log.info("無音カット: %.1fs → %d 区間", dur, len(segs))
+    log.info("無音カット: %.1fs → %d 区間 (pad=-%.2fs/+%.2fs, fade=%.2fs)", dur, len(segs), pad_before, pad_after, edge_fade)
 
 
 def normalize_hook(cfg: dict[str, Any], src: Path, dst: Path, hook_sec: float) -> None:
     ff = ffmpeg_bin(cfg)
+    edge_fade = float(cfg.get("editor", {}).get("cut_audio_fade_sec", 0.03))
+    afade = build_audio_edge_fade(hook_sec, fade_sec=edge_fade)
+    af_tail = f",{afade}" if afade != "anull" else ""
     run([ff, "-y", "-i", str(src), "-t", f"{hook_sec:.2f}",
-         "-vf", NORM_V.format(fps=FPS), "-af", NORM_A + ",apad", "-c:v", "libx264", "-preset", "veryfast",
+         "-vf", NORM_V.format(fps=FPS), "-af", f"{NORM_A}{af_tail},apad", "-c:v", "libx264", "-preset", "veryfast",
          "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-shortest", str(dst)])
 
 
-def normalize_clip(cfg: dict[str, Any], src: Path, dst: Path) -> None:
-    """無音カットをせず、1920x1080/30fps・48kHzステレオへ正規化する（途中の急な途切れ防止）。"""
+def trim_hook_segment(cfg: dict[str, Any], src: Path, start: float, end: float, dst: Path) -> None:
+    """正規化済み本編から (start〜end) で映像を切り出し、PTSを0起点にリセット＋先頭・末尾に30ms音声フェードを掛ける。"""
     ff = ffmpeg_bin(cfg)
-    run([ff, "-y", "-i", str(src), "-vf", NORM_V.format(fps=FPS), "-af", NORM_A,
+    dur = max(0.1, end - start)
+    edge_fade = float(cfg.get("editor", {}).get("cut_audio_fade_sec", 0.03))
+    afade = build_audio_edge_fade(dur, fade_sec=edge_fade)
+    af_tail = f",{afade}" if afade != "anull" else ""
+    run([ff, "-y", "-ss", f"{start:.3f}", "-i", str(src), "-t", f"{dur:.3f}",
+         "-vf", "setpts=PTS-STARTPTS," + NORM_V.format(fps=FPS),
+         "-af", f"asetpts=PTS-STARTPTS,{NORM_A}{af_tail},apad",
+         "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-shortest", str(dst)])
+
+
+def select_valid_hook_bounds(
+    segs: list[tuple[float, float, str]],
+    hook_segment_id: int | None,
+    min_dur: float = 1.5,
+    max_dur: float = 3.5,
+    min_offset: float = 10.0,
+    pad_before: float = 0.0,
+    pad_after: float = 0.0,
+    total_dur: float | None = None,
+) -> tuple[int, float, float] | None:
+    """faster-whisper のセグメントから Gemini が選んだ hook_segment_id の文境界を取得し、
+    開始時刻が min_offset(10秒)以降、質問文や途中切れ文以外、かつ発話長が min_dur〜max_dur (1.5秒〜3.5秒) の範囲内かを強制検証する。
+    pad_before / pad_after が指定されている場合は隣接セグメントと重ならない余白付きの (hook_segment_id, start, end) を返す。
+    """
+    from modules.analyzer import is_question_or_noise
+
+    if not segs or hook_segment_id is None:
+        return None
+    if not (0 <= hook_segment_id < len(segs)):
+        return None
+    st, en, text = segs[hook_segment_id]
+    clean_t = text.strip()
+    if is_question_or_noise(clean_t):
+        log.info("フック候補(%s)が質問文または非発話のためフック先出しをスキップ", clean_t)
+        return None
+    incomplete_tails = (" to", " and", " but", " or", " the", " a", " an", " that", " if", " so", " because", " pretty")
+    low = clean_t.rstrip(".,!?;:").lower()
+    if clean_t.endswith(",") or any(low.endswith(tail) for tail in incomplete_tails):
+        log.info("フック候補(%s)が文の途中切れのためフック先出しをスキップ", clean_t)
+        return None
+    if st < min_offset:
+        log.info("フック開始位置(%.2fs)が冒頭%.1fs未満のためフック先出しをスキップ", st, min_offset)
+        return None
+    dur = en - st
+    if not (min_dur <= dur <= max_dur):
+        log.info("フック長(%.2fs)が許容範囲(%.1f〜%.1fs)外のためフック先出しをスキップ", dur, min_dur, max_dur)
+        return None
+    if pad_before > 0 or pad_after > 0:
+        p_st, p_en = pad_segment_bounds(segs, hook_segment_id, pad_before=pad_before, pad_after=pad_after, total_dur=total_dur)
+        return (hook_segment_id, p_st, p_en)
+    return (hook_segment_id, st, en)
+
+
+def build_hook_flash_filter(
+    flash_sec: float = 0.15,
+    flash_color: str = "white",
+    has_se: bool = False,
+    edge_fade_sec: float = 0.03,
+) -> str:
+    """フック(0) + 0.15秒フラッシュ(無音バッファ/SE) + 本編(1) を結合する ffmpeg filter_complex 文字列を生成する。
+    フック末尾と本編先頭にも極短フェードを適用して境界のクリックノイズと音声衝突を防ぐ。
+    """
+    c = "black" if str(flash_color).lower() == "black" else "white"
+    fl_v = f"color=c={c}:s=1920x1080:r={FPS}:d={flash_sec:.3f},format=yuv420p[fv]"
+    if has_se:
+        se_fade = build_audio_edge_fade(flash_sec, fade_sec=min(0.02, flash_sec / 4))
+        se_tail = f",{se_fade}" if se_fade != "anull" else ""
+        fl_a = f"[2:a]{NORM_A},apad,atrim=0:{flash_sec:.3f},asetpts=PTS-STARTPTS{se_tail}[fa]"
+    else:
+        fl_a = f"anullsrc=r=48000:cl=stereo:d={flash_sec:.3f}[fa]"
+    main_in_fade = f"[1:a]afade=t=in:st=0:d={edge_fade_sec:.3f}[a1];" if edge_fade_sec > 0 else "[1:a]anull[a1];"
+    return f"{fl_v};{fl_a};{main_in_fade}[0:v][0:a][fv][fa][1:v][a1]concat=n=3:v=1:a=1[v][a]"
+
+
+def concat_hook_with_flash(cfg: dict[str, Any], hook_path: Path, main_path: Path, dst: Path) -> float:
+    """フックと本編の結合部分に 0.15秒の白フラッシュ（または黒フレーム）を挟んで結合し、フラッシュ秒数を返す。"""
+    ff = ffmpeg_bin(cfg)
+    ed = cfg.get("editor", {})
+    flash_sec = float(ed.get("hook_flash_sec", 0.15))
+    flash_color = str(ed.get("hook_flash_color", "white"))
+    se_cfg = ed.get("hook_se_path", "")
+    se_path = resolve_path(se_cfg) if se_cfg else None
+    has_se = bool(se_path and se_path.exists())
+    fcomplex = build_hook_flash_filter(flash_sec=flash_sec, flash_color=flash_color, has_se=has_se)
+    inputs = ["-i", str(hook_path), "-i", str(main_path)]
+    if has_se and se_path is not None:
+        inputs += ["-i", str(se_path)]
+    run([ff, "-y", *inputs, "-filter_complex", fcomplex, "-map", "[v]", "-map", "[a]",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(dst)])
+    return flash_sec
+
+
+def shift_words_for_hook(
+    words: list[tuple[float, float, str, int]],
+    hook_seg_id: int,
+    hook_start: float,
+    hook_end: float,
+    flash_sec: float = 0.15,
+) -> list[tuple[float, float, str, int]]:
+    """フック先出し分(hook_dur)を冒頭に配置し、本編トークンを hook_dur + flash_sec 後ろへシフトする。"""
+    hook_dur = round(max(0.0, hook_end - hook_start), 4)
+    offset = round(hook_dur + flash_sec, 4)
+    hook_words: list[tuple[float, float, str, int]] = []
+    for st, en, phrase, sid in words:
+        if sid == hook_seg_id:
+            hst = round(max(0.0, st - hook_start), 4)
+            hen = round(min(hook_dur, max(hst + 0.05, en - hook_start)), 4)
+            hook_words.append((hst, hen, phrase, -1))
+    shifted = [(round(st + offset, 4), round(en + offset, 4), phrase, sid) for st, en, phrase, sid in words]
+    return hook_words + shifted
+
+
+def normalize_clip(cfg: dict[str, Any], src: Path, dst: Path) -> None:
+    """無音カットをせず、1920x1080/30fps・48kHzステレオへ正規化する（先頭・末尾に30ms音声フェード適用で結合ノイズ防止）。"""
+    ff = ffmpeg_bin(cfg)
+    dur = probe_duration(ff, src)
+    edge_fade = float(cfg.get("editor", {}).get("cut_audio_fade_sec", 0.03))
+    afade = build_audio_edge_fade(dur, fade_sec=edge_fade)
+    af_tail = f",{afade}" if afade != "anull" else ""
+    run([ff, "-y", "-i", str(src), "-vf", NORM_V.format(fps=FPS), "-af", f"{NORM_A}{af_tail}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(dst)])
 
 
@@ -243,16 +479,22 @@ def concat_parts(cfg: dict[str, Any], part1: Path, part2: Path, dst: Path) -> No
     concat_many(cfg, [part1, part2], dst)
 
 
-def split_word_segments(words: list[Any], pause: float = 0.35) -> list[tuple[float, float, str]]:
-    """Whisperの単語タイムスタンプを、ポーズや文末記号で短い発話単位へ分割する。"""
+def split_word_segments(words: list[Any], pause: float = 0.28, max_words: int = 9) -> list[tuple[float, float, str]]:
+    """Whisperの単語タイムスタンプを、ポーズや文末・句読点・語数上限で短い発話単位へ分割する（長文の要約抜け防止）。"""
     out: list[tuple[float, float, str]] = []
     cur: list[Any] = []
     for w in words:
         if not w.word.strip():
             continue
-        if cur and (w.start - cur[-1].end >= pause or re.search(r"[.!?]$", cur[-1].word.strip())):
-            out.append((cur[0].start, cur[-1].end, "".join(x.word for x in cur).strip()))
-            cur = []
+        if cur:
+            prev_word = cur[-1].word.strip()
+            gap = w.start - cur[-1].end
+            is_punct = bool(re.search(r"[.!?]$", prev_word))
+            is_comma_split = len(cur) >= 6 and (bool(re.search(r"[,;:]$", prev_word)) or gap >= 0.15)
+            is_max_split = len(cur) >= max_words and gap >= 0.08
+            if gap >= pause or is_punct or is_comma_split or is_max_split:
+                out.append((cur[0].start, cur[-1].end, "".join(x.word for x in cur).strip()))
+                cur = []
         cur.append(w)
     if cur:
         out.append((cur[0].start, cur[-1].end, "".join(x.word for x in cur).strip()))
@@ -265,7 +507,13 @@ def transcribe_segments(cfg: dict[str, Any], media: Path) -> list[tuple[float, f
 
     w = cfg["whisper"]
     model = WhisperModel(w["model_size"], device=w.get("device", "auto"), compute_type=w["compute_type"])
-    segments, _ = model.transcribe(str(media), language=w["language"], word_timestamps=True, vad_filter=True)
+    segments, _ = model.transcribe(
+        str(media),
+        language=w["language"],
+        word_timestamps=True,
+        vad_filter=False,
+        condition_on_previous_text=False,
+    )
     out: list[tuple[float, float, str]] = []
     for s in segments:
         if s.words:
@@ -282,27 +530,34 @@ def subtitle_tokens(cfg: dict[str, Any], media: Path, emphasis: list[str], title
     return translate_segments(cfg, transcribe_segments(cfg, media), emphasis, title)
 
 
+def build_video_crop_filter(ed: dict[str, Any], zoom_idx: int) -> str:
+    """5:4クロップ前に base_zoom(1.06倍) ズームを入れて左右端・下端の元動画ロゴ見切れを消すフィルタ文字列を返す。"""
+    base_zoom = max(1.0, float(ed.get("base_zoom", 1.06)))
+    crop_expr = f"crop=ih*5/4/{base_zoom:.4f}:ih/{base_zoom:.4f}"
+    zoom = ZOOM_PATTERNS[zoom_idx % len(ZOOM_PATTERNS)]
+    if ed.get("zoom_enabled", False):
+        return (f"{crop_expr},scale=1620:1296,"
+                f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x864:fps={FPS}")
+    return f"{crop_expr},scale=1080:864"
+
+
 def render_vertical(cfg: dict[str, Any], workdir: Path, combined: str, ass: str, out: str,
                     zoom_idx: int, palette: dict[str, str], trim_end: float | None = None,
                     bgm_path: Path | None = None, video_y: int | None = None,
                     extra_vf: str = "", se_times: list[float] | None = None) -> None:
-    """参考ショート風: 黒背景に16:9素材を5:4へ中央クロップして配置＋動的ズーム＋ASS焼き込み。"""
+    """参考ショート風: 1080x1920黒背景に16:9素材を1.06倍ズーム＋5:4(1080x864)中央クロップして overlay=0:440 配置＋ASS焼き込み。"""
     ed = cfg["editor"]
-    vy = ed["video_y"] if video_y is None else video_y
-    zoom = ZOOM_PATTERNS[zoom_idx % len(ZOOM_PATTERNS)]
+    vy = int(ed.get("video_y", 440) if video_y is None else video_y)
     bg = palette.get("bg", "#000000").lstrip("#")
     fontdir = ""
     if cfg["paths"].get("font_dir"):
         fd = str(resolve_path(cfg["paths"]["font_dir"])).replace("\\", "/").replace(":", "\\:")
         fontdir = f":fontsdir='{fd}'"
-    if ed.get("zoom_enabled", False):
-        video = (f"crop=ih*5/4:ih,scale=1620:1296,"
-                 f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x864:fps={FPS},")
-    else:  # ズームなし: 5:4クロップを等倍で配置
-        video = "crop=ih*5/4:ih,scale=1080:864,"
-    evf = f"{extra_vf}," if extra_vf else ""
+    video = build_video_crop_filter(ed, zoom_idx)
+    if extra_vf:
+        video = f"{video},{extra_vf}"
     chain = (
-        f"[0:v]{video}{evf}"
+        f"[0:v]setpts=PTS-STARTPTS,{video},"
         f"pad=1080:1920:0:{vy}:color=0x{bg},setsar=1,"
         f"subtitles={ass}{fontdir},format=yuv420p[v]"
     )
@@ -347,47 +602,123 @@ def safe_filename(name: str, max_len: int = 50) -> str:
 
 def edit_clip(cfg: dict[str, Any], con: sqlite3.Connection, clip_id: int) -> Path:
     """1クリップを完成まで編集し、出力パスを返す。"""
+    from modules.translate import translate_segments_with_meta
+
     c = con.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
-    hook_sec = c["hook_end"] - c["hook_start"]
+    clip_type = c["clip_type"] if "clip_type" in c.keys() and c["clip_type"] else "single"
     wd = resolve_path(cfg["paths"]["work_dir"]) / "clips" / str(clip_id)
     wd.mkdir(parents=True, exist_ok=True)
     palette = cfg["palettes"][c["palette_idx"] % len(cfg["palettes"])]
+    emphasis = json.loads(c["emphasis"])
+    vrow = con.execute("SELECT title FROM videos WHERE video_id=?", (c["video_id"],)).fetchone()
+    vtitle = (vrow["title"] if vrow else "") or ""
+    clip_context = " / ".join(
+        x for x in (c["title"], c["description"] if "description" in c.keys() else "", c["viral_reason"] if "viral_reason" in c.keys() else "")
+        if x
+    )
+    ed = cfg.get("editor", {})
+    pad_before = float(ed.get("cut_padding_before", 0.12))
+    pad_after = float(ed.get("cut_padding_after", 0.22))
 
     seamless = (
-        cfg["editor"].get("loop_seamless", True)
+        clip_type != "ranking"
+        and ed.get("loop_seamless", False)
         and (c["hook_start"] - c["start_sec"] >= 5.0)
         and (c["end_sec"] - c["hook_start"] >= 5.0)
     )
     if seamless:
         # 無限ループ構成: [後半(hook_start〜end)] → [前半(start〜hook_start)] の順で結合
-        p1_dl = download_section(cfg, c["video_id"], c["hook_start"], c["end_sec"], wd / "part1_src.mp4")
-        p2_dl = download_section(cfg, c["video_id"], c["start_sec"], c["hook_start"], wd / "part2_src.mp4")
+        p1_dl = download_section(cfg, c["video_id"], max(0.0, c["hook_start"] - pad_before), c["end_sec"] + pad_after, wd / "part1_src.mp4")
+        p2_dl = download_section(cfg, c["video_id"], max(0.0, c["start_sec"] - pad_before), c["hook_start"] + pad_after, wd / "part2_src.mp4")
         cut_silence(cfg, p1_dl, wd / "part1_cut.mp4")
         cut_silence(cfg, p2_dl, wd / "part2_cut.mp4")
         concat_parts(cfg, wd / "part1_cut.mp4", wd / "part2_cut.mp4", wd / "combined.mp4")
         concat_parts(cfg, wd / "part2_cut.mp4", wd / "part1_cut.mp4", wd / "main_cut.mp4")
-        cleanup = (p1_dl, p2_dl, wd / "part1_cut.mp4", wd / "part2_cut.mp4", wd / "combined.mp4")
+        cleanup: tuple[Path, ...] = (p1_dl, p2_dl, wd / "part1_cut.mp4", wd / "part2_cut.mp4", wd / "combined.mp4")
+        w_segs = transcribe_segments(cfg, wd / "combined.mp4")
+        words, meta = translate_segments_with_meta(cfg, w_segs, emphasis, vtitle, context_summary=clip_context)
     else:
-        main_dl = download_section(cfg, c["video_id"], c["start_sec"], c["end_sec"], wd / "main_src.mp4")
+        from modules.analyzer import clamp_end_to_sentence, parse_json3
+
+        max_clip_sec = min(float(cfg["gemini"].get("max_clip_sec", 55)), 55.0)
+        min_clip_sec = float(cfg["gemini"].get("min_clip_sec", 20))
+        start_s = float(c["start_sec"])
+        end_s = float(c["end_sec"])
+        if end_s - start_s > max_clip_sec:
+            sub_files = sorted((resolve_path(cfg["paths"]["work_dir"]) / "subs").glob(f"{c['video_id']}*.json3"))
+            sub_segs = parse_json3(sub_files[0]) if sub_files else None
+            clamped = clamp_end_to_sentence(start_s, end_s, max_clip_sec, min_clip_sec, sub_segs)
+            end_s = clamped if clamped is not None else (start_s + max_clip_sec)
+            log.info("最大尺(%.0fs)制限により終了秒をクランプ: %.2fs → %.2fs", max_clip_sec, float(c["end_sec"]), end_s)
+            con.execute("UPDATE clips SET end_sec=? WHERE id=?", (end_s, clip_id))
+        dl_start = max(0.0, start_s - pad_before)
+        dl_end = end_s + pad_after
+        main_dl = download_section(cfg, c["video_id"], dl_start, dl_end, wd / "main_src.mp4")
         cut_silence(cfg, main_dl, wd / "main_cut.mp4")
-        if cfg["editor"].get("hook_enabled", True):
-            hook_dl = download_section(cfg, c["video_id"], c["hook_start"], c["hook_end"], wd / "hook_src.mp4")
-            normalize_hook(cfg, hook_dl, wd / "hook.mp4", hook_sec)
-            concat_parts(cfg, wd / "hook.mp4", wd / "main_cut.mp4", wd / "combined.mp4")
-            cleanup = (main_dl, hook_dl, wd / "hook.mp4", wd / "combined.mp4")
+        main_dur = probe_duration(ffmpeg_bin(cfg), wd / "main_cut.mp4")
+        w_segs = transcribe_segments(cfg, wd / "main_cut.mp4")
+        # 55秒以内の文境界で本編セグメントを切り、終了後に pad_after の余白を残す
+        cut_segs = [s for s in w_segs if s[1] <= max_clip_sec]
+        if cut_segs and cut_segs[-1][1] >= min_clip_sec:
+            w_segs = cut_segs
+            target_end = min(main_dur, w_segs[-1][1] + pad_after)
+            if target_end + 0.25 < main_dur:
+                trim_hook_segment(cfg, wd / "main_cut.mp4", 0.0, target_end, wd / "main_trimmed.mp4")
+                shutil.move(str(wd / "main_trimmed.mp4"), str(wd / "main_cut.mp4"))
+                main_dur = probe_duration(ffmpeg_bin(cfg), wd / "main_cut.mp4")
+        words, meta = translate_segments_with_meta(cfg, w_segs, emphasis, vtitle, context_summary=clip_context)
+
+        # clip_type == 'ranking' のときはコード側でフック先出しを強制オフ
+        hook_enabled = (clip_type != "ranking") and bool(ed.get("hook_enabled", True))
+        hook_min = float(cfg["gemini"].get("hook_min_sec", 1.5))
+        hook_max = float(cfg["gemini"].get("hook_max_sec", 3.5))
+        hook_offset = float(cfg["gemini"].get("hook_min_offset_sec", 10.0))
+        hook_bounds = (
+            select_valid_hook_bounds(
+                w_segs, meta.get("hook_segment_id"),
+                min_dur=hook_min, max_dur=hook_max, min_offset=hook_offset,
+                pad_before=pad_before, pad_after=pad_after, total_dur=main_dur,
+            )
+            if hook_enabled else None
+        )
+        if hook_bounds is not None:
+            h_sid, h_start, h_end = hook_bounds
+            trim_hook_segment(cfg, wd / "main_cut.mp4", h_start, h_end, wd / "hook.mp4")
+            flash_sec = concat_hook_with_flash(cfg, wd / "hook.mp4", wd / "main_cut.mp4", wd / "combined.mp4")
+            words = shift_words_for_hook(words, h_sid, h_start, h_end, flash_sec=flash_sec)
+            con.execute("UPDATE clips SET hook_start=?, hook_end=? WHERE id=?", (h_start, h_end, clip_id))
+            cleanup = (main_dl, wd / "hook.mp4", wd / "combined.mp4")
         else:
             shutil.copy2(str(wd / "main_cut.mp4"), str(wd / "combined.mp4"))
             cleanup = (main_dl, wd / "combined.mp4")
 
     total = probe_duration(ffmpeg_bin(cfg), wd / "combined.mp4")
-    emphasis = json.loads(c["emphasis"])
-    vrow = con.execute("SELECT title FROM videos WHERE video_id=?", (c["video_id"],)).fetchone()
-    vtitle = (vrow["title"] if vrow else "") or ""
-    words = subtitle_tokens(cfg, wd / "combined.mp4", emphasis, vtitle)
-    tail_pad = cfg["editor"].get("tail_pad_sec", 0.6)
-    trim_end = min(total, max(w[1] for w in words) + tail_pad) if words else total
-    bottom = c["bottom_comment"] if "bottom_comment" in c.keys() and c["bottom_comment"] else None
-    ass = build_ass(words, c["headline"], emphasis, palette, trim_end, cfg["editor"], bottom_comment=bottom)
+    tail_pad = cfg["editor"].get("tail_pad_sec", 0.2)
+    max_total_sec = min(float(cfg["gemini"].get("max_clip_sec", 55)), 55.0)
+    trim_end = min(total, max_total_sec, (max(w[1] for w in words) + tail_pad) if words else total)
+    bottom = (
+        c["bottom_comment"]
+        if ("bottom_comment" in c.keys() and c["bottom_comment"])
+        else meta.get("annotation") or None
+    )
+    cta_val = (
+        c["cta_text"]
+        if ("cta_text" in c.keys() and c["cta_text"])
+        else meta.get("cta_text") or None
+    )
+    tsub_val = (
+        c["title_sub"]
+        if ("title_sub" in c.keys() and c["title_sub"])
+        else meta.get("title_sub") or None
+    )
+    tmain_val = (
+        c["title_main"]
+        if ("title_main" in c.keys() and c["title_main"])
+        else meta.get("title_main") or c["headline"]
+    )
+    ass = build_ass(words, c["headline"], emphasis, palette, trim_end, cfg["editor"],
+                    bottom_comment=bottom, cta_text=cta_val,
+                    title_sub=tsub_val, title_main=tmain_val)
     (wd / "subs.ass").write_text(ass, encoding="utf-8")
     bgm_path = None
     if cfg["editor"].get("bgm_enabled", False) and "bgm_query" in c.keys() and c["bgm_query"]:
@@ -399,26 +730,67 @@ def edit_clip(cfg: dict[str, Any], con: sqlite3.Connection, clip_id: int) -> Pat
 
     for f in cleanup:
         f.unlink(missing_ok=True)
-    out_dir = resolve_path(cfg["paths"].get("output_dir", "output"))
+    out_dir = resolve_path(cfg["paths"].get("output_dir", "2_未投稿ストック"))
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{clip_id:03d}_{safe_filename(c['title'])}.mp4"
     shutil.move(str(wd / "final.mp4"), str(out))
-    con.execute("UPDATE clips SET status='edited', raw_path=?, output_path=?, error=NULL WHERE id=?",
-                (str(wd / "main_cut.mp4"), str(out), clip_id))
+    con.execute(
+        "UPDATE clips SET status='edited', raw_path=?, output_path=?, bottom_comment=?, cta_text=?,"
+        " title_sub=?, title_main=?, error=NULL WHERE id=?",
+        (str(wd / "main_cut.mp4"), str(out), bottom, cta_val, tsub_val, tmain_val, clip_id),
+    )
+    updated_row = con.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
+    if updated_row is not None:
+        from modules.uploader import write_clip_post_txt
+
+        write_clip_post_txt(cfg, updated_row, out)
     return out
 
 
-def edit_pending(cfg: dict[str, Any], con: sqlite3.Connection, limit: int | None = None) -> None:
-    sql = "SELECT id FROM clips WHERE status='planned' ORDER BY viral_score DESC, id ASC"
-    rows = con.execute(sql + (" LIMIT ?" if limit else ""), (limit,) if limit else ()).fetchall()
+def resolve_edit_limit(cfg: dict[str, Any], con: sqlite3.Connection, limit: int | None = None) -> int | None:
+    """今回の edit で作成する最大成功本数を決定する（None=全件, 0=ストック上限到達につきスキップ）。"""
+    if limit is not None:
+        return limit
+    acfg = cfg.get("automation", {})
+    per_run = int(acfg.get("edit_per_run", 0))
+    target_stock = int(acfg.get("target_draft_stock", 0))
+    eff: int | None = per_run if per_run > 0 else None
+    if target_stock > 0:
+        draft_cnt = con.execute("SELECT COUNT(*) FROM clips WHERE status='edited'").fetchone()[0]
+        remain = max(0, target_stock - draft_cnt)
+        eff = remain if eff is None else min(eff, remain)
+    return eff
+
+
+def edit_pending(cfg: dict[str, Any], con: sqlite3.Connection, limit: int | None = None) -> int:
+    from modules import watcher
+
+    eff_limit = resolve_edit_limit(cfg, con, limit=limit)
+    if eff_limit == 0:
+        log.info("未公開ストックが上限(target_draft_stock)に達しているため新規編集をスキップします")
+        return 0
+    raw_rows = con.execute(
+        "SELECT id, video_id, viral_score FROM clips WHERE status='planned' ORDER BY viral_score DESC, id ASC"
+    ).fetchall()
+    # 1_ネタ倉庫 に元動画(.mp4)が保存済みのネタを最優先し、次に viral_score の高い順で編集する
+    rows = sorted(
+        raw_rows,
+        key=lambda r: (watcher.find_local_source_mp4(cfg, r["video_id"]) is not None, int(r["viral_score"]), -int(r["id"])),
+        reverse=True,
+    )
+    done = 0
     for r in rows:
+        if eff_limit is not None and done >= eff_limit:
+            break
         try:
             out = edit_clip(cfg, con, r["id"])
-            log.info("編集完了 clip=%s → %s", r["id"], out)
+            done += 1
+            log.info("編集完了 (%d%s) clip=%s → %s", done, f"/{eff_limit}" if eff_limit else "", r["id"], out)
         except Exception as e:  # noqa: BLE001
             log.error("編集失敗 clip=%s: %s", r["id"], e)
             con.execute("UPDATE clips SET status='failed', error=? WHERE id=?", (str(e)[:500], r["id"]))
         con.commit()
+    return done
 
 
 def build_top5_ass(
@@ -516,8 +888,13 @@ def create_top5_video(
     emph = emphasis or []
     cur = 0.0
     seg_offset = 0
+    ed = cfg.get("editor", {})
+    pad_before = float(ed.get("cut_padding_before", 0.12))
+    pad_after = float(ed.get("cut_padding_after", 0.22))
     for i, it in enumerate(items):
-        src = download_section(cfg, video_id, it["start"], it["end"], wd / f"part{i}_src.mp4")
+        p_st = max(0.0, float(it["start"]) - pad_before)
+        p_en = float(it["end"]) + pad_after
+        src = download_section(cfg, video_id, p_st, p_en, wd / f"part{i}_src.mp4")
         cut = wd / f"part{i}_cut.mp4"
         normalize_clip(cfg, src, cut)
         dur = probe_duration(ff, cut)
@@ -560,4 +937,88 @@ def create_top5_video(
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{safe_filename(out_name)}.mp4"
     shutil.move(str(wd / "final.mp4"), str(out))
+    return out
+
+
+def register_ranking_clip(
+    con: sqlite3.Connection,
+    plan: dict[str, Any],
+    output_path: Path,
+    raw_path: Path | None = None,
+) -> int:
+    """生成済みランキング動画を clips テーブルに clip_type='ranking', status='edited' で登録し clip_id を返す。"""
+    from modules.analyzer import normalize_annotation, normalize_cta
+
+    video_id = str(plan["video_id"])
+    playlist_id = str(plan.get("playlist_id", "manual_ranking"))
+    title_top = str(plan.get("title_top", ""))
+    title_sub = str(plan.get("title_sub", ""))
+    title = str(plan.get("title") or f"{title_top} {title_sub}".strip() or plan.get("out_name", "TOP5"))
+    headline = str(plan.get("headline") or title_sub or title_top or title)[:16]
+    items = plan.get("items") or []
+    starts = [float(it["start"]) for it in items] if items else [0.0]
+    ends = [float(it["end"]) for it in items] if items else [0.0]
+    start_sec = min(starts)
+    end_sec = max(ends)
+    emphasis = json.dumps(plan.get("emphasis") or [], ensure_ascii=False)
+    description = str(plan.get("description") or f"{title_top} {title_sub}".strip())
+    palette_idx = int(plan.get("palette_idx", 0))
+    viral_score = int(plan.get("viral_score", 100))
+    bottom_comment = normalize_annotation(plan.get("bottom_comment") or plan.get("annotation"), max_len=22)
+    cta_text = normalize_cta(plan.get("cta_text"), max_len=15)
+    bgm_query = str(plan.get("bgm_query", ""))
+
+    con.execute(
+        "INSERT OR IGNORE INTO videos(video_id, playlist_id, title, status) VALUES (?,?,?,'analyzed')",
+        (video_id, playlist_id, title),
+    )
+    # clip_type == 'ranking' ではフック先出しを強制オフ (hook_start = hook_end = start_sec)
+    cur = con.execute(
+        """INSERT INTO clips(
+               video_id, start_sec, end_sec, hook_start, hook_end, title, headline,
+               emphasis, description, palette_idx, zoom_idx, status, viral_score,
+               viral_reason, bottom_comment, cta_text, bgm_query, clip_type, raw_path, output_path
+           ) VALUES (?,?,?,?,?,?,?,?,?,?,0,'edited',?,?,?,?,?,'ranking',?,?)""",
+        (
+            video_id, start_sec, end_sec, start_sec, start_sec, title, headline,
+            emphasis, description, palette_idx, viral_score,
+            "TOP5 ranking", bottom_comment, cta_text, bgm_query,
+            str(raw_path) if raw_path else None, str(output_path),
+        ),
+    )
+    return int(cur.lastrowid)
+
+
+def run_ranking_plan(cfg: dict[str, Any], con: sqlite3.Connection, plan_path: Path) -> Path:
+    """YAMLプランからTOP5ランキング動画を生成し、clips テーブルへ clip_type='ranking', status='edited' で登録する。"""
+    import copy
+    import yaml
+
+    plan = yaml.safe_load(Path(plan_path).read_text(encoding="utf-8"))
+    if not isinstance(plan, dict) or "video_id" not in plan or "items" not in plan:
+        raise ValueError(f"ランキングYAMLには video_id と items が必須です: {plan_path}")
+
+    # clip_type == 'ranking' のときはコード側でフック先出しを強制オフ
+    rank_cfg = copy.deepcopy(cfg)
+    rank_cfg.setdefault("editor", {})["hook_enabled"] = False
+    rank_cfg["editor"]["loop_seamless"] = False
+
+    title_top = str(plan.get("title_top", ""))
+    title_sub = str(plan.get("title_sub", ""))
+    out_name = str(plan.get("out_name") or plan.get("title") or f"{title_top}_{title_sub}".strip("_") or "top5")
+    out = create_top5_video(
+        rank_cfg,
+        video_id=str(plan["video_id"]),
+        title_top=title_top,
+        title_sub=title_sub,
+        items=list(plan["items"]),
+        out_name=out_name,
+        emphasis=list(plan.get("emphasis") or []),
+        bgm_query=str(plan.get("bgm_query", "")),
+        palette_idx=int(plan.get("palette_idx", 0)),
+    )
+    wd = resolve_path(rank_cfg["paths"]["work_dir"]) / "top5" / safe_filename(out_name)
+    raw = wd / "combined.mp4"
+    clip_id = register_ranking_clip(con, plan, out, raw_path=raw if raw.exists() else None)
+    log.info("ランキング動画完了 clip=%d → %s", clip_id, out)
     return out

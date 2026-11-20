@@ -1,13 +1,73 @@
 # YouTube Shorts 自動切り抜きパイプライン設定
 
-# 監視対象の再生リストID（複数可）
+# 監視対象の再生リストID（複数可・空でも自動発掘が有効なら自動でネタ収集します）
 playlists:
   - PLJH5NfOl4cVk
 
+# 海外ヒップホップ自動ネタ収集（人気動画＋最新ニュース・トレンドの自動発掘）
+discovery:
+  enabled: true
+  min_planned_clips: 4             # 未編集(planned)クリップ＋未解析動画がこの数未満になったら自動で新ネタを発掘
+  max_new_videos_per_run: 3        # 1回の自動発掘でDBへ厳選登録する元動画の最大本数
+  channels_per_run: 3              # 1回の実行で巡回するヒップホップ専門チャンネル数（ローテーション）
+  queries_per_run: 4               # 1回の実行で検索するクエリ数（ローテーション）
+  channel_fetch_limit: 8           # 各チャンネルから確認する直近動画数
+  search_fetch_limit: 8            # 各検索クエリから確認する上位動画数
+  min_duration_sec: 120            # 最短尺（2分未満のショート等は除外）
+  max_duration_sec: 3600           # 最長尺（60分以内のインタビュー・トーク・ハイライトに限定）
+  min_view_count_popular: 100000   # 人気動画枠の最低再生数（10万再生以上）
+  min_view_count_news: 15000       # 最新ニュース・チャンネル新着枠の最低再生数（1.5万再生以上）
+  use_gemini_selector: true        # 候補一覧からGeminiで「日本のショートで一番バズるネタ」を最終選抜する
+  # 最新ニュース・トレンドインタビューを自動収集する海外ヒップホップ主要チャンネル
+  channels:
+    - "https://www.youtube.com/@vladtv/videos"
+    - "https://www.youtube.com/@BreakfastClubPower1051FM/videos"
+    - "https://www.youtube.com/@hot97/videos"
+    - "https://www.youtube.com/@DrinkChamps/videos"
+    - "https://www.youtube.com/@BigBoyTV/videos"
+    - "https://www.youtube.com/@Complex/videos"
+    - "https://www.youtube.com/@ClubShayShay/videos"
+  # 最新ゴシップ・ビーフ・ニュース系クエリ（news枠）
+  news_queries:
+    - "hip hop interview beef response"
+    - "rapper walks out of interview"
+    - "rapper funny interview moment"
+    - "Kendrick Lamar Drake beef interview reaction"
+    - "rapper wild confession interview"
+    - "hip hop radio interview heated moment"
+  # 鉄板でバズるレジェンド・人気ラッパー切り抜きクエリ（popular枠）
+  popular_queries:
+    - "Eminem funny interview moments"
+    - "Kanye West wildest interview moments"
+    - "50 Cent savage funny interview"
+    - "Snoop Dogg hilarious interview story"
+    - "Mike Tyson rapper interview funny"
+    - "Kendrick Lamar rare interview"
+    - "Tyler The Creator funny interview moments"
+    - "Lil Wayne funny interview"
+    - "Drake interview funny moments"
+    - "Jay Z interview story"
+    - "Tupac interview real talk"
+    - "Ice Cube interview story"
+    - "Travis Scott interview funny"
+    - "21 Savage interview funny moments"
+    - "J Cole interview story"
+    - "Method Man Redman funny interview"
+
+# 自律実行（python main.py run）のストック・バッチ制御
+automation:
+  edit_per_run: 3                  # 1回の run で自動レンダリングする最大本数（--limit 指定時はそちらを優先）
+  target_draft_stock: 0            # 未公開の完成動画(edited)の上限（0=上限なし・毎回 edit_per_run 本ずつ生成）
+  auto_promote_candidates: true    # planned が足りない時、高スコアの candidate（予備候補）を自動昇格する
+  auto_promote_min_score: 88       # 自動昇格させる candidate の最低 viral_score
+
 paths:
-  ffmpeg: ffmpeg            # ffmpeg 実行ファイル or bin ディレクトリのパス
-  work_dir: work            # 作業用一時ファイル
-  output_dir: output        # 完成動画の納品先フォルダ
+  ffmpeg: ffmpeg                  # ffmpeg 実行ファイル or bin ディレクトリのパス
+  sources_dir: 1_ネタ倉庫         # 自動収集された元動画(.mp4)＋切り抜き候補シート(.md)
+  output_dir: 2_未投稿ストック    # 完成した未投稿ショート動画(.mp4)＋コピペ用「_投稿文.txt」
+  published_dir: 3_公開済み       # 投稿完了した動画（2_未投稿ストック からここへ移動するだけ）
+  trash_dir: 4_ボツ置き場         # イマイチだった動画（ここへ移動すればボツ扱い＆再生成されない）
+  work_dir: work                  # 作業用一時ファイル
   db: db/pipeline.db
   client_secret: client_secret.json   # Google OAuthクライアント
   token: token.json
@@ -18,8 +78,11 @@ gemini:
   translate_model: gemini-3.5-flash   # 翻訳は品質重視で上位Flashを使用
   max_clips_per_video: 3
   min_clip_sec: 20
-  max_clip_sec: 150
+  max_clip_sec: 55               # 1つの話題が終わった瞬間に切る（目標25〜48秒、最大55秒）
   hook_sec: 2.0
+  hook_min_sec: 1.5
+  hook_max_sec: 3.5
+  hook_min_offset_sec: 10.0      # フック候補はクリップ開始から10秒以降のセグメントに限定
 
 whisper:
   model_size: small
@@ -28,45 +91,66 @@ whisper:
   device: cpu               # CUDA(cublas)未導入環境向け。GPU利用時は cuda
 
 editor:
-  # 参考ショート風レイアウト: 黒背景 / 上部に縁取りタイトル / 中央に5:4クロップ動画 / 下部にCTA
+  # 参考ショート風レイアウト: 黒背景 / 上部に縁取りタイトル / 中央上寄りに5:4クロップ動画 / 下部に注釈・CTA
   font_name: "Keifont"             # 字幕（fonts/keifont.ttf）
   title_font_name: "Keifont"       # タイトル・CTA
   subtitle_font_size: 68
   subtitle_max_chars: 14
-  subtitle_margin_v: 560             # 画面下端から字幕下端まで（動画下部に重なる位置）
-  title_font_size: 104
-  title_wrap: 10
-  title_margin_v: 290                # 画面上端からタイトル上端まで
-  cta_text: "チャンネル登録\\Nよろしくお願いします"
-  cta_enabled: false                 # 下部の固定コメント/CTA表示のオン/オフ
-  cta_font_size: 80
-  cta_wrap: 12
-  cta_margin_v: 1500                 # 画面上端から下部コメント上端まで
+  subtitle_margin_v: 640             # 下中央(Alignment=2) MarginV=640 (y=1160〜1280付近)
+  title_font_size: 86
+  title_wrap: 12
+  title_margin_v: 200                # 1段時の上中央(Alignment=8) MarginV=200
+  title_sub_font_size: 86            # 上段タイトル（12字まで1行に収まる太縁取りサイズ）
+  title_sub_margin_v: 175            # 上中央(Alignment=8) MarginV=175
+  title_sub_max_chars: 12
+  title_main_font_size: 86           # 下段タイトル（上段と同じ大きさ・太縁取り・色違い）
+  title_main_margin_v: 285           # 上中央(Alignment=8) MarginV=285
+  title_main_max_chars: 12
+  annotation_font_size: 36           # 注釈フォントサイズ (34〜38)
+  annotation_outline: 1.5            # 控えめな黒フチ
+  annotation_margin_v: 520           # 下中央(Alignment=2) MarginV=520 (y=1340〜1440付近)
+  annotation_start_sec: 2.0          # 注釈の開始秒
+  annotation_duration_sec: 5.0       # 注釈の表示秒数（5秒間のみ）
+  cta_text: "これどう思う？👇"
+  cta_enabled: true                  # ラスト3.5秒のコメント誘導(CTA)表示のオン/オフ
+  cta_font_size: 54
+  cta_wrap: 18
+  cta_max_chars: 18
+  cta_margin_v: 520                  # 下中央(Alignment=2) MarginV=520 (映像下の黒余白)
+  cta_last_sec: 3.5                  # ラスト3.5秒に表示
   tail_pad_sec: 0.2                  # ループ向けに最後のセリフ終了直後でカット
   loop_fade_sec: 0.03                # 冒頭・末尾の音声微小フェード（ループ時のプチノイズ防止）
   loop_seamless: false               # [後半(hook〜end) + 前半(start〜hook)] で終わりと冒頭を繋ぐ無限ループ構成
-  hook_enabled: false                # loop_seamless=false 時、冒頭2秒フックを重複先出しするか
+  hook_enabled: false                # loop_seamless=false 時、1.5〜3.5秒の文境界フックを先出しするか
+  hook_flash_sec: 0.15               # フックと本編の間のフラッシュ秒数
+  hook_flash_color: "white"          # フラッシュ色 ("white" または "black")
+  hook_se_path: ""                   # フラッシュ時に重ねるSE音源パス（任意）
   bgm_enabled: true                  # 関連BGMの自動ミックス
   bgm_volume: 0.08                   # BGM音量比（話し声を邪魔しない控えめ音量）
   zoom_enabled: false                # 動的ズームのオン/オフ（オフ時 zoom_pattern_count は無視）
-  video_y: 528                       # 動画(1080x864)の上端Y座標
+  base_zoom: 1.06                    # 5:4クロップ前の基本ズーム倍率（端の元動画ロゴ見切れを除去）
+  video_y: 440                       # 動画(1080x864)の上端Y座標 (overlay=0:440 → y=440〜1304)
   silence_noise_db: -35
   silence_min_sec: 0.5
   silence_keep_sec: 0.15
+  cut_padding_before: 0.12           # 切り出し開始前の余白（0.10〜0.15秒）
+  cut_padding_after: 0.22            # 切り出し終了後の余白（0.20〜0.25秒、語尾のぶつ切り防止）
+  cut_audio_fade_sec: 0.03           # 各セグメント先頭・末尾の30ms極短フェード（クリックノイズ防止）
   fps: 30
 
-# テーマカラー（タイトル色/縁/CTA色/縁/強調語色/背景）。クリップごとに自動ローテーション
+# テーマカラー（上段タイトル色/縁/下段タイトル色/縁/CTA色/縁/強調語色/背景）。クリップごとに自動ローテーション
 palettes:
-  - { title: "#2979FF", title_outline: "#FFFFFF", cta: "#FFC107", cta_outline: "#7A4300", emphasis: "#FFEB3B", bg: "#000000" }
-  - { title: "#FFEB3B", title_outline: "#000000", cta: "#FF5252", cta_outline: "#FFFFFF", emphasis: "#4DD0E1", bg: "#0B0B14" }
-  - { title: "#FF4081", title_outline: "#FFFFFF", cta: "#69F0AE", cta_outline: "#00381F", emphasis: "#FFEB3B", bg: "#000000" }
-  - { title: "#FFFFFF", title_outline: "#D50000", cta: "#FFD740", cta_outline: "#3E2723", emphasis: "#FF8A65", bg: "#0A0A0A" }
-  - { title: "#00E5FF", title_outline: "#002B36", cta: "#FFFFFF", cta_outline: "#6A1B9A", emphasis: "#FFF176", bg: "#000000" }
+  - { title_sub: "#2979FF", title_sub_outline: "#FFFFFF", title: "#FFEB3B", title_outline: "#000000", cta: "#FFC107", cta_outline: "#7A4300", emphasis: "#FFEB3B", bg: "#000000" }
+  - { title_sub: "#FFEB3B", title_sub_outline: "#000000", title: "#2979FF", title_outline: "#FFFFFF", cta: "#FF5252", cta_outline: "#FFFFFF", emphasis: "#4DD0E1", bg: "#0B0B14" }
+  - { title_sub: "#2979FF", title_sub_outline: "#FFFFFF", title: "#FF4081", title_outline: "#FFFFFF", cta: "#69F0AE", cta_outline: "#00381F", emphasis: "#FFEB3B", bg: "#000000" }
+  - { title_sub: "#FFFFFF", title_sub_outline: "#2979FF", title: "#FFFFFF", title_outline: "#D50000", cta: "#FFD740", cta_outline: "#3E2723", emphasis: "#FF8A65", bg: "#0A0A0A" }
+  - { title_sub: "#00E5FF", title_sub_outline: "#002B36", title: "#FFEB3B", title_outline: "#000000", cta: "#FFFFFF", cta_outline: "#6A1B9A", emphasis: "#FFF176", bg: "#000000" }
 
 # ズームパターン数（editor.py の ZOOM_PATTERNS と一致させる）。クリップごとに自動ローテーション
 zoom_pattern_count: 4
 
 upload:
+  enabled: false            # false のときは YouTube API 予約投稿を行わず 2_未投稿ストック/ への生成までで完了
   timezone: Asia/Tokyo
   # 予約投稿のピーク時間帯（ローカル時刻）。1日あたり最大 max_uploads_per_day 枠を使う
   post_windows: ["07:30", "12:15", "18:30", "20:30", "22:00"]
@@ -74,11 +158,11 @@ upload:
   insert_cost_units: 1600
   daily_quota_units: 10000
   category_id: "24"
-  tags: ["Shorts", "切り抜き"]
+  tags: ["Shorts", "切り抜き", "HIPHOP", "洋楽"]
   credit_footer: "元動画: {source_url}\n※本動画は元動画の一部を編集して紹介するものです。"
 
 digest:
-  enabled: true
+  enabled: false            # 自動総集編の生成・投稿（一旦 output 生成までのためオフ）
   target_min_sec: 600
   target_max_sec: 900
   lookback_days: 7

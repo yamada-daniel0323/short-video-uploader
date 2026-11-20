@@ -25,6 +25,8 @@ CREATE TABLE IF NOT EXISTS clips (
     hook_end     REAL NOT NULL,
     title        TEXT NOT NULL,
     headline     TEXT NOT NULL,
+    title_sub    TEXT,
+    title_main   TEXT,
     emphasis     TEXT NOT NULL DEFAULT '[]',   -- JSON 配列
     description  TEXT,
     palette_idx  INTEGER NOT NULL DEFAULT 0,
@@ -33,13 +35,22 @@ CREATE TABLE IF NOT EXISTS clips (
     viral_score  INTEGER NOT NULL DEFAULT 0,
     viral_reason TEXT,
     bottom_comment TEXT,
+    cta_text     TEXT,
     bgm_query    TEXT,
+    clip_type    TEXT NOT NULL DEFAULT 'single', -- single / ranking
     error        TEXT,
     raw_path     TEXT,                         -- 16:9 無音カット済み素材（総集編用）
     output_path  TEXT,                         -- 縦型完成動画
     youtube_id   TEXT,
     publish_at   TEXT,                         -- UTC ISO8601
     uploaded_at  TEXT,
+    views        INTEGER NOT NULL DEFAULT 0,
+    likes        INTEGER NOT NULL DEFAULT 0,
+    comments     INTEGER NOT NULL DEFAULT 0,
+    avg_view_sec REAL,
+    avg_view_pct REAL,
+    subscribers_gained INTEGER NOT NULL DEFAULT 0,
+    stats_updated_at TEXT,
     created_at   TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS digests (
@@ -73,8 +84,30 @@ def init_db(path: Path) -> None:
             con.execute("ALTER TABLE clips ADD COLUMN viral_reason TEXT")
         if "bottom_comment" not in cols:
             con.execute("ALTER TABLE clips ADD COLUMN bottom_comment TEXT")
+        if "cta_text" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN cta_text TEXT")
         if "bgm_query" not in cols:
             con.execute("ALTER TABLE clips ADD COLUMN bgm_query TEXT")
+        if "clip_type" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN clip_type TEXT NOT NULL DEFAULT 'single'")
+        if "title_sub" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN title_sub TEXT")
+        if "title_main" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN title_main TEXT")
+        if "views" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN views INTEGER NOT NULL DEFAULT 0")
+        if "likes" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN likes INTEGER NOT NULL DEFAULT 0")
+        if "comments" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN comments INTEGER NOT NULL DEFAULT 0")
+        if "avg_view_sec" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN avg_view_sec REAL")
+        if "avg_view_pct" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN avg_view_pct REAL")
+        if "subscribers_gained" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN subscribers_gained INTEGER NOT NULL DEFAULT 0")
+        if "stats_updated_at" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN stats_updated_at TEXT")
 
 
 @contextmanager

@@ -1,8 +1,14 @@
 work/
 output/
+sources/
+1_ネタ倉庫/
+2_未投稿ストック/
+3_公開済み/
+4_ボツ置き場/
 *.db
 token.json
 client_secret.json
+client_secret*.json
 __pycache__/
 .pytest_cache/
 .venv/

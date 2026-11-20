@@ -66,27 +66,95 @@ def test_digest_select():
 def test_validate_clips_viral_priority():
     def plan(s, e, score, title):
         return analyzer.ClipPlan(
-            start_sec=s, end_sec=e, hook_start_sec=s + 10, viral_score=score,
+            start_sec=s, end_sec=e, hook_start_sec=s + 12, viral_score=score,
             viral_reason="テスト", title=title, headline=title,
             bottom_comment="ここマジで草生える", bgm_query="Kanye West Runaway instrumental",
             emphasis_words=["テスト"], description="概要",
         )
 
-    # 重複する2本のうちスコアが高い後半を採用し、時系列順に返す
-    plans = [plan(0, 70, 50, "低スコア前半"), plan(20, 90, 95, "高スコア重複"), plan(120, 190, 80, "中スコア後半")]
+    # 重複する2本のうちスコアが高い後半を採用し、時系列順に返す（各クリップは55秒以内）
+    plans = [plan(0, 45, 50, "低スコア前半"), plan(20, 68, 95, "高スコア重複"), plan(120, 165, 80, "中スコア後半")]
     res = analyzer.validate_clips(CFG, plans, 300.0)
     assert [c.title for c in res] == ["高スコア重複", "中スコア後半"]
 
 
 def test_tail_subtitle_and_bottom_comment():
-    words = [(0.0, 1.0, "最初", 0), (1.2, 2.0, "最後の発言", 1)]
+    words = [(0.0, 1.0, "最初", 0), (1.2, 11.0, "最後の発言", 1)]
     ed_on = {**CFG["editor"], "cta_enabled": True}
-    # 最後のセリフ(2.0s) + 2.0s = 4.0s でカットされる想定
-    ass = editor.build_ass(words, "見出し", [], CFG["palettes"][0], 4.0, ed_on,
-                           bottom_comment="この返しはマジで天才すぎるだろ")
-    assert "この返しはマジで\\N天才すぎるだろ" in ass
-    # 最終テロップの終了時刻が動画末尾(0:00:04.00)まで延長されていること
-    assert "Dialogue: 1,0:00:01.20,0:00:04.00,Sub,," in ass
+    # 動画全長 12.0s: 注釈は 2.0s〜7.0s (上限 12.0-4.0=8.0s 以内)、CTAはラスト3.5s (8.5s〜12.0s)
+    ass = editor.build_ass(words, "見出し", [], CFG["palettes"][0], 12.0, ed_on,
+                           bottom_comment="※この返しはマジで天才すぎる", cta_text="これどう思う？👇")
+    assert "Dialogue: 0,0:00:02.00,0:00:07.00,Annotation,,0,0,0,,{\\fad(200,300)}※この返しはマジで天才すぎる" in ass
+    assert "Dialogue: 0,0:00:08.50,0:00:12.00,Cta,,0,0,0,,{\\fad(250,0)}これどう思う？👇" in ass
+    # 最終テロップの終了時刻が動画末尾(0:00:12.00)まで延長されていること
+    assert "Dialogue: 1,0:00:01.20,0:00:12.00,Sub,," in ass
+
+
+def test_annotation_and_cta_clamp_and_coordinates():
+    words = [(0.0, 1.0, "テスト", 0)]
+    # 動画全長 9.0s の場合: 注釈の終了時刻上限は total - 4.0 = 5.0s にクランプされる (2.0s〜5.0s)
+    # CTA は 9.0 - 3.5 = 5.5s 〜 9.0s となり絶対に衝突しない
+    ass = editor.build_ass(
+        words, "見出し", [], CFG["palettes"][0], 9.0, CFG["editor"],
+        bottom_comment="※当時の生放送ハプニング", cta_text="〇〇派？△△派？",
+    )
+    assert "Dialogue: 0,0:00:02.00,0:00:05.00,Annotation,,0,0,0,,{\\fad(200,300)}※当時の生放送ハプニング" in ass
+    assert "Dialogue: 0,0:00:05.50,0:00:09.00,Cta,,0,0,0,,{\\fad(250,0)}〇〇派？△△派？" in ass
+    # 座標固定の確認: Head(Alignment=8, MarginV=200), Sub(Alignment=2, MarginV=640), Annotation/Cta(Alignment=2, MarginV=520)
+    assert ",8,15,15,200,1" in ass
+    assert ",2,30,30,640,1" in ass
+    assert "Style: Annotation," in ass and ",1.5,0,2,30,30,520,1" in ass
+    assert "Style: Cta," in ass and ",2,30,30,520,1" in ass
+    # 22文字を超える注釈はスキップされること
+    assert analyzer.normalize_annotation("※これは二十二文字を大幅に超えてしまう長すぎる注釈テストです") == ""
+
+
+def test_hook_segment_bounds_and_flash_filter():
+    w_segs = [
+        (0.0, 1.0, "too short"),                    # 1.0s (< 1.5s: NG)
+        (1.2, 3.4, "early interviewer question?"),  # 2.2s だが開始 1.2s < 10.0s のため NG
+        (12.0, 14.2, "perfect punchline at 12s!"),  # 開始 12.0s >= 10.0s かつ長さ 2.2s (1.5〜3.5s): OK
+        (15.0, 20.0, "way too long sentence"),      # 5.0s (> 3.5s: NG)
+    ]
+    assert editor.select_valid_hook_bounds(w_segs, 0) is None
+    assert editor.select_valid_hook_bounds(w_segs, 1) is None  # 10秒未満の冒頭質問は強制スキップ
+    assert editor.select_valid_hook_bounds(w_segs, 2) == (2, 12.0, 14.2)
+    assert editor.select_valid_hook_bounds(w_segs, 3) is None
+
+    # 0.15秒の白フラッシュ結合フィルタと字幕タイムスタンプのシフト検証
+    flt = editor.build_hook_flash_filter(flash_sec=0.15, flash_color="white", has_se=False)
+    assert "color=c=white:s=1920x1080:r=30:d=0.150" in flt and "concat=n=3:v=1:a=1" in flt
+    words = [(0.0, 1.0, "短い", 0), (12.0, 14.2, "最高のパンチライン", 2)]
+    shifted = editor.shift_words_for_hook(words, hook_seg_id=2, hook_start=12.0, hook_end=14.2, flash_sec=0.15)
+    # 先頭にフック字幕(0.0〜2.2s, seg_id=-1)、その後に offset=2.2+0.15=2.35s シフトされた本編字幕
+    assert shifted[0] == (0.0, 2.2, "最高のパンチライン", -1)
+    assert abs(shifted[1][0] - 2.35) < 1e-6
+
+
+def test_ranking_db_registration(tmp_path):
+    db = tmp_path / "rank.db"
+    init_db(db)
+    out_mp4 = tmp_path / "top5.mp4"
+    out_mp4.write_bytes(b"dummy")
+    plan = {
+        "video_id": "vid_top5",
+        "title_top": "カニエの伝説",
+        "title_sub": "放送事故名言TOP5",
+        "items": [
+            {"rank": 5, "label": "5位", "start": 10.0, "end": 20.0},
+            {"rank": 1, "label": "1位", "start": 50.0, "end": 65.0},
+        ],
+        "annotation": "※当時の放送記録",
+        "cta_text": "何位が好き？👇",
+    }
+    with connect(db) as con:
+        cid = editor.register_ranking_clip(con, plan, out_mp4)
+        row = con.execute("SELECT * FROM clips WHERE id=?", (cid,)).fetchone()
+        assert row["clip_type"] == "ranking"
+        assert row["status"] == "edited"
+        assert row["hook_start"] == row["hook_end"] == 10.0  # フック先出し強制オフ
+        assert row["bottom_comment"] == "※当時の放送記録"
+        assert row["cta_text"] == "何位が好き？👇"
 
 
 def test_safe_filename():
@@ -98,26 +166,92 @@ def test_snap_hook_start_and_validate_clips():
         return analyzer.ClipPlan(
             start_sec=s, end_sec=e, hook_start_sec=hook_s, viral_score=90,
             viral_reason="テスト", title=title, headline=title,
-            bottom_comment="ここマジで草生える", bgm_query="",
+            title_sub="カニエ生放送", title_main=title[:10],
+            bottom_comment="※当時の放送記録", bgm_query="",
             emphasis_words=["テスト"], description="概要",
         )
 
     segs = [
         (60.0, 68.2, "George Bush doesn't care"),
         (68.24, 70.88, "please call"),
-        (71.28, 76.08, "in the past few days"),
+        (71.28, 73.78, "in the past few days"),  # 60+10=70.0s 以降かつ 2.5s (1.5〜3.5s)
+        (74.0, 108.5, "closing statement of the topic"),
+        (118.0, 140.0, "completely different clip after 55s"),
     ]
-    # 70.0 は直前の文の末尾(70.88)の途中なので、直近の文頭 71.28 へスナップされる
-    res1 = analyzer.validate_clips(CFG, [plan(60.0, 140.0, 70.0, "後半スナップ")], 200.0, segs=segs)
+    # 1. 最大尺55秒強制: 60.0〜140.0(80秒) は start+55=115.0s 以内の文末 108.5s に切り詰められる
+    # 2. フックは開始+10秒(70.0s)以降の文頭 71.28s〜73.78s にスナップされる
+    res1 = analyzer.validate_clips(CFG, [plan(60.0, 140.0, 62.0, "後半スナップ")], 200.0, segs=segs)
+    assert res1[0].end_sec == 108.5
     assert res1[0].hook_start_sec == 71.28
-
-    # 冒頭がクライマックス(start_sec + 5 未満)なら +10秒 へ強制押し上げしない
-    res2 = analyzer.validate_clips(CFG, [plan(60.0, 140.0, 61.0, "冒頭クライマックス")], 200.0, segs=segs)
-    assert res2[0].hook_start_sec == 61.0
+    assert res1[0].hook_end_sec == 73.78
 
     # 単発の短いクリップ(20秒)も min_clip_sec=20 で採用されること
     res3 = analyzer.validate_clips(CFG, [plan(50.56, 71.0, 64.16, "単発ショート")], 200.0, segs=segs)
     assert len(res3) == 1 and res3[0].title == "単発ショート"
+
+
+def test_missing_translation_retry_and_fail():
+    from modules import translate
+    import pytest
+
+    segs = [
+        (0.0, 2.0, "first line"),
+        (2.5, 4.5, "second line missing initially"),
+        (12.0, 14.2, "third line punchline"),
+    ]
+
+    # ケース1: 初回で index=1 が欠落しても、自動再翻訳(retry_1)で補完され全セグメント揃うこと
+    def fake_retry_ok(stage, _chunk, indices):
+        if stage == "initial":
+            return translate.TranslationResult(
+                segments=[
+                    translate.TranslatedSegment(index=0, phrases=["最初の", "セリフ"]),
+                    # index=1 が欠落！
+                    translate.TranslatedSegment(index=2, phrases=["最高の", "オチ"]),
+                ],
+                hook_segment_id=2,
+                title_sub="エミネムを完封した男",
+                title_main="実は〇〇歳だった話",
+                annotation="※2007年のアルバム同日発売対決",
+                cta_text="どっち派？👇",
+            )
+        assert indices == [1]
+        return translate.MissingTranslationResult(
+            segments=[translate.TranslatedSegment(index=1, phrases=["補完された", "2行目"])]
+        )
+
+    words, meta = translate.translate_segments_with_meta(CFG, segs, [], title="テスト", retry_fn=fake_retry_ok)
+    seg_ids = {w[3] for w in words}
+    assert seg_ids == {0, 1, 2}  # 欠落なし
+    assert meta["hook_segment_id"] == 2
+    assert meta["title_sub"] == "エミネムを完封した男"
+    assert meta["title_main"] == "実は〇〇歳だった話"
+
+    # ケース2: 再翻訳リトライ後も欠落が解消されない場合は RuntimeError で確実に停止（隔離）すること
+    def fake_retry_fail(stage, _chunk, _indices):
+        if stage == "initial":
+            return translate.TranslationResult(
+                segments=[translate.TranslatedSegment(index=0, phrases=["最初"])]
+            )
+        return translate.MissingTranslationResult(segments=[])
+
+    with pytest.raises(RuntimeError, match="翻訳欠落が解消されませんでした"):
+        translate.translate_segments_with_meta(CFG, segs, [], title="テスト", retry_fn=fake_retry_fail)
+
+
+def test_two_line_title_and_base_zoom_106():
+    words = [(0.0, 1.0, "テスト", 0)]
+    ass = editor.build_ass(
+        words, "見出し", [], CFG["palettes"][0], 10.0, CFG["editor"],
+        title_sub="エミネムを完封した相手が", title_main="実は〇〇歳だった話",
+    )
+    assert "Style: HeadSub,Keifont,86," in ass
+    assert "Style: Head,Keifont,86," in ass
+    assert "Dialogue: 0,0:00:00.00,0:00:10.00,HeadSub,,0,0,0,,エミネムを完封した相手が" in ass
+    assert "Dialogue: 0,0:00:00.00,0:00:10.00,Head,,0,0,0,,実は〇〇歳だった話" in ass
+    # 5:4クロップ前に 1.06倍ズームが入っていること
+    vf = editor.build_video_crop_filter(CFG["editor"], 0)
+    assert "crop=ih*5/4/1.0600:ih/1.0600,scale=1080:864" in vf
 
 
 def test_build_top5_ass():
@@ -130,5 +264,212 @@ def test_build_top5_ass():
     assert "HeadSub,,0,0,0,,放送事故TOP5" in ass
     assert "0:00:00.00,0:00:10.00,Rank,,0,0,0,," in ass
     assert "5. 靴下姿" in ass and "0:00:05.00,0:00:10.00,Rank" in ass and "4. ガガ批判" in ass
+
+
+def test_video_ledger_publish_and_draft(tmp_path):
+    db = tmp_path / "ledger.db"
+    init_db(db)
+    ledger_md = tmp_path / "VIDEOS.md"
+    with connect(db) as con:
+        con.execute("INSERT INTO videos(video_id, playlist_id, title) VALUES ('v1', 'p1', '元動画')")
+        con.execute(
+            """INSERT INTO clips(video_id, start_sec, end_sec, hook_start, hook_end, title, headline, status, output_path)
+               VALUES ('v1', 0, 30, 0, 0, '動画A', '見出しA', 'edited', 'output/001_動画A.mp4'),
+                      ('v1', 30, 60, 30, 30, '動画B', '見出しB', 'edited', 'output/002_動画B.mp4')"""
+        )
+        ids = uploader.update_clip_publish_state(con, "001_動画A.mp4", published=True)
+        assert ids == [1]
+        uploader.export_video_ledger(CFG, con, ledger_path=ledger_md)
+        text = ledger_md.read_text(encoding="utf-8")
+        assert "公開済み（Uploaded / Published）: 1 本" in text
+        assert "下書き（完成・未公開 / Draft）: 1 本" in text
+        assert "`001_動画A.mp4`" in text and "`002_動画B.mp4`" in text
+
+
+def test_cut_padding_and_audio_edge_fade():
+    from modules import translate
+
+    # 1. 前後パディングと隣接セグメント重複時の中間点クランプ
+    segs = [
+        (10.0, 12.0, "first segment."),
+        (12.10, 14.30, "second punchline segment!"),  # 前と0.10s空き、後ろと0.16s空き
+        (14.46, 16.50, "third segment because"),      # 末尾が途中切れ('because')
+    ]
+    p_st, p_en = editor.pad_segment_bounds(segs, 1, pad_before=0.12, pad_after=0.22, total_dur=20.0)
+    # 前の終了(12.0)と開始(12.10)の中間点 12.05、終了(14.30)と次の開始(14.46)の中間点 14.38
+    assert p_st == 12.05
+    assert p_en == 14.38
+
+    # 2. 途中切れセグメント('... because')はフック候補から除外されること
+    cands = translate.eligible_hook_indices(segs, min_offset=10.0, min_dur=1.5, max_dur=3.5)
+    assert cands == [0, 1]
+    assert editor.select_valid_hook_bounds(segs, 2, min_offset=10.0) is None
+
+    # 3. 30ms極短フェードイン・アウトフィルタ（クリックノイズ防止）
+    fade_flt = editor.build_audio_edge_fade(2.0, fade_sec=0.03)
+    assert fade_flt == "afade=t=in:st=0:d=0.030,afade=t=out:st=1.970:d=0.030"
+
+    # 4. 無音カットの非対称パディング（開始前 0.12s、終了後 0.22s）
+    keep_segs = editor.compute_keep_segments([(2.0, 4.0)], 10.0, keep=0.12, pad_after=0.22)
+    assert keep_segs == [(0.0, 2.22), (3.88, 10.0)]
+
+
+def test_hiphop_discovery_filter_and_scoring(tmp_path):
+    from modules import watcher
+
+    good_news = {
+        "id": "abc12345678",
+        "title": "Kendrick Lamar & Drake Beef Story: 50 Cent Reacts in Wild Interview",
+        "duration": 600,
+        "view_count": 45000,
+        "channel": "VladTV",
+        "_source_kind": "news",
+    }
+    music_video = {
+        "id": "mv123456789",
+        "title": "Kendrick Lamar - Not Like Us (Official Music Video)",
+        "duration": 270,
+        "view_count": 50000000,
+        "_source_kind": "popular",
+    }
+    too_short = {
+        "id": "sh123456789",
+        "title": "Eminem funny moment #shorts",
+        "duration": 45,
+        "view_count": 500000,
+        "_source_kind": "popular",
+    }
+    generic_video = {
+        "id": "gen12345678",
+        "title": "General talk show episode 12",
+        "duration": 2000,
+        "view_count": 120000,
+        "_source_kind": "popular",
+    }
+
+    assert watcher.is_eligible_candidate(good_news, CFG, existing_ids=set())
+    assert not watcher.is_eligible_candidate(good_news, CFG, existing_ids={"abc12345678"})
+    assert not watcher.is_eligible_candidate(music_video, CFG)  # MV除外
+    assert not watcher.is_eligible_candidate(too_short, CFG)    # 120秒未満除外
+    assert watcher.score_candidate_heuristic(good_news) > watcher.score_candidate_heuristic(generic_video)
+    assert watcher.extract_video_id("https://www.youtube.com/watch?v=ozzoeMs9ks0&t=10s") == "ozzoeMs9ks0"
+
+
+def test_auto_promote_candidates_and_edit_limit(tmp_path):
+    db = tmp_path / "auto.db"
+    init_db(db)
+    with connect(db) as con:
+        con.execute("INSERT INTO videos(video_id, playlist_id, title) VALUES ('v1', 'p1', '元動画')")
+        con.execute(
+            """INSERT INTO clips(video_id, start_sec, end_sec, hook_start, hook_end, title, headline, status, viral_score)
+               VALUES ('v1', 0, 30, 0, 0, '高スコア候補1', '見出し1', 'candidate', 92),
+                      ('v1', 35, 65, 35, 35, '低スコア候補2', '見出し2', 'candidate', 75)"""
+        )
+        promoted = analyzer.promote_top_candidates(CFG, con)
+        assert promoted == [1]  # 88点以上の候補1のみ自動昇格
+        st1 = con.execute("SELECT status FROM clips WHERE id=1").fetchone()[0]
+        st2 = con.execute("SELECT status FROM clips WHERE id=2").fetchone()[0]
+        assert st1 == "planned" and st2 == "candidate"
+        assert editor.resolve_edit_limit(CFG, con, limit=None) == CFG["automation"]["edit_per_run"]
+        assert editor.resolve_edit_limit(CFG, con, limit=5) == 5
+
+
+def test_sync_status_folders_drag_and_drop(tmp_path):
+    db = tmp_path / "sync.db"
+    init_db(db)
+    draft_d = tmp_path / "2_未投稿ストック"
+    pub_d = tmp_path / "3_公開済み"
+    trash_d = tmp_path / "4_ボツ置き場"
+    local_cfg = {
+        **CFG,
+        "paths": {
+            **CFG["paths"],
+            "output_dir": str(draft_d),
+            "published_dir": str(pub_d),
+            "trash_dir": str(trash_d),
+        },
+    }
+    draft_d.mkdir()
+    mp4_a = draft_d / "001_テストA.mp4"
+    mp4_b = draft_d / "002_テストB.mp4"
+    mp4_a.write_bytes(b"mp4a")
+    mp4_b.write_bytes(b"mp4b")
+
+    with connect(db) as con:
+        con.execute("INSERT INTO videos(video_id, playlist_id, title) VALUES ('v1', 'p1', '元動画')")
+        con.execute(
+            """INSERT INTO clips(video_id, start_sec, end_sec, hook_start, hook_end, title, headline, status, output_path)
+               VALUES ('v1', 0, 30, 0, 0, 'テストA', '見出しA', 'edited', ?),
+                      ('v1', 30, 60, 30, 30, 'テストB', '見出しB', 'edited', ?)""",
+            (str(mp4_a), str(mp4_b)),
+        )
+        # 初回同期で _投稿文.txt が生成されること
+        uploader.sync_status_folders(local_cfg, con)
+        assert (draft_d / "001_テストA_投稿文.txt").exists()
+
+        # ユーザーがエクスプローラーで 001 を 3_公開済み、002 を 4_ボツ置き場 へ移動したことをシミュレート
+        pub_d.mkdir(exist_ok=True)
+        trash_d.mkdir(exist_ok=True)
+        mp4_a.rename(pub_d / mp4_a.name)
+        mp4_b.rename(trash_d / mp4_b.name)
+
+        changed = uploader.sync_status_folders(local_cfg, con)
+        assert changed["uploaded"] == [1]
+        assert changed["trashed"] == [2]
+        st_a = con.execute("SELECT status FROM clips WHERE id=1").fetchone()[0]
+        st_b = con.execute("SELECT status FROM clips WHERE id=2").fetchone()[0]
+        assert st_a == "uploaded"
+        assert st_b == "trashed"
+        # 取り残された _投稿文.txt も一緒に移動されていること
+        assert (pub_d / "001_テストA_投稿文.txt").exists()
+        assert not (draft_d / "001_テストA_投稿文.txt").exists()
+
+
+def test_analytics_ledger_and_title_matching(tmp_path):
+    db = tmp_path / "stats.db"
+    init_db(db)
+    ledger_md = tmp_path / "VIDEOS.md"
+    with connect(db) as con:
+        con.execute("INSERT INTO videos(video_id, playlist_id, title) VALUES ('v1', 'p1', '元動画')")
+        con.execute(
+            """INSERT INTO clips(video_id, start_sec, end_sec, hook_start, hook_end, title, headline, status,
+                                 youtube_id, views, likes, comments, avg_view_pct)
+               VALUES ('v1', 0, 30, 0, 0, 'テスト公開動画', '見出し', 'uploaded', 'yt123456789', 12345, 500, 42, 87.5)"""
+        )
+        uploader.export_video_ledger(CFG, con, ledger_path=ledger_md)
+        text = ledger_md.read_text(encoding="utf-8")
+        assert "12,345" in text
+        assert "87.5%" in text
+        assert "https://youtube.com/shorts/yt123456789" in text
+    assert uploader._norm_title_key("50セントとの大物対決 #Shorts") == uploader._norm_title_key("50セントとの大物対決")
+
+
+def test_reporter_diagnosis_and_markdown(tmp_path):
+    from modules import reporter
+
+    assert reporter.parse_iso8601_duration("PT1M28S") == 88
+    assert reporter.parse_iso8601_duration("PT49S") == 49
+    jst_str, hour_jst, _ = reporter.to_jst_info("2026-11-18T13:51:44Z")
+    assert "2026-11-18 22:51 JST" == jst_str and hour_jst == 22
+
+    db = tmp_path / "rep.db"
+    init_db(db)
+    rep_md = tmp_path / "REPORT.md"
+    with connect(db) as con:
+        con.execute("INSERT INTO videos(video_id, playlist_id, title) VALUES ('v1', 'p1', '元動画')")
+        con.execute(
+            """INSERT INTO clips(video_id, start_sec, end_sec, hook_start, hook_end, title, headline, status,
+                                 youtube_id, uploaded_at, views, likes, comments)
+               VALUES ('v1', 0, 50, 10, 12, '伸びた動画', '伸びた動画', 'uploaded', 'yt_win', '2026-11-18T13:51:44Z', 15000, 200, 5),
+                      ('v1', 50, 95, 50, 50, '伸びなかった動画', '伸びなかった動画', 'uploaded', 'yt_lose', '2026-11-19T16:30:00Z', 10, 0, 0)"""
+        )
+        out = reporter.generate_report(CFG, con, fetch_yt_details=False, use_gemini=False, out_path=rep_md)
+        text = out.read_text(encoding="utf-8")
+        assert "15,000" in text
+        assert "公開動画ごとの個別レポート" in text
+        assert "深夜帯に公開（01時台" in text
+
+
+
 
 
