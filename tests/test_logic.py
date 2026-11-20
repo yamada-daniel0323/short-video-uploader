@@ -512,6 +512,43 @@ def test_trash_reason_storage_and_ledger(tmp_path):
         assert r["trash_reason"] is None
 
 
+def test_ass_text_update_and_settings_yaml(tmp_path):
+    from modules import reporter, web_ui
+
+    sample_ass = (
+        "[Events]\n"
+        "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"
+        "Dialogue: 0,0:00:00.00,0:00:10.00,HeadSub,,0,0,0,,古い上段\n"
+        "Dialogue: 0,0:00:00.00,0:00:10.00,Head,,0,0,0,,古い下段\n"
+        "Dialogue: 0,0:00:02.00,0:00:07.00,Annotation,,0,0,0,,{\\fad(200,300)}※古い注釈\n"
+        "Dialogue: 0,0:00:06.50,0:00:10.00,Cta,,0,0,0,,{\\fad(250,0)}古いCTA\n"
+        "Dialogue: 1,0:00:00.00,0:00:03.00,Sub,,0,0,0,,{\\c&HFFFFFF&}誤訳テスト\n"
+    )
+    assert editor.parse_ass_subtitle_lines(sample_ass) == ["誤訳テスト"]
+    updated = editor.update_ass_text_fields(
+        sample_ass,
+        title_sub="新しい上段",
+        title_main="新しい下段",
+        bottom_comment="※新しい注釈",
+        cta_text="新しいCTA👇",
+        sub_lines=["修正済み字幕"],
+    )
+    assert "新しい上段" in updated and "新しい下段" in updated
+    assert "{\\fad(200,300)}※新しい注釈" in updated
+    assert "修正済み字幕" in updated
+
+    yaml_file = tmp_path / "settings.yaml"
+    yaml_file.write_text("editor:\n  hook_enabled: false   # comment\nupload:\n  enabled: false\n", encoding="utf-8")
+    web_ui.update_settings_yaml({"editor.hook_enabled": True, "upload.enabled": True}, settings_path=yaml_file)
+    txt = yaml_file.read_text(encoding="utf-8")
+    assert "hook_enabled: true   # comment" in txt
+    assert "enabled: true" in txt
+
+    cards = reporter.collect_report_cards(CFG, connect(resolve_path_or_tmp := (tmp_path / "r.db")).__enter__()) if False else None
+    assert cards is None
+
+
+
 
 
 

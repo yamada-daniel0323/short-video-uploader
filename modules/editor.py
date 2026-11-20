@@ -793,6 +793,161 @@ def edit_pending(cfg: dict[str, Any], con: sqlite3.Connection, limit: int | None
     return done
 
 
+def parse_ass_subtitle_lines(ass_text: str) -> list[str]:
+    """ASS テキストから Sub スタイルの字幕行（タグ除去済み）を抽出する。"""
+    lines: list[str] = []
+    for raw in ass_text.splitlines():
+        if raw.startswith("Dialogue:") and ",Sub," in raw:
+            parts = raw.split(",", 9)
+            if len(parts) == 10:
+                clean = re.sub(r"\{[^}]*\}", "", parts[9]).strip()
+                lines.append(clean)
+    return lines
+
+
+def update_ass_text_fields(
+    ass_text: str,
+    title_sub: str | None = None,
+    title_main: str | None = None,
+    bottom_comment: str | None = None,
+    cta_text: str | None = None,
+    sub_lines: list[str] | None = None,
+) -> str:
+    """ASS ファイルの HeadSub / Head / Annotation / Cta / Sub テキストを安全に書き換える。"""
+    out_lines: list[str] = []
+    sub_idx = 0
+    for raw in ass_text.splitlines():
+        if not raw.startswith("Dialogue:"):
+            out_lines.append(raw)
+            continue
+        parts = raw.split(",", 9)
+        if len(parts) != 10:
+            out_lines.append(raw)
+            continue
+        style = parts[3]
+        if style == "HeadSub" and title_sub is not None:
+            parts[9] = title_sub.strip()
+        elif style == "Head" and title_main is not None:
+            parts[9] = title_main.strip()
+        elif style == "Annotation" and bottom_comment is not None:
+            txt = bottom_comment.strip()
+            parts[9] = f"{{\\fad(200,300)}}{txt}" if txt else ""
+            if not txt:
+                continue
+        elif style == "Cta" and cta_text is not None:
+            txt = cta_text.strip()
+            parts[9] = f"{{\\fad(250,0)}}{txt}" if txt else ""
+            if not txt:
+                continue
+        elif style == "Sub" and sub_lines is not None and sub_idx < len(sub_lines):
+            new_sub = sub_lines[sub_idx].strip()
+            sub_idx += 1
+            if new_sub:
+                parts[9] = new_sub
+        out_lines.append(",".join(parts))
+    return "\n".join(out_lines) + "\n"
+
+
+def load_clip_ass_fields(cfg: dict[str, Any], clip_id: int) -> dict[str, Any]:
+    """work/clips/<clip_id>/subs.ass から現在焼き込まれている字幕行などを読み込む。"""
+    wd = resolve_path(cfg["paths"]["work_dir"]) / "clips" / str(clip_id)
+    ass_path = wd / "subs.ass"
+    main_cut = wd / "main_cut.mp4"
+    if not ass_path.exists():
+        return {"can_rerender": False, "sub_lines": []}
+    return {
+        "can_rerender": main_cut.exists(),
+        "sub_lines": parse_ass_subtitle_lines(ass_path.read_text(encoding="utf-8")),
+    }
+
+
+def rerender_clip_text(
+    cfg: dict[str, Any],
+    con: sqlite3.Connection,
+    clip_id: int,
+    title: str | None = None,
+    title_sub: str | None = None,
+    title_main: str | None = None,
+    bottom_comment: str | None = None,
+    cta_text: str | None = None,
+    sub_lines: list[str] | None = None,
+) -> Path:
+    """既存の main_cut.mp4 と subs.ass を流用し、テキスト変更のみを反映して高速再出力する。"""
+    c = con.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
+    if c is None:
+        raise ValueError(f"clip_id={clip_id} が見つかりません")
+    wd = resolve_path(cfg["paths"]["work_dir"]) / "clips" / str(clip_id)
+    ass_path = wd / "subs.ass"
+    main_cut = wd / "main_cut.mp4"
+    if not ass_path.exists() or not main_cut.exists():
+        raise FileNotFoundError(f"再出力に必要な作業ファイルが見つかりません: {wd}")
+
+    new_title = (title if title is not None else c["title"]).strip() or c["title"]
+    new_sub = title_sub.strip() if title_sub is not None else (c["title_sub"] or "")
+    new_main = title_main.strip() if title_main is not None else (c["title_main"] or c["headline"] or "")
+    new_ann = bottom_comment.strip() if bottom_comment is not None else (c["bottom_comment"] or "")
+    new_cta = cta_text.strip() if cta_text is not None else (c["cta_text"] or "")
+
+    updated_ass = update_ass_text_fields(
+        ass_path.read_text(encoding="utf-8"),
+        title_sub=new_sub if title_sub is not None else None,
+        title_main=new_main if title_main is not None else None,
+        bottom_comment=new_ann if bottom_comment is not None else None,
+        cta_text=new_cta if cta_text is not None else None,
+        sub_lines=sub_lines,
+    )
+    ass_path.write_text(updated_ass, encoding="utf-8")
+
+    ed = cfg.get("editor", {})
+    has_hook = abs(float(c["hook_end"]) - float(c["hook_start"])) >= 0.5
+    combined = wd / "combined.mp4"
+    cleanup: list[Path] = [combined]
+    if has_hook and not ed.get("loop_seamless", False):
+        hook_mp4 = wd / "hook.mp4"
+        trim_hook_segment(cfg, main_cut, float(c["hook_start"]), float(c["hook_end"]), hook_mp4)
+        concat_hook_with_flash(cfg, hook_mp4, main_cut, combined)
+        cleanup.append(hook_mp4)
+    else:
+        shutil.copy2(str(main_cut), str(combined))
+
+    ff = ffmpeg_bin(cfg)
+    total = probe_duration(ff, combined)
+    palette = cfg["palettes"][int(c["palette_idx"]) % len(cfg["palettes"])]
+    bgm_path = None
+    if ed.get("bgm_enabled", False) and c["bgm_query"]:
+        from modules.bgm import fetch_bgm
+
+        bgm_path = fetch_bgm(cfg, c["bgm_query"])
+
+    render_vertical(cfg, wd, "combined.mp4", "subs.ass", "final.mp4", int(c["zoom_idx"]), palette, trim_end=total, bgm_path=bgm_path)
+    for f in cleanup:
+        f.unlink(missing_ok=True)
+
+    out_dir = resolve_path(cfg["paths"].get("output_dir", "2_未投稿ストック"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    new_out = out_dir / f"{clip_id:03d}_{safe_filename(new_title)}.mp4"
+    old_out = resolve_path(c["output_path"]) if c["output_path"] else None
+    if old_out and old_out.exists() and old_out.resolve() != new_out.resolve():
+        old_txt = old_out.with_name(f"{old_out.stem}_投稿文.txt")
+        old_out.unlink(missing_ok=True)
+        old_txt.unlink(missing_ok=True)
+    shutil.move(str(wd / "final.mp4"), str(new_out))
+
+    con.execute(
+        """UPDATE clips
+           SET title=?, title_sub=?, title_main=?, bottom_comment=?, cta_text=?, output_path=?, error=NULL
+           WHERE id=?""",
+        (new_title, new_sub or None, new_main or None, new_ann or None, new_cta or None, str(new_out), clip_id),
+    )
+    row = con.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
+    if row is not None:
+        from modules.uploader import write_clip_post_txt
+
+        write_clip_post_txt(cfg, row, new_out)
+    log.info("高速再出力完了 clip=%d → %s", clip_id, new_out)
+    return new_out
+
+
 def build_top5_ass(
     words: list[tuple[Any, ...]],
     title_top: str,

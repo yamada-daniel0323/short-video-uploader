@@ -394,3 +394,94 @@ def generate_report(
     report_file = out_path or resolve_path(cfg.get("paths", {}).get("report", "REPORT.md"))
     report_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return report_file
+
+
+def parse_report_markdown_cards(md_text: str) -> tuple[str, dict[int, dict[str, str]]]:
+    """REPORT.md から総評と clip_id ごとの (verdict, cause_analysis, next_action, yt_title, jst_str) を抽出する。"""
+    summary_m = re.search(r"^>\s*\*\*総評\*\*:\s*(.+)$", md_text, flags=re.MULTILINE)
+    summary = summary_m.group(1).strip() if summary_m else ""
+    cards: dict[int, dict[str, str]] = {}
+    blocks = re.split(r"(?=^###\s+(?:🎬|⏳)\s+ID\s+\d+:)", md_text, flags=re.MULTILINE)
+    for b in blocks:
+        hm = re.match(r"^###\s+(?:🎬|⏳)\s+ID\s+(\d+):\s*(.+?)(?:（.*）)?\s*$", b, flags=re.MULTILINE)
+        if not hm:
+            continue
+        cid = int(hm.group(1))
+        yt_title = hm.group(2).strip()
+        verdict = (re.search(r"-\s*\*\*到達フェーズ\*\*:\s*(.+)", b) or [None, ""])[1].strip()
+        cause = (re.search(r"-\s*\*\*(?:原因分析|事前診断)\*\*:\s*(.+)", b) or [None, ""])[1].strip()
+        action = (re.search(r"-\s*\*\*(?:改善アクション|公開前の推奨修正)\*\*:\s*(.+)", b) or [None, ""])[1].strip()
+        jst = (re.search(r"(?:公開日時・尺|公開予定):\s*`([^`]+)`", b) or [None, ""])[1].strip()
+        cards[cid] = {
+            "yt_title": yt_title,
+            "verdict": verdict,
+            "cause_analysis": cause,
+            "next_action": action,
+            "jst_str": jst,
+        }
+    return summary, cards
+
+
+def collect_report_cards(cfg: dict[str, Any], con: sqlite3.Connection) -> dict[str, Any]:
+    """UI STEP3 表示用の構造化分析データを返す（REPORT.md のAI分析文もマージ）。"""
+    rep_path = resolve_path(cfg.get("paths", {}).get("report", "REPORT.md"))
+    md_text = rep_path.read_text(encoding="utf-8") if rep_path.exists() else ""
+    overall_summary, parsed_cards = parse_report_markdown_cards(md_text)
+
+    rows = con.execute(
+        """SELECT id, video_id, status, viral_score, start_sec, end_sec, hook_start, hook_end,
+                  title, headline, title_sub, title_main, cta_text, youtube_id, publish_at, uploaded_at,
+                  views, likes, comments, avg_view_sec, avg_view_pct
+           FROM clips WHERE youtube_id IS NOT NULL OR status='uploaded'
+           ORDER BY views DESC, id ASC"""
+    ).fetchall()
+
+    now = datetime.now(timezone.utc)
+    cards: list[dict[str, Any]] = []
+    for r in rows:
+        cid = int(r["id"])
+        p = parsed_cards.get(cid, {})
+        views = int(r["views"] or 0)
+        likes = int(r["likes"] or 0)
+        comments = int(r["comments"] or 0)
+        privacy = "private" if r["publish_at"] and not r["views"] else "public"
+        iso_time = r["publish_at"] or r["uploaded_at"]
+        jst_str, hour_jst, elapsed_h = to_jst_info(iso_time, now=now)
+        if p.get("jst_str"):
+            jst_str = p["jst_str"]
+        dur_sec = int(round(float(r["end_sec"]) - float(r["start_sec"])))
+        has_hook = abs(float(r["hook_end"]) - float(r["hook_start"])) >= 0.5
+        item = {
+            "id": cid,
+            "youtube_id": r["youtube_id"] or "",
+            "title": r["title"],
+            "yt_title": p.get("yt_title") or r["title"],
+            "privacy": privacy,
+            "jst_str": jst_str,
+            "hour_jst": hour_jst,
+            "elapsed_h": elapsed_h,
+            "dur_sec": dur_sec,
+            "views": views,
+            "likes": likes,
+            "comments": comments,
+            "like_rate": round(likes / views * 100.0, 2) if views > 0 else 0.0,
+            "avg_view_pct": r["avg_view_pct"],
+            "avg_view_sec": r["avg_view_sec"],
+            "has_hook": has_hook,
+            "tags": [],
+        }
+        pros, cons = diagnose_clip(item)
+        item["pros"] = pros
+        item["cons"] = cons
+        fb = build_fallback_clip_analysis(item)
+        item["verdict"] = p.get("verdict") or fb.verdict
+        item["cause_analysis"] = p.get("cause_analysis") or fb.cause_analysis
+        item["next_action"] = p.get("next_action") or fb.next_action
+        item["stage"] = classify_stage(views, privacy)
+        cards.append(item)
+
+    return {
+        "overall_summary": overall_summary,
+        "cards": cards,
+        "report_md": md_text,
+    }
