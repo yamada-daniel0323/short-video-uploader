@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS clips (
     bottom_comment TEXT,
     cta_text     TEXT,
     bgm_query    TEXT,
-    clip_type    TEXT NOT NULL DEFAULT 'single', -- single / ranking
+    clip_type    TEXT NOT NULL DEFAULT 'single', -- single / ranking / explainer
     error        TEXT,
     raw_path     TEXT,                         -- 16:9 無音カット済み素材（総集編用）
     output_path  TEXT,                         -- 縦型完成動画
@@ -111,6 +111,8 @@ def init_db(path: Path) -> None:
             con.execute("ALTER TABLE clips ADD COLUMN stats_updated_at TEXT")
         if "trash_reason" not in cols:
             con.execute("ALTER TABLE clips ADD COLUMN trash_reason TEXT")
+        if "script_path" not in cols:
+            con.execute("ALTER TABLE clips ADD COLUMN script_path TEXT")
 
 
 @contextmanager

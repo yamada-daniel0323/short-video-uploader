@@ -1,0 +1,104 @@
+video_id: T_o6BmTb48A
+source_title: Lil Wayne Talks Tha Carter V and Memorizing His Own Song Lyrics for Performances
+format: single
+viral_score: 92
+background_research: リル・ウェインが即興やノートなしでレコーディングを重ねる独自の音楽制作スタイルについて語っている。
+story_check:
+  setup: なぜライブ前に毎回自分の歌詞を勉強し直さなければならないのかという質問に対し...
+  punchline: 歌詞を書かないからこそ次の曲に進むと前の曲のことはすべて忘れてしまうと語った。
+  is_complete: true
+  viral_reason: 歌詞を書かないラッパーならではの「次の曲に進むと前の曲を完全に忘れる」というアーティスト特有の脳の仕組みに引き込まれるから。
+title_selection:
+  trigger: 意外な一面への共感
+  candidates:
+  - 曲を作り終えると過去の曲をすべて忘れる男
+  - リル・ウェインが自分の過去曲を忘れてしまう理由
+  - 「次の曲に進むと前の曲は忘れる」リル・ウェインの持論
+  score_reason: 誇張表現やAI構文を避け、リル・ウェインの独特な記憶の仕組みに対する興味を惹くタイトルにした。
+title: リル・ウェインが自分の過去曲を忘れてしまう理由
+title_sub: 前の曲は忘れる
+title_main: 独特すぎる記憶法
+headline: 前の曲は忘れる
+bottom_comment: ※ノートに歌詞を書かない制作スタイル
+cta_text: 曲を作ったら忘れちゃう？
+bgm_query: Lil Wayne Lollipop instrumental
+emphasis_words:
+- 書かない
+- 忘れる
+- 次の曲
+- 頭から消える
+description: ノートに歌詞を書かずに頭の中で作り続けるリル・ウェインが、新しい曲に全力を注ぐあまり過去の曲を忘れてしまう現象を明かす。
+scenes:
+- part: 1
+  start_sec: 226.0
+  end_sec: 247.78
+  duration_sec: 21.78
+  hook_start_sec: 236.34
+  hook_end_sec: 239.17
+dialogue:
+- time: 3:46〜3:48
+  start_sec: 225.96
+  end_sec: 228.19
+  en: -Yeah, what happens is, because I don't write,
+  ja: そうリリックを書かないから
+  annotation: ※紙やスマホに歌詞を書かず即興で録音する
+- time: 3:48〜3:50
+  start_sec: 228.19
+  end_sec: 230.8
+  en: what makes it so difficult is because I don't write it down.
+  ja: 厄介なのは紙に書かないからだ
+  annotation: ''
+- time: 3:50〜3:52
+  start_sec: 230.8
+  end_sec: 233.0
+  en: If you write it down, you get stuck to what's on the paper,
+  ja: 紙に書くとその文字に縛られて
+  annotation: ''
+- time: 3:52〜3:54
+  start_sec: 233.0
+  end_sec: 234.77
+  en: and you'll remember it every time just like school,
+  ja: 学校みたいに毎回覚えてしまう
+  annotation: ''
+- time: 3:54〜3:56
+  start_sec: 234.77
+  end_sec: 236.34
+  en: just like a test.
+  ja: テストみたいにね
+  annotation: ''
+- time: 3:56〜3:59
+  start_sec: 236.34
+  end_sec: 239.17
+  en: But because you don't -- because I don't write it down,
+  ja: でも俺は紙に書かないから
+  annotation: ''
+- time: 3:59〜4:00
+  start_sec: 239.17
+  end_sec: 240.84
+  en: and I just go right there from there,
+  ja: その場のノリで録音して
+  annotation: ''
+- time: 4:00〜4:02
+  start_sec: 240.84
+  end_sec: 242.14
+  en: I move on to the next song,
+  ja: すぐに次の曲へ進む
+  annotation: ''
+- time: 4:02〜4:03
+  start_sec: 242.14
+  end_sec: 243.88
+  en: which means I move on to the next thought.
+  ja: つまり思考自体が次に移るんだ
+  annotation: ''
+- time: 4:03〜4:06
+  start_sec: 243.88
+  end_sec: 246.58
+  en: I forgot whatever the last song was about.
+  ja: 前の曲の内容は完全に忘れる
+  annotation: ''
+- time: 4:06〜4:07
+  start_sec: 246.58
+  end_sec: 247.78
+  en: Yeah. -You just clear it out.
+  ja: そう頭から消えるんだ
+  annotation: ''

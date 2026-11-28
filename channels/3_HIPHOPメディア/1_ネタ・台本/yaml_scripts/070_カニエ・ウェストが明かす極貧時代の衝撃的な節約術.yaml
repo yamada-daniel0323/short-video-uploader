@@ -1,0 +1,122 @@
+video_id: ozzoeMs9ks0
+source_title: KANYE WEST FUNNIEST MOMENTS
+format: single
+viral_score: 98
+background_research: カニエ・ウェストがインタビューや楽曲で自身の金銭感覚や妻キム・カーダシアンとの関係について赤裸々に語った有名な一幕。
+story_check:
+  setup: カニエの自宅プールやジャグジーの有無についてのトークから、妻の過去の交際相手の話題へと発展する。
+  punchline: 妻は貧乏な男と付き合ったことがないと語りつつ、自身も昔は靴に白の靴墨を塗って凌ぐほど極貧だった過去を明かす。
+  is_complete: true
+  viral_reason: カニエ節全開で妻の過去の恋愛と自身の貧乏時代のエピソードを語り出す展開のシュールさと毒舌が大きな笑いを誘うため。
+title_selection:
+  trigger: 予想外の返しへの好奇心
+  candidates:
+  - カニエ・ウェストが語る極貧時代の切なすぎる節約術
+  - カニエが妻の過去の恋愛事情を暴露して現場が凍りついた瞬間
+  - 靴に靴墨を塗っていたカニエ・ウェストの過去
+  score_reason: 過剰な煽りを避け、カニエの独特なエピソードの面白さが自然に伝わるようにした。
+title: カニエ・ウェストが明かす極貧時代の衝撃的な節約術
+title_sub: 妻の恋愛語る
+title_main: 極貧時代の節約術
+headline: 極貧時代の節約術
+bottom_comment: ''
+cta_text: カニエの昔の節約術どう思う？
+bgm_query: Kanye West Runaway instrumental
+emphasis_words:
+- プール
+- ゴールドディガー
+- 靴墨
+- 貧乏
+description: カニエ・ウェストが自宅のプール事情から妻の過去の恋愛、そして自身が靴に靴墨を塗って凌いでいた極貧時代をユーモラスに語る見どころ満載のシーン。
+scenes:
+- part: 1
+  start_sec: 169.8
+  end_sec: 204.0
+  duration_sec: 34.2
+  hook_start_sec: 189.6
+  hook_end_sec: 189.6
+dialogue:
+- time: 2:49〜2:55
+  start_sec: 169.76
+  end_sec: 175.44
+  en: when's the last time you used the pool
+  ja: 最後にプールに入ったのはいつだ？
+  annotation: ''
+- time: 2:52〜2:58
+  start_sec: 172.56
+  end_sec: 178.48
+  en: i've never used our pool actually
+  ja: 家にあるプールなんて一度も入ってない
+  annotation: ''
+- time: 2:55〜3:00
+  start_sec: 175.44
+  end_sec: 180.48
+  en: what yeah can you believe that
+  ja: マジかよ信じられるか？
+  annotation: ''
+- time: 2:58〜3:02
+  start_sec: 178.48
+  end_sec: 182.88
+  en: but i love our pool you know we don't
+  ja: プールは好きだけどさ俺たちには
+  annotation: ''
+- time: 3:00〜3:05
+  start_sec: 180.48
+  end_sec: 185.2
+  en: have a jacuzzi can you believe that can
+  ja: ジャグジーがないんだぜ信じられるか？
+  annotation: ''
+- time: 3:02〜3:07
+  start_sec: 182.88
+  end_sec: 187.28
+  en: you believe we don't have a jacuzzi
+  ja: ジャグジーがないんだぞ
+  annotation: ''
+- time: 3:05〜3:09
+  start_sec: 185.2
+  end_sec: 189.6
+  en: well you know i didn't i wasn't pointing
+  ja: いや別に誰かを責めてるわけじゃ
+  annotation: ''
+- time: 3:07〜3:11
+  start_sec: 187.28
+  end_sec: 191.76
+  en: fingers i was just saying i'm not saying
+  ja: ないんだただ言いたいのは
+  annotation: ''
+- time: 3:09〜3:14
+  start_sec: 189.6
+  end_sec: 194.0
+  en: she's a gold digger i just haven't seen
+  ja: 金目当てとは言わないが見たことがない
+  annotation: ※ゴールドディガー（金目当ての女）
+- time: 3:11〜3:16
+  start_sec: 191.76
+  end_sec: 196.24
+  en: her with a lot of broke
+  ja: 彼女が貧乏人といるのを
+  annotation: ''
+- time: 3:14〜3:16
+  start_sec: 194.0
+  end_sec: 196.24
+  en: broke
+  ja: ガチの貧乏をな
+  annotation: ※ガチの貧乏人
+- time: 3:16〜3:21
+  start_sec: 196.48
+  end_sec: 201.52
+  en: this doubly broke a broke broke really
+  ja: 次元が違うレベルのマジな貧乏だ
+  annotation: ''
+- time: 3:19〜3:24
+  start_sec: 199.12
+  end_sec: 204.0
+  en: yeah you there's more than broke you can
+  ja: ああ、貧乏の上があるんだよ
+  annotation: ''
+- time: 3:21〜3:24
+  start_sec: 201.52
+  end_sec: 204.0
+  en: be drunk
+  ja: 酔っ払うレベルでな
+  annotation: ''

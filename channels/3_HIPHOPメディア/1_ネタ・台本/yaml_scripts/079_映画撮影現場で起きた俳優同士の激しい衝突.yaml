@@ -1,0 +1,261 @@
+video_id: r-Qrx-BMQSE
+source_title: 映画撮影現場での緊迫した暴力沙汰の裏側
+format: explainer
+viral_score: 95
+background_research: '映画『プレイヤー・クラブ』の撮影現場で、ベテラン俳優と若手俳優の間で激しい衝突が発生した。
+
+  現場には多量のテストステロン（男性ホルモン）が渦巻くような殺伐とした空気が流れていた。
+
+  故バーニー・マックは撮影現場でのいざこざについて「子犬を甘く見ると唇を噛まれる」と例えて警告した。
+
+  アイス・キューブらは撮影現場の緊迫した状況を鎮めるための対応に追われた。
+
+  映画の撮影現場にはエキストラを含む多くの若い女性や男性キャストが参加していた。'
+story_check:
+  setup: 映画の撮影現場で ベテランと若手が
+  punchline: 映画の撮影現場にはエキストラを含む多くの若い女性や男性キャストが参加していた。
+  is_complete: true
+  viral_reason: 解説型ショート構成（冒頭3段フック＋VOICEVOX解説＋本人映像）
+title: 映画撮影現場で起きた俳優同士の激しい衝突
+title_sub: 映画の撮影現場で ベテランと若手が
+title_main: 激しく衝突した。
+headline: 映画の撮影現場で ベテランと若手が 激しく衝突した。
+bgm_query: Ice Cube You Know How We Do It instrumental
+emphasis_words:
+- アイスキューブ
+- IceCube
+- バーニーマック
+- 映画裏話
+- HIPHOP
+hashtags:
+- '#アイスキューブ'
+- '#IceCube'
+- '#バーニーマック'
+- '#映画裏話'
+- '#HIPHOP'
+- '#Shorts'
+description: 'アイス・キューブ監督映画『プレイヤー・クラブ』の撮影現場で起きた、ベテラン俳優と若手俳優の緊迫した衝突。
+
+  血気が渦巻く現場の空気と、故バーニー・マックが残した警告「子犬を甘く見ると唇を噛まれる」の真意を本人インタビューから解説。
+
+  このエピソードの中で一番印象に残った場面はどこですか？
+
+  登場アーティスト：アイス・キューブ（Ice Cube）
+
+  挿入楽曲：♪『It Was A Good Day』 少し後でドアを開け、思う
+
+  BGM：Ice Cube You Know How We Do It instrumental'
+full_description: 'アイス・キューブ監督映画『プレイヤー・クラブ』の撮影現場で起きた、ベテラン俳優と若手俳優の緊迫した衝突。
+
+  血気が渦巻く現場の空気と、故バーニー・マックが残した警告「子犬を甘く見ると唇を噛まれる」の真意を本人インタビューから解説。
+
+  このエピソードの中で一番印象に残った場面はどこですか？
+
+  登場アーティスト：アイス・キューブ（Ice Cube）
+
+  挿入楽曲：♪『It Was A Good Day』 少し後でドアを開け、思う
+
+  BGM：Ice Cube You Know How We Do It instrumental
+
+
+  元動画: https://www.youtube.com/watch?v=r-Qrx-BMQSE&t=0s
+
+  ※本動画は元動画の一部を編集して紹介するものです。
+
+
+  #アイスキューブ #IceCube #バーニーマック #映画裏話 #HIPHOP #Shorts'
+thumbnail:
+  catch_top: 映画撮影現場で
+  catch_mid: ベテランと若手が
+  catch_main: 激しく衝突した真相
+  sec: 489.0
+  concept: 緊迫した撮影現場を語るアイス・キューブ本人の表情に3段コピーで対立を強調
+  file_name: 079_映画撮影現場で起きた俳優同士の激しい衝突_アイス・キューブ_サムネ.jpg
+  path: C:\Users\RD\dev\short-video-uploader\2_未投稿ストック\079_映画撮影現場で起きた俳優同士の激しい衝突_アイス・キューブ_サムネ.jpg
+scenes:
+- part: 1
+  start_sec: 0.0
+  end_sec: 32.9
+  duration_sec: 32.9
+rendered_lines:
+- start_sec: 0.0
+  end_sec: 3.6
+  ja: 映画の撮影現場で
+- start_sec: 1.33
+  end_sec: 3.6
+  ja: ベテランと若手が
+- start_sec: 2.37
+  end_sec: 3.6
+  ja: 激しく衝突した。
+- start_sec: 3.6
+  end_sec: 4.9
+  ja: 映画監督を務めた
+- start_sec: 4.9
+  end_sec: 5.77
+  ja: アイス・キューブは
+- start_sec: 5.77
+  end_sec: 6.9
+  ja: 対応に追われた。
+- start_sec: 6.9
+  end_sec: 9.3
+  ja: Want to dig out, hooked it up a
+- start_sec: 6.9
+  end_sec: 9.3
+  ja: ♪『It Was A Good Day』
+- start_sec: 9.3
+  end_sec: 11.5
+  ja: little later as I hit the door, thinking will
+- start_sec: 9.3
+  end_sec: 11.5
+  ja: 少し後でドアを開け、思う
+- start_sec: 11.63
+  end_sec: 12.67
+  ja: 現場には多数の
+- start_sec: 12.67
+  end_sec: 13.8
+  ja: 若い男女キャストが
+- start_sec: 13.8
+  end_sec: 14.67
+  ja: 参加していた。
+- start_sec: 14.67
+  end_sec: 16.0
+  ja: 男性の血気が渦巻く
+- start_sec: 16.0
+  end_sec: 17.4
+  ja: 殺伐とした空気だった。
+- start_sec: 17.4
+  end_sec: 18.53
+  ja: 現場の殺気立った
+- start_sec: 18.53
+  end_sec: 20.1
+  ja: 状況を本人が語った。
+- start_sec: 20.1
+  end_sec: 22.6
+  ja: ベテラン俳優たちが
+- start_sec: 22.6
+  end_sec: 25.3
+  ja: 若手と衝突していた
+- start_sec: 25.3
+  end_sec: 27.6
+  ja: 現場は殺気立っていた
+- start_sec: 27.97
+  end_sec: 28.97
+  ja: 故バーニー・マックは
+- start_sec: 28.97
+  end_sec: 30.27
+  ja: 警告の言葉を残した。
+- start_sec: 30.27
+  end_sec: 31.37
+  ja: 子犬を甘く見ると
+- start_sec: 31.37
+  end_sec: 32.9
+  ja: 唇を噛まれると語った。
+timeline:
+- type: narration
+  is_hook: true
+  disp_text: 映画の撮影現場でベテランと若手が激しく衝突した。
+  speak_text: えいがのさつえいげんばで、べてらんとわかてが、はげしくしょうとつした。
+  hook_parts:
+  - disp_text: 映画の撮影現場で
+    speak_text: えいがのさつえいげんばで、
+    visual_query: movie set conflict tension
+  - disp_text: ベテランと若手が
+    speak_text: べてらんとわかてが、
+    visual_query: actors studio argument discussion
+  - disp_text: 激しく衝突した。
+    speak_text: はげしくしょうとつした。
+    visual_query: men arguing fight conflict
+  visual_query: movie production drama fight
+- type: narration
+  is_hook: false
+  disp_text: 映画監督を務めたアイス・キューブは対応に追われた。
+  speak_text: えいがかんとくをつとめた、あいすきゅーぶは、たいおうにおわれた。
+  chunks:
+  - disp_text: 映画監督を務めた
+    speak_text: えいがかんとくをつとめた、
+    visual_query: film director behind camera
+  - disp_text: アイス・キューブは
+    speak_text: あいすきゅーぶは、
+    visual_query: Ice Cube 1990s portrait
+  - disp_text: 対応に追われた。
+    speak_text: たいおうにおわれた。
+    visual_query: stressed man walking movie set
+  visual_query: Ice Cube directing players club movie
+- type: music_clip
+  query: Ice Cube It Was A Good Day official music video
+  ss: 19.66
+  dur: 4.6
+  lines:
+  - rel_s: 0.0
+    rel_e: 2.4
+    en: Want to dig out, hooked it up a
+    ja: ♪『It Was A Good Day』
+  - rel_s: 2.4
+    rel_e: 4.6
+    en: little later as I hit the door, thinking will
+    ja: 少し後でドアを開け、思う
+- type: narration
+  is_hook: false
+  disp_text: 現場には多数の若い男女キャストが参加していた。
+  speak_text: げんばにはたすうの、わかいだんじょきゃすとが、さんかしていた。
+  chunks:
+  - disp_text: 現場には多数の
+    speak_text: げんばにはたすうの、
+    visual_query: crowded movie set extras
+  - disp_text: 若い男女キャストが
+    speak_text: わかいだんじょきゃすとが、
+    visual_query: young actors on set
+  - disp_text: 参加していた。
+    speak_text: さんかしていた。
+    visual_query: film crew actors crowd
+  visual_query: young movie cast extras 1990s
+- type: narration
+  is_hook: false
+  disp_text: 男性の血気が渦巻く殺伐とした空気だった。
+  speak_text: だんせいのけっきがうずまく、さつばつとしたくうきだった。
+  chunks:
+  - disp_text: 男性の血気が渦巻く
+    speak_text: だんせいのけっきがうずまく、
+    visual_query: angry men arguing confrontation
+  - disp_text: 殺伐とした空気だった。
+    speak_text: さつばつとしたくうきだった。
+    visual_query: street argument men tension
+  visual_query: hostile environment men shouting
+- type: narration
+  is_hook: false
+  disp_text: 現場の殺気立った状況を本人が語った。
+  speak_text: げんばのさっきだった、じょうきょうをほんにんがかたった。
+  chunks:
+  - disp_text: 現場の殺気立った
+    speak_text: げんばのさっきだった、
+    visual_query: serious interview setting studio
+  - disp_text: 状況を本人が語った。
+    speak_text: じょうきょうをほんにんがかたった。
+    visual_query: Ice Cube talking interview microphone
+  visual_query: Ice Cube interview speech close up
+- type: video_clip
+  clip_id: clip_1
+- type: narration
+  is_hook: false
+  disp_text: 故バーニー・マックは警告の言葉を残した。
+  speak_text: こばーにーまっくは、けいこくのことばをのこした。
+  chunks:
+  - disp_text: 故バーニー・マックは
+    speak_text: こばーにーまっくは、
+    visual_query: Bernie Mac
+  - disp_text: 警告の言葉を残した。
+    speak_text: けいこくのことばをのこした。
+    visual_query: comedy stage microphone spotlight
+  visual_query: comedy stage spotlight
+- type: narration
+  is_hook: false
+  disp_text: 子犬を甘く見ると唇を噛まれると語った。
+  speak_text: こいぬをあまくみると、くちびるをかまれるとかたった。
+  chunks:
+  - disp_text: 子犬を甘く見ると
+    speak_text: こいぬをあまくみると、
+    visual_query: small dog barking biting
+  - disp_text: 唇を噛まれると語った。
+    speak_text: くちびるをかまれるとかたった。
+    visual_query: angry puppy barking dog
+  visual_query: angry puppy biting warning metaphor

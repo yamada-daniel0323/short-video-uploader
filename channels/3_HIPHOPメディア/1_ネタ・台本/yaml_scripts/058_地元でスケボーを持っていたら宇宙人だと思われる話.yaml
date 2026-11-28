@@ -1,0 +1,98 @@
+video_id: T_o6BmTb48A
+source_title: Lil Wayne Talks Tha Carter V and Memorizing His Own Song Lyrics for Performances
+format: single
+viral_score: 88
+background_research: ニューオーリンズ出身のリル・ウェインが自身の育ったハードな環境についてユーモアを交えて振り返っている。
+story_check:
+  setup: 地元ニューオーリンズでスケートボードを始めたのかと聞かれ...
+  punchline: そんな街でスケボーなんか持っていたら宇宙人が攻めてきたと思われると冗談を飛ばした。
+  is_complete: true
+  viral_reason: 故郷ニューオーリンズの治安の悪さを宇宙人襲来に例えたシュールなユーモアが笑いを誘うから。
+title_selection:
+  trigger: 権威×シュールな笑い
+  candidates:
+  - 地元でスケボーを持っていたら宇宙人だと思われる話
+  - リル・ウェインが語る治安の良すぎる地元の思い出
+  - 「UFOが落ちてきたのかと思われる」過酷な地元事情
+  score_reason: ユーモラスな例え話をそのまま自然なタイトルに落とし込み、視聴者の好奇心を惹きつける形にした。
+title: 地元でスケボーを持っていたら宇宙人だと思われる話
+title_sub: 地元でスケボーは
+title_main: 宇宙人扱いされる
+headline: 地元でスケボーは
+bottom_comment: ※生まれ育ったニューオーリンズでの思い出
+cta_text: あなたの地元はどんな場所？
+bgm_query: Lil Wayne Got Money instrumental
+emphasis_words:
+- ニューオーリンズ
+- スケボー
+- 宇宙人
+- ブロック
+description: ニューオーリンズ出身のリル・ウェインが、地元の過酷さとスケートボードに対する周囲の反応をユーモアたっぷりに語る。
+scenes:
+- part: 1
+  start_sec: 96.9
+  end_sec: 114.35
+  duration_sec: 17.45
+  hook_start_sec: 108.58
+  hook_end_sec: 110.48
+dialogue:
+- time: 1:36〜1:36
+  start_sec: 95.66
+  end_sec: 96.93
+  en: -That didn't happen, right?
+  ja: そんな訳ないよね？
+  annotation: ''
+- time: 1:36〜1:39
+  start_sec: 96.93
+  end_sec: 99.1
+  en: -No, you bring a skateboard through my neighborhood,
+  ja: いや俺の地元でスケボーを持ち歩いたら
+  annotation: ''
+- time: 1:39〜1:43
+  start_sec: 99.1
+  end_sec: 103.34
+  en: I told them earlier, that's when the UFO just hit the block.
+  ja: さっきも言ったがUFOがブロックに着陸した騒ぎだ
+  annotation: ''
+- time: 1:43〜1:45
+  start_sec: 103.34
+  end_sec: 105.14
+  en: -Thinking aliens. -Exactly.
+  ja: 「宇宙人か！？」と思うんだねまさにそう
+  annotation: ''
+- time: 1:45〜1:46
+  start_sec: 105.14
+  end_sec: 106.47
+  en: -Well, how'd you get into skating?
+  ja: スケボーを始めたきっかけは？
+  annotation: ''
+- time: 1:46〜1:48
+  start_sec: 106.47
+  end_sec: 108.57
+  en: -Having too much time to myself.
+  ja: 暇を持て余しすぎてね
+  annotation: ''
+- time: 1:48〜1:50
+  start_sec: 108.58
+  end_sec: 110.48
+  en: Sitting down, watching TV every day,
+  ja: 毎日テレビばかり見てて
+  annotation: ''
+- time: 1:50〜1:52
+  start_sec: 110.48
+  end_sec: 112.64
+  en: I ran into this channel I started watching every day,
+  ja: あるチャンネルを毎日観るようになって
+  annotation: ''
+- time: 1:52〜1:54
+  start_sec: 112.64
+  end_sec: 114.35
+  en: and this kid was on there skating.
+  ja: そこにスケボーに乗るガキが出てた
+  annotation: ''
+- time: 1:54〜1:54
+  start_sec: 114.35
+  end_sec: 117.95
+  en: And I started watching exactly how much fun he was having,
+  ja: どれだけ楽しそうに滑っているかずっと見てたんだ
+  annotation: ''

@@ -1,0 +1,64 @@
+# 制作台本（工程2：企画・背景調査・構成・翻訳・注釈設計）
+video_id: "x4cjvuk18vo"
+source_title: "Eminem’s most savage moments"
+
+# 【工程1：条件分岐判定】
+format: "single"   # 1本完結型（single） / 複数まとめ（ranking）
+branch_reason: >
+  元動画は12以上の短いクリップのコンピレーションだが、0:11〜0:29の約17秒区間が
+  「偽ビーフの煽り（フリ）→ 真顔で『誰？』×2（オチ）→ 即退場」まで1シーン単体で
+  完璧に完結しており、短尺ループ再生との相性が非常に高いため single（1本完結）を選択。
+
+# 【背景リサーチ結果（Web検索による裏取り）】
+research:
+  event: "2013年11月10日 MTV Europe Music Awards (EMA) ＠アムステルダム"
+  interviewer: "ウィル・フェレル（映画『俺たちニュースキャスター』の主人公ロン・バーガンディ役）"
+  target_person: "Afrojack（オランダ出身の世界的DJ／プロデューサー）"
+  context: >
+    エミネムが Global Icon Award を受賞した授賞式での余興コント。
+    ニュースキャスター役のロン・バーガンディが「アフロジャックがお前の悪口を言っていたぞ」と
+    あえてビーフ（対立）を煽ったところ、エミネムが一切表情を変えずに「誰？」と返し、
+    名前を聞き直したうえで再び「誰？」と突き放して去っていく伝説の塩対応シーン。
+
+# 【タイトル・メタデータ設計】
+# ネタバレなし・誇張なし・結果のフック（「どんな一言で黙らせたのか？」）が自然に伝わる表現
+title: "エミネムが一言だけで相手を黙らせた"
+title_sub: "エミネムが一言だけで"
+title_main: "相手を黙らせた"
+headline: "相手を黙らせた"
+cta_text: "エミネムのこの返しどう思う？👇"
+bgm_query: ""   # 会場の歓声と間（ま）が命のシーンなので別BGMは入れない（または極小）
+
+# 【シーン構成 & フック方針】
+scenes:
+  - part: 1
+    start_sec: 11.5
+    end_sec: 28.5
+    hook_enabled: false   # 17秒の超短尺かつ冒頭3秒から本題に入るため、重複先出しせずループ再生を狙う
+    note: "黒いフェード明け(11.5s)から握手で退場(28.5s)まで。他のシーンは1フレームも混ぜない。"
+
+# 【確定セリフ訳 ＆ タイムスタンプ注釈プラン】
+dialogue_and_annotations:
+  - time: "0:00〜0:06 (元12.0s〜18.0s)"
+    speaker: "ロン・バーガンディ（ウィル・フェレル）"
+    en: "One last question, I hate to stir it up, but Afrojack has been talking shit about you. Anything you want to say?"
+    ja: "最後に1つだけ…揉め事は嫌なんだが、アフロジャックがお前の悪口を言ってたぞ。何か言い返すことは？"
+    annotation: "※2013年MTV授賞式で俳優W・フェレルのコント"
+    annotation_duration: 4.5
+
+  - time: "0:06〜0:08 (元18.0s〜20.0s)"
+    speaker: "エミネム / ロン"
+    en: "Who? / Afrojack."
+    ja: "誰？ / アフロジャックだよ"
+    annotation: "※世界的人気DJアフロジャックへの塩対応"
+    annotation_duration: 4.0
+
+  - time: "0:09〜0:12 (元21.0s〜24.0s)"
+    speaker: "エミネム"
+    en: "Who?"
+    ja: "誰だそれ？"
+
+  - time: "0:12〜0:16 (元24.0s〜28.5s)"
+    speaker: "ロン・バーガンディ"
+    en: "That's what I thought. Thank you, thank you Eminem."
+    ja: "だよな（笑）ありがとうエミネム！"

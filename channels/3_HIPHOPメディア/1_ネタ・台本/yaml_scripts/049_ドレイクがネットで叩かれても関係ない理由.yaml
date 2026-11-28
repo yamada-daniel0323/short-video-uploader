@@ -1,0 +1,342 @@
+video_id: lO6q33TU0kA
+source_title: '21 Savage Told Drake Not To Get Into Kendrick Beef: "He Can''t Win"'
+format: single
+viral_score: 90
+background_research: ネット上の世論と実際の商業的成功の乖離について、ストリーミングの数字をもとに冷静に分析しているシーン。
+story_check:
+  setup: ドレイクが今回の抗争で大きなダメージを受けたのかどうかについて議論が交わされる。
+  punchline: インターネット上では叩かれていても、今年も一番ストリーミングされている事実には勝てないと主張する。
+  is_complete: true
+  viral_reason: ネットの批判と実際のストリーミング数のギャップについて、数字を突きつけて一刀両断するリアリティがあるから
+title_selection:
+  trigger: ネットの批判と現実の数字のギャップ
+  candidates:
+  - ネットで叩かれても関係ない理由
+  - ドレイクが受けたダメージの正体
+  - ネットの評価とストリーミングの真実
+  - 21サヴェージが語るドレイクの現実
+  score_reason: 過激なワードを使わず、数字という動かぬ事実に基づく冷静な意見を引き立てるタイトルにしたため。
+title: ドレイクがネットで叩かれても関係ない理由
+title_sub: ドレイクが叩かれても
+title_main: 関係ない理由
+headline: 関係ない理由
+bottom_comment: ※ドレイクのダメージについての議論
+cta_text: ネットの意見と実際の再生数、
+bgm_query: Drake instrumental
+emphasis_words:
+- インターネット
+- ダメージ
+- ストリーミング
+- 現実
+- 数字
+description: ネット上では批判にさらされたドレイクだが、実際のストリーミング再生数では依然としてトップを走っているという現実について議論する。
+scenes:
+- part: 1
+  start_sec: 425.9
+  end_sec: 467.2
+  duration_sec: 41.3
+  hook_start_sec: 435.92
+  hook_end_sec: 438.32
+dialogue:
+- time: 7:05〜7:05
+  start_sec: 422.32
+  end_sec: 425.92
+  en: future, the near future, we'll see them
+  ja: 近い将来にふたりが
+  annotation: ''
+- time: 7:05〜7:07
+  start_sec: 424.72
+  end_sec: 427.52
+  en: work together again.
+  ja: また共演するかもな
+  annotation: ''
+- time: 7:05〜7:09
+  start_sec: 425.92
+  end_sec: 429.6
+  en: '>> Do you do you think the damage is done?'
+  ja: ダメージは大きかったと思う？
+  annotation: ''
+- time: 7:07〜7:10
+  start_sec: 427.52
+  end_sec: 430.88
+  en: Do you think like Drake took a hit?
+  ja: ドレイクはダメージを受けたかな？
+  annotation: ''
+- time: 7:09〜7:11
+  start_sec: 429.6
+  end_sec: 431.44
+  en: '>> Do I think he took a hit?'
+  ja: 打撃を受けたと思うか？
+  annotation: ''
+- time: 7:10〜7:14
+  start_sec: 430.88
+  end_sec: 434.72
+  en: '>> Yeah.'
+  ja: ああ
+  annotation: ''
+- time: 7:11〜7:15
+  start_sec: 431.44
+  end_sec: 435.92
+  en: '>> No. He''s still the number one stream'
+  ja: いや彼は今年も
+  annotation: ''
+- time: 7:14〜7:16
+  start_sec: 434.72
+  end_sec: 436.24
+  en: this year.
+  ja: ストリーミング首位だ
+  annotation: ''
+- time: 7:15〜7:18
+  start_sec: 435.92
+  end_sec: 438.32
+  en: '>> Yeah.'
+  ja: まあな
+  annotation: ''
+- time: 7:16〜7:19
+  start_sec: 436.24
+  end_sec: 439.76
+  en: '>> I feel like he took an internet hit. But'
+  ja: インターネットでの話だろ
+  annotation: ''
+- time: 7:18〜7:21
+  start_sec: 438.32
+  end_sec: 441.04
+  en: then it be like, damn. Did you take an
+  ja: でも考えてみろよ
+  annotation: ''
+- time: 7:19〜7:22
+  start_sec: 439.76
+  end_sec: 442.72
+  en: internet hit? Cuz streaming, you got to
+  ja: ネットで叩かれても
+  annotation: ''
+- time: 7:21〜7:24
+  start_sec: 441.04
+  end_sec: 444.08
+  en: go on the internet to stream.
+  ja: ストリーミングもネットだぞ
+  annotation: ''
+- time: 7:22〜7:25
+  start_sec: 442.72
+  end_sec: 445.84
+  en: '>> He took a hit.'
+  ja: ダメージはあるさ
+  annotation: ''
+- time: 7:24〜7:27
+  start_sec: 444.08
+  end_sec: 447.04
+  en: '>> He did. He took a hit.'
+  ja: 確実に打撃だ
+  annotation: ''
+- time: 7:25〜7:28
+  start_sec: 445.84
+  end_sec: 448.24
+  en: '>> It''s so much more to'
+  ja: もっと深い問題さ
+  annotation: ''
+- time: 7:27〜7:30
+  start_sec: 447.04
+  end_sec: 450.08
+  en: '>> He can rebuild. [laughter]'
+  ja: 巻き返せるさ（笑）
+  annotation: ''
+- time: 7:28〜7:31
+  start_sec: 448.24
+  end_sec: 451.6
+  en: But he took a hit. I I think he can
+  ja: でもダメージは受けた
+  annotation: ''
+- time: 7:30〜7:33
+  start_sec: 450.08
+  end_sec: 453.2
+  en: rebuild, but I do think the way that the
+  ja: 復活はできるだろうが
+  annotation: ''
+- time: 7:31〜7:35
+  start_sec: 451.6
+  end_sec: 455.04
+  en: internet is set up when they go against
+  ja: インターネットで
+  annotation: ''
+- time: 7:33〜7:36
+  start_sec: 453.2
+  end_sec: 456.56
+  en: you, it does put a little cl cuz people
+  ja: 一斉に叩かれると
+  annotation: ''
+- time: 7:35〜7:38
+  start_sec: 455.04
+  end_sec: 458.64
+  en: not even screaming about Iceman.
+  ja: 評判はガタ落ちする
+  annotation: ''
+- time: 7:36〜7:40
+  start_sec: 456.56
+  end_sec: 460.16
+  en: '>> Yeah, but to 21''s point, yeah, the'
+  ja: でも21が言うように
+  annotation: ''
+- time: 7:38〜7:41
+  start_sec: 458.64
+  end_sec: 461.52
+  en: internet might be feeling away, but he's
+  ja: インターネットで批判されようが
+  annotation: ''
+- time: 7:40〜7:42
+  start_sec: 460.16
+  end_sec: 462.32
+  en: still the number one screamed artist.
+  ja: 再生数は圧倒的1位だ
+  annotation: ''
+- time: 7:41〜7:43
+  start_sec: 461.52
+  end_sec: 463.84
+  en: '>> 100%.'
+  ja: 100%その通り
+  annotation: ''
+- time: 7:42〜7:47
+  start_sec: 462.32
+  end_sec: 467.12
+  en: '>> So,'
+  ja: じゃあ
+  annotation: ''
+- time: 7:43〜7:47
+  start_sec: 463.84
+  end_sec: 467.68
+  en: does it really matter? 67 or
+  ja: ネットの反応なんて
+  annotation: ''
+- time: 7:47〜7:48
+  start_sec: 467.12
+  end_sec: 469.76
+  en: what the hell?
+  ja: 現実の数字の前には関係ないだろ？
+  annotation: ''
+- time: 7:47〜7:48
+  start_sec: 467.68
+  end_sec: 470.72
+  en: '>> Yeah. 21 also uh called Atlanta a'
+  ja: アトランタの件もそうだ
+  annotation: ''
+rendered_annotations:
+- start_sec: 2.0
+  end_sec: 7.0
+  text: ※ドレイクのダメージについての議論
+- start_sec: 33.53
+  end_sec: 36.53
+  text: ※ラッパー21サヴェージの持論への言及
+rendered_lines:
+- start_sec: 0.0
+  end_sec: 0.9
+  ja: ネットの批判も
+- start_sec: 0.9
+  end_sec: 2.56
+  ja: 現実の数字の前には関係ない
+- start_sec: 2.77
+  end_sec: 3.67
+  ja: 致命的なダメージを
+- start_sec: 3.67
+  end_sec: 4.37
+  ja: 受けたと思う？
+- start_sec: 4.55
+  end_sec: 5.37
+  ja: ドレイクは打撃を
+- start_sec: 5.37
+  end_sec: 6.09
+  ja: 喰らったかな？
+- start_sec: 6.69
+  end_sec: 7.59
+  ja: 打撃を喰らったかだと？
+- start_sec: 7.75
+  end_sec: 7.93
+  ja: ああ
+- start_sec: 8.27
+  end_sec: 8.59
+  ja: いや
+- start_sec: 9.53
+  end_sec: 11.13
+  ja: 今年もストリーミングで
+- start_sec: 11.13
+  end_sec: 12.15
+  ja: 圧倒的1位だぞ
+- start_sec: 12.87
+  end_sec: 14.13
+  ja: インターネット上でダメージを
+- start_sec: 14.13
+  end_sec: 14.85
+  ja: 受けた感じはある
+- start_sec: 15.27
+  end_sec: 16.09
+  ja: でもなダン
+- start_sec: 16.19
+  end_sec: 17.17
+  ja: ネットで負けたと言えるか？
+- start_sec: 17.27
+  end_sec: 17.96
+  ja: ストリーミングするのも
+- start_sec: 17.96
+  end_sec: 18.47
+  ja: インターネットを
+- start_sec: 18.47
+  end_sec: 18.91
+  ja: 使うんだからな
+- start_sec: 19.61
+  end_sec: 20.43
+  ja: ダメージは受けてるよトニー
+- start_sec: 20.95
+  end_sec: 21.39
+  ja: 間違いない
+- start_sec: 21.69
+  end_sec: 22.41
+  ja: 打撃を受けたさ
+- start_sec: 22.65
+  end_sec: 23.97
+  ja: 問題はもっと複雑だ
+- start_sec: 23.97
+  end_sec: 24.55
+  ja: 復活できるさ
+- start_sec: 25.05
+  end_sec: 25.49
+  ja: どんなダメージを
+- start_sec: 25.49
+  end_sec: 25.87
+  ja: 受けたと思う？
+- start_sec: 26.35
+  end_sec: 27.27
+  ja: 彼は巻き返せるさ
+- start_sec: 27.41
+  end_sec: 28.62
+  ja: でもインターネットの
+- start_sec: 28.62
+  end_sec: 29.23
+  ja: 構造として
+- start_sec: 29.29
+  end_sec: 31.49
+  ja: 世間が敵に回ると影が差す
+- start_sec: 31.49
+  end_sec: 33.37
+  ja: 誰も曲を聴かなくなる
+- start_sec: 33.53
+  end_sec: 34.79
+  ja: だが21の言う通り
+- start_sec: 35.19
+  end_sec: 36.73
+  ja: インターネットで叩かれようが
+- start_sec: 36.79
+  end_sec: 38.29
+  ja: 現実のトップは今も彼だ
+- start_sec: 38.49
+  end_sec: 38.91
+  ja: 100%そうだな
+- start_sec: 38.91
+  end_sec: 39.81
+  ja: ネットの批判も
+- start_sec: 39.81
+  end_sec: 41.47
+  ja: 現実の数字の前には関係ない
+- start_sec: 41.59
+  end_sec: 42.05
+  ja: その通り
+- start_sec: 42.39
+  end_sec: 43.07
+  ja: 全くね

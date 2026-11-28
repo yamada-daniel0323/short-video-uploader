@@ -1,0 +1,260 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=lHoVJMCwyXI",
+  "project_name": "Penny_Final_7Blocks",
+  "output_dir": "capcut_kit_final",
+  "output_base_video": "penny_final_base_with_zoom.mp4",
+  "output_clean_video": "penny_final_base_clean.mp4",
+  "output_preview_video": "penny_final_preview_with_subs.mp4",
+  "output_narration_wav": "penny_final_track_narration.wav",
+  "output_original_wav": "penny_final_track_original.wav",
+  "output_se_wav": "penny_final_track_se.wav",
+  "output_mixed_wav": "penny_final_track_mixed.wav",
+  "top_title_line1": "ライブに上がった普通の少女",
+  "top_title_line2": "直後に起きた衝撃の逆転劇",
+  "credit_text": "引用元：@anees",
+  "tts_voice": "ja-JP-KeitaNeural",
+  "segments": [
+    {
+      "id": 1,
+      "name": "01_hook_narration",
+      "role": "narration",
+      "src_start": 1.5,
+      "src_end": 4.5,
+      "zoom_type": "none",
+      "se_type": "whoosh",
+      "tts_speed": "+25%",
+      "seamless_zero_tail": false,
+      "narration": "ライブステージに上げられた小さな女の子に、とんでもないことが起きます。",
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.5,
+          "anim_type": "normal_popup",
+          "text": "ステージに上がった少女に",
+          "highlights": [],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}ステージに上がった少女に"
+        },
+        {
+          "rel_start": 1.5,
+          "rel_end": 3.0,
+          "anim_type": "normal_popup",
+          "text": "とんでもないことが起きる",
+          "highlights": [
+            {"word": "とんでもないこと", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}{\\c&H00E6FF&}とんでもないこと{\\c&HFFFFFF&}が起きる"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "02_original_show",
+      "role": "original",
+      "src_start": 9.5,
+      "src_end": 13.5,
+      "zoom_type": "none",
+      "se_type": "none",
+      "tts_speed": "+25%",
+      "seamless_zero_tail": false,
+      "narration": null,
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 2.0,
+          "anim_type": "normal_popup",
+          "text": "「今ここは君の観客だ！」",
+          "highlights": [
+            {"word": "君の観客", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}「今ここは{\\c&H00E6FF&}君の観客{\\c&HFFFFFF&}だ！」"
+        },
+        {
+          "rel_start": 2.0,
+          "rel_end": 4.0,
+          "anim_type": "normal_popup",
+          "text": "「ここは君のショーだぞ！」",
+          "highlights": [
+            {"word": "君のショーだぞ！", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}「ここは{\\c&H00E6FF&}君のショーだぞ！{\\c&HFFFFFF&}」"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "03_freeze_narration",
+      "role": "narration",
+      "src_start": 38.5,
+      "src_end": 41.0,
+      "zoom_type": "none",
+      "se_type": "none",
+      "tts_speed": "+28%",
+      "seamless_zero_tail": false,
+      "narration": "しかし、いざ自分の番になると緊張で固まってしまいます。",
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.2,
+          "anim_type": "normal_popup",
+          "text": "しかし自分の番になると",
+          "highlights": [],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}しかし自分の番になると"
+        },
+        {
+          "rel_start": 1.2,
+          "rel_end": 2.5,
+          "anim_type": "normal_popup",
+          "text": "緊張で固まってしまう",
+          "highlights": [
+            {"word": "緊張で固まって", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}{\\c&H00E6FF&}緊張で固まって{\\c&HFFFFFF&}しまう"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "04_original_follow",
+      "role": "original",
+      "src_start": 41.0,
+      "src_end": 46.5,
+      "zoom_type": "none",
+      "se_type": "none",
+      "tts_speed": "+25%",
+      "seamless_zero_tail": false,
+      "narration": null,
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.8,
+          "anim_type": "normal_popup",
+          "text": "「一緒にやろうか？」",
+          "highlights": [],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}「一緒にやろうか？」"
+        },
+        {
+          "rel_start": 1.8,
+          "rel_end": 3.7,
+          "anim_type": "normal_popup",
+          "text": "「好きなこと言っていいよ」",
+          "highlights": [
+            {"word": "好きなこと", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}「{\\c&H00E6FF&}好きなこと{\\c&HFFFFFF&}言っていいよ」"
+        },
+        {
+          "rel_start": 3.7,
+          "rel_end": 5.5,
+          "anim_type": "normal_popup",
+          "text": "「韻は踏まなくていいから！」",
+          "highlights": [
+            {"word": "韻は踏まなくていい", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}「{\\c&H00E6FF&}韻は踏まなくていい{\\c&HFFFFFF&}から！」"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "05_beat_switch",
+      "role": "narration",
+      "src_start": 46.5,
+      "src_end": 48.0,
+      "zoom_type": "snap_120",
+      "se_type": "impact",
+      "tts_speed": "+25%",
+      "seamless_zero_tail": false,
+      "narration": "そして、ビートが鳴った瞬間。",
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.5,
+          "anim_type": "emphasis_bounce",
+          "text": "そしてビートが鳴った瞬間…！",
+          "highlights": [
+            {"word": "ビートが鳴った瞬間…！", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx60\\fscy60\\t(0,90,\\fscx118\\fscy118)\\t(90,160,\\fscx100\\fscy100)}そして{\\c&H00E6FF&}ビートが鳴った瞬間…！{\\c&HFFFFFF&}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "06_rap_climax",
+      "role": "original",
+      "src_start": 48.0,
+      "src_end": 57.5,
+      "zoom_type": "jump_115_at_6_5s",
+      "se_type": "none",
+      "tts_speed": "+25%",
+      "seamless_zero_tail": false,
+      "narration": null,
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 3.2,
+          "anim_type": "normal_popup",
+          "text": "🎤「みんな美しくて強い(strong)」",
+          "highlights": [
+            {"word": "強い(strong)", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}🎤「みんな美しくて{\\c&H00E6FF&}強い(strong){\\c&HFFFFFF&}」"
+        },
+        {
+          "rel_start": 3.2,
+          "rel_end": 6.5,
+          "anim_type": "normal_popup",
+          "text": "🎤「ペニーが\n引っ張っていく(along)」",
+          "highlights": [
+            {"word": "引っ張っていく(along)", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}🎤「ペニーが\\N{\\c&H00E6FF&}引っ張っていく(along){\\c&HFFFFFF&}」"
+        },
+        {
+          "rel_start": 6.5,
+          "rel_end": 8.1,
+          "anim_type": "emphasis_bounce",
+          "text": "→ プロもガチ驚愕！！",
+          "highlights": [
+            {"word": "プロもガチ驚愕！！", "color": "red"}
+          ],
+          "ass_text": "{\\fscx60\\fscy60\\t(0,90,\\fscx118\\fscy118)\\t(90,160,\\fscx100\\fscy100)}→ {\\c&H2A2AFF&}プロもガチ驚愕！！{\\c&HFFFFFF&}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "07_outro_seamless_loop",
+      "role": "narration",
+      "src_start": 57.5,
+      "src_end": 59.8,
+      "zoom_type": "none",
+      "se_type": "none",
+      "tts_speed": "+45%",
+      "seamless_zero_tail": true,
+      "narration": "これには本人も大興奮し、会場全体が熱狂の渦に包まれました。そう、",
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.15,
+          "anim_type": "normal_popup",
+          "text": "これには本人も大興奮！",
+          "highlights": [
+            {"word": "本人も大興奮！", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}これには{\\c&H00E6FF&}本人も大興奮！{\\c&HFFFFFF&}"
+        },
+        {
+          "rel_start": 1.15,
+          "rel_end": 2.3,
+          "anim_type": "normal_popup",
+          "text": "会場全体が熱狂の渦に！\nそう、",
+          "highlights": [
+            {"word": "熱狂の渦", "color": "yellow"}
+          ],
+          "ass_text": "{\\fscx75\\fscy75\\t(0,100,\\fscx100\\fscy100)}会場全体が{\\c&H00E6FF&}熱狂の渦{\\c&HFFFFFF&}に！\\Nそう、"
+        }
+      ]
+    }
+  ]
+}

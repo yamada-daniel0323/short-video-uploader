@@ -1,0 +1,75 @@
+video_id: x4cjvuk18vo
+source_title: Eminem’s most savage moments
+format: single
+viral_score: 92
+background_research: エミネムがテレビ番組の企画で毒舌を交えながら子供たちへ向けたアドバイスを発表する名物コーナー。
+story_check:
+  setup: エミネムが子供たちに向けた独自の人生訓やアドバイスを次々と語っていく。
+  punchline: 一番のアドバイスとして「この番組を見るな」と自虐で締めくくる。
+  is_complete: true
+  viral_reason: 子供向けのアドバイスと見せかけて、eBay転売ヤーや自身の番組に対する強烈でブラックな皮肉を連発するエミネム節が全開だから。
+title_selection:
+  trigger: ブラックジョークへの共感
+  candidates:
+  - エミネムが子供たちに贈った過激すぎるアドバイス
+  - エミネムが番組の最後で放った痛烈な自虐
+  - 転売ヤーに言い放ったエミネムの怖すぎる忠告
+  - エミネム流のブラックすぎる人生相談
+  score_reason: オチを隠しつつ、エミネムらしい毒舌とブラックユーモアが伝わるキャッチーな表現を選定。
+title: エミネムが番組の最後で放った痛烈な自虐
+title_sub: エミネム流の
+title_main: 過激な忠告
+headline: エミネム流の過激な忠告
+bottom_comment: ※子供たちへ向けた過激な人生訓
+cta_text: このアドバイスどう思う？
+bgm_query: Eminem The Real Slim Shady instrumental
+emphasis_words:
+- アドバイス
+- 転売
+- ベッド
+- 番組
+description: エミネムが子供たちへ送る独自の人生アドバイス。サインの転売ヤーへの脅しから番組自体を否定するオチまで、エミネム節が炸裂する人気シーン。
+scenes:
+- part: 1
+  start_sec: 161.0
+  end_sec: 185.45
+  duration_sec: 24.45
+  hook_start_sec: 177.65
+  hook_end_sec: 177.65
+dialogue:
+- time: 2:41〜2:44
+  start_sec: 152.35
+  end_sec: 164.21
+  en: it buys crazy-ass happiness number two
+  ja: ヤバい幸せが買えるのさ第2位は
+  annotation: ''
+- time: 2:41〜2:46
+  start_sec: 160.99
+  end_sec: 166.82
+  en: if I sign something for you and I see it
+  ja: 俺がサインしたグッズをもし見つけたら
+  annotation: ''
+- time: 2:44〜2:53
+  start_sec: 164.21
+  end_sec: 173.48
+  en: on eBay when you go home I'm gonna be
+  ja: メルカリで転売して家に帰ったその日は
+  annotation: ※転売したらガチで家に現れる脅し
+- time: 2:46〜2:57
+  start_sec: 166.82
+  end_sec: 177.65
+  en: under your bed and the number one Eminem
+  ja: お前のベッドの下に潜むからなそして第1位の
+  annotation: ''
+- time: 2:53〜3:05
+  start_sec: 173.48
+  end_sec: 185.45
+  en: piece of advice for the kids don't waste
+  ja: エミネムからの子供たちへのアドバイスは
+  annotation: ''
+- time: 2:57〜3:05
+  start_sec: 177.65
+  end_sec: 194.06
+  en: your time watching this show it's an P
+  ja: こんな番組見てる暇あったら時間を無駄にするな
+  annotation: ※番組の最後にまさかの自虐発言

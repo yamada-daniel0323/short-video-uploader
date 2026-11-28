@@ -1,0 +1,136 @@
+video_id: Xcta-ROw8JM
+source_title: Drake Finally Speaks about Beef With Pusha T
+format: single
+viral_score: 95
+background_research: ドレイクがプシャ・Tとのビーフや息子の存在について、当時の複雑な心境を明かしたインタビューの一幕。
+story_check:
+  setup: 隠し子騒動を巡り、プシャ・Tの楽曲で暴露された当時、自身はどのような状況にあったのか。
+  punchline: DNAテストの結果が輸送中にダメになり、アルバム発売の1週間前まで自分の子供か確証が持てなかった。
+  is_complete: true
+  viral_reason: プシャ・Tとのビーフの核心である隠し子のDNAテストを巡る衝撃の裏側を本人が赤裸々に語っており、再生数とコメント率が跳ねる要素が詰まっているため。
+title_selection:
+  trigger: 予想外の事実への驚きと好奇心
+  candidates:
+  - ドレイクが語る隠し子騒動の裏側
+  - DNAテストが消えた当時をドレイクが回顧
+  - アルバム直前まで子供かわからなかった理由
+  - ドレイクが明かすプシャ・T戦の真実
+  score_reason: ネタバレや誇張を避けつつ、当時何があったのか自然な口語で視聴者の興味を惹くタイトルに選定。
+title: DNAテストが消えて子供かわからなかった当時
+title_sub: 隠し子騒動の裏側
+title_main: DNAテストが消えた当時
+headline: DNAテストが消えた当時
+bottom_comment: ※プシャ・Tとのビーフと隠し子騒動の真相
+cta_text: 当時このニュース知ってた？
+bgm_query: Drake Marvins Room instrumental
+emphasis_words:
+- DNAテスト
+- 隠し子
+- アルバム
+- 1週間前
+- 確認
+description: プシャ・Tとのビーフで発覚した隠し子騒動について、ドレイク本人が当時の知られざる内幕を告白。DNAテストを巡る驚きのトラブルと、確証を得るまでの苦悩を語る。
+scenes:
+- part: 1
+  start_sec: 71.0
+  end_sec: 100.64
+  duration_sec: 29.64
+  hook_start_sec: 88.0
+  hook_end_sec: 91.28
+dialogue:
+- time: 1:11〜1:12
+  start_sec: 68.48
+  end_sec: 72.32
+  en: '[ __ ] And it''s just it just is what it'
+  ja: まあ仕方ないことなんだよ
+  annotation: ''
+- time: 1:11〜1:14
+  start_sec: 70.64
+  end_sec: 74.32
+  en: is. There's a point where there's a
+  ja: 潮時というか限界を感じる瞬間がある
+  annotation: ''
+- time: 1:12〜1:16
+  start_sec: 72.32
+  end_sec: 76.48
+  en: point where you're going to want to stop
+  ja: もうラップをやめたくなるような時がね
+  annotation: ''
+- time: 1:14〜1:18
+  start_sec: 74.32
+  end_sec: 78.0
+  en: rapping. I'm sure I could say something
+  ja: たとえば自分の愛する女性や
+  annotation: ''
+- time: 1:16〜1:21
+  start_sec: 76.48
+  end_sec: 81.04
+  en: about, you know, you're a lovely lady
+  ja: 隠し子や家族のことを持ち出されたら
+  annotation: ※プシャ・Tに息子の存在を暴露された事件
+- time: 1:18〜1:22
+  start_sec: 78.0
+  end_sec: 82.88
+  en: or, you know, a child or a family member
+  ja: 誰だって嫌気がさすし
+  annotation: ''
+- time: 1:21〜1:24
+  start_sec: 81.04
+  end_sec: 84.24
+  en: and you're just gonna want to not really
+  ja: マジでラップをやめたくなるはずなんだ
+  annotation: ''
+- time: 1:22〜1:26
+  start_sec: 82.88
+  end_sec: 86.16
+  en: rap anymore.
+  ja: これ以上は無理だってね
+  annotation: ''
+- time: 1:24〜1:28
+  start_sec: 84.24
+  end_sec: 88.0
+  en: Um, so that's just kind of where that's
+  ja: 俺もまさにそんな気持ちになったんだ
+  annotation: ''
+- time: 1:26〜1:29
+  start_sec: 86.16
+  end_sec: 89.52
+  en: just kind of where I got to. It's just I
+  ja: 正直に認めるしかなかったよ
+  annotation: ''
+- time: 1:28〜1:31
+  start_sec: 88.0
+  end_sec: 91.28
+  en: just had to admit like, yo, I'm I'm
+  ja: 「ああ 俺はもう…」ってね
+  annotation: ''
+- time: 1:29〜1:33
+  start_sec: 89.52
+  end_sec: 93.28
+  en: really, you know, and
+  ja: 本当に限界だった
+  annotation: ''
+- time: 1:31〜1:36
+  start_sec: 91.28
+  end_sec: 96.08
+  en: and when I was making when I was making
+  ja: それで返答の曲を作っていた時
+  annotation: ''
+- time: 1:33〜1:37
+  start_sec: 93.28
+  end_sec: 97.36
+  en: the record in response, which was a real
+  ja: アルバム未収録の本当の曲だ
+  annotation: ※未発表のプシャTへのディス曲が存在する
+- time: 1:36〜1:40
+  start_sec: 96.08
+  end_sec: 100.64
+  en: record. I know people think it's like
+  ja: みんな都市伝説だと思ってるが
+  annotation: ''
+- time: 1:37〜1:40
+  start_sec: 97.36
+  end_sec: 102.56
+  en: some myth. Um it was like on this vinyl
+  ja: ちゃんとレコードにも残してある
+  annotation: ''

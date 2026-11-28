@@ -1,0 +1,100 @@
+video_id: VrFjxiQgq_4
+source_title: Tyler, The Creator Funny Moments
+format: single
+viral_score: 95
+background_research: 奇抜なインタビューやバラエティ番組でのTyler, The Creator特有の予測不能な下ネタと暴走トークのシーン。
+story_check:
+  setup: インタビュアーが「一番インスピレーションを受けるものは何ですか？」と真面目に質問する。
+  punchline: Tylerが「お前の喉に吸い付いてやるよ」とぶっ飛んだ返答をして全員をドン引きさせる。
+  is_complete: true
+  viral_reason: インタビュアーの真面目な質問に対してTylerがいきなり強烈すぎる下ネタで返してスタジオを凍らせる瞬間がシュールで笑えるから。
+title_selection:
+  trigger: 予想外の返しへの好奇心
+  candidates:
+  - タイラーがインタビュアーにブチギレた瞬間
+  - 真面目な質問に対するタイラーのヤバすぎる返答
+  - インタビュアーをドン引きさせたタイラーの一言
+  - タイラーがブッ放した予想外すぎる下ネタ
+  score_reason: 誇張やネタバレを避けつつ、真面目な質問に対してタイラーがどう返したのかが最も気になる自然な口語タイトルを選定した。
+title: 真面目な質問に対するタイラーのヤバすぎる返答
+title_sub: ''
+title_main: タイラーの暴走
+headline: タイラーの暴走
+bottom_comment: ※真面目なインタビュー中のひと幕
+cta_text: こんな返しされたらどうする？
+bgm_query: Tyler The Creator Earfquake instrumental
+emphasis_words:
+- インスピレーション
+- 質問
+- 喉
+- ヤバい
+- 返答
+description: 真面目な質問を投げられたタイラーが、予想の斜め上を行く過激な下ネタでインタビュアーを完全に沈黙させる伝説のシーン。
+scenes:
+- part: 1
+  start_sec: 480.0
+  end_sec: 514.64
+  duration_sec: 34.64
+  hook_start_sec: 508.32
+  hook_end_sec: 511.6
+dialogue:
+- time: 8:00〜8:02
+  start_sec: 479.04
+  end_sec: 482.96
+  en: hold on
+  ja: ちょっと待ってくれ
+  annotation: ''
+- time: 8:00〜8:04
+  start_sec: 479.52
+  end_sec: 484.4
+  en: hold up hold up this is the most
+  ja: 待て待てこれから
+  annotation: ''
+- time: 8:02〜8:05
+  start_sec: 482.96
+  end_sec: 485.68
+  en: original question i'm going to ask you
+  ja: 一番オリジナルな質問をしてやる
+  annotation: ''
+- time: 8:04〜8:07
+  start_sec: 484.4
+  end_sec: 487.44
+  en: right now are you ready for it
+  ja: 覚悟はできてるか？
+  annotation: ''
+- time: 8:05〜8:13
+  start_sec: 485.68
+  end_sec: 493.84
+  en: what inspires me i'ma suck you in your
+  ja: 俺のインスピレーションか？お前の
+  annotation: ''
+- time: 8:07〜8:13
+  start_sec: 487.44
+  end_sec: 493.84
+  en: '[ __ ] throat i swear to god'
+  ja: クソ喉に吸い付いてやるヤバい返答だ
+  annotation: ※あまりの暴走発言にインタビュアー爆笑
+- time: 8:15〜8:27
+  start_sec: 495.2
+  end_sec: 507.84
+  en: or what inspires you
+  ja: …じゃなくて何から刺激を受ける？
+  annotation: ''
+- time: 8:28〜8:31
+  start_sec: 508.32
+  end_sec: 511.6
+  en: we're in a good place now we understand
+  ja: 良い関係だなお互いに
+  annotation: ''
+- time: 8:30〜8:34
+  start_sec: 510.48
+  end_sec: 514.64
+  en: each other yeah
+  ja: 理解し合ってる
+  annotation: ''
+- time: 8:31〜8:34
+  start_sec: 511.6
+  end_sec: 514.64
+  en: you want to see my waistline
+  ja: 俺のウエスト見たいか？
+  annotation: ''

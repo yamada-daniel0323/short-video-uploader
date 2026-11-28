@@ -1,0 +1,144 @@
+video_id: vvSySR8RdzY
+source_title: Eminem | Hotboxin' with Mike Tyson
+format: single
+viral_score: 98
+background_research: 2020年のアカデミー賞でエミネムがサプライズ出演し『Lose Yourself』を披露した際のエピソード。
+story_check:
+  setup: エミネムがアカデミー賞でパフォーマンスした際、なぜか険しい顔をしていた理由を明かす。
+  punchline: パフォーマンス中にマイクパックが股の間から落ちそうになり、必死に隠しながらラップし続けたから。
+  is_complete: true
+  viral_reason: アカデミー賞のパフォーマンス中にマイクパックが落ちそうになったという、誰も知らない裏側のハプニングを告白しているため。
+title_selection:
+  trigger: 意外な一面への共感
+  candidates:
+  - エミネムがアカデミー賞で険しい顔をしていた理由
+  - アカデミー賞でエミネムが焦った裏話
+  - エミネムが語る伝説のパフォーマンスの裏側
+  - あの時のエミネムに何が起きていたのか
+  score_reason: ネタバレを避けつつ、視聴者が「えっ、何があったの？」と気になってクリックしたくなる自然な表現を選んだ。
+title: アカデミー賞でエミネムが険しい顔をしていた理由
+title_sub: 険しい顔の真相
+title_main: エミネムの裏話
+headline: アカデミー賞の裏話
+bottom_comment: ※2020年アカデミー賞での裏話
+cta_text: エミネムの裏話どう思う？
+bgm_query: Eminem Lose Yourself instrumental
+emphasis_words:
+- アカデミー賞
+- 険しい顔
+- マイクパック
+- 落ちそう
+- 必死
+- 裏側
+- ハプニング
+description: アカデミー賞での伝説的なパフォーマンスの裏で、エミネムに起きていたまさかのハプニング。本人が語る、あの時の険しい顔の真相とは。
+scenes:
+- part: 1
+  start_sec: 1869.0
+  end_sec: 1898.88
+  duration_sec: 29.88
+  hook_start_sec: 1891.44
+  hook_end_sec: 1894.88
+dialogue:
+- time: 31:09〜31:10
+  start_sec: 1866.8
+  end_sec: 1870.48
+  en: well em you just blew the [ __ ] roof
+  ja: エミネムアカデミー賞の会場を爆発させたね
+  annotation: ''
+- time: 31:09〜31:12
+  start_sec: 1868.88
+  end_sec: 1872.48
+  en: off the oscars
+  ja: 最高のステージだったよ
+  annotation: ''
+- time: 31:10〜31:14
+  start_sec: 1870.48
+  end_sec: 1874.4
+  en: how'd that feel
+  ja: どんな気分だった？
+  annotation: ''
+- time: 31:12〜31:16
+  start_sec: 1872.48
+  end_sec: 1876.08
+  en: man
+  ja: なあ
+  annotation: ''
+- time: 31:14〜31:17
+  start_sec: 1874.4
+  end_sec: 1877.84
+  en: are you surprised they still ask you to
+  ja: 今でも出演依頼が届くのは
+  annotation: ''
+- time: 31:16〜31:19
+  start_sec: 1876.08
+  end_sec: 1879.44
+  en: come
+  ja: 驚きだった？
+  annotation: ''
+- time: 31:17〜31:21
+  start_sec: 1877.84
+  end_sec: 1881.28
+  en: i thought it was the [ __ ] dopest
+  ja: ここ最近で一番ヤバい演出を
+  annotation: ''
+- time: 31:19〜31:22
+  start_sec: 1879.44
+  end_sec: 1882.72
+  en: thing i've seen in a long time dude
+  ja: 見せてもらったよ
+  annotation: ''
+- time: 31:21〜31:25
+  start_sec: 1881.28
+  end_sec: 1885.2
+  en: thanks man but that's but i'm gonna tell
+  ja: ありがとなだけど
+  annotation: ''
+- time: 31:22〜31:27
+  start_sec: 1882.72
+  end_sec: 1887.44
+  en: you why i'm making that face okay
+  ja: なぜあの険しい顔をしていたか教えるよ
+  annotation: ※機材の不調で本人は必死だった
+- time: 31:25〜31:29
+  start_sec: 1885.2
+  end_sec: 1889.92
+  en: because when i went out there
+  ja: ステージに出て最初は
+  annotation: ''
+- time: 31:27〜31:31
+  start_sec: 1887.44
+  end_sec: 1891.44
+  en: everything was cool right i go through
+  ja: 順調だったんだ1バース目を
+  annotation: ''
+- time: 31:29〜31:32
+  start_sec: 1889.92
+  end_sec: 1892.48
+  en: the first verse
+  ja: ラップし終えて
+  annotation: ''
+- time: 31:31〜31:34
+  start_sec: 1891.44
+  end_sec: 1894.88
+  en: and
+  ja: そしたらな
+  annotation: ''
+- time: 31:32〜31:36
+  start_sec: 1892.48
+  end_sec: 1896.96
+  en: you know they they had the pack
+  ja: 裏側で身につけてる機器があるだろ
+  annotation: ''
+- time: 31:34〜31:38
+  start_sec: 1894.88
+  end_sec: 1898.88
+  en: where you're uh the mic pack yeah the
+  ja: あのマイクパックだよそう
+  annotation: ※腰に固定するマイク送信機
+- time: 31:36〜31:38
+  start_sec: 1896.96
+  end_sec: 1900.32
+  en: mic pack yeah that you wear you know the
+  ja: マイクパックが装着するやつさ
+  annotation: ''

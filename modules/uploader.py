@@ -78,10 +78,20 @@ def next_publish_slot(cfg: dict[str, Any], con: sqlite3.Connection, now: datetim
 # --- 概要欄 ------------------------------------------------------------
 
 
+def clip_type_label(clip_type: str | None) -> str:
+    """clip_type ('single' / 'ranking' / 'explainer' / 'time_attack') を表示用ラベルへ変換する。"""
+    return {"ranking": "TOP5", "explainer": "解説", "time_attack": "タイムアタック"}.get(clip_type or "single", "単発")
+
+
 def build_description(cfg: dict[str, Any], clip: sqlite3.Row) -> str:
     """クリップ固有の概要欄（要約＋出典＋固有ハッシュタグ）。"""
-    emph = json.loads(clip["emphasis"])[:3]
-    tags = " ".join(f"#{w.replace(' ', '')}" for w in emph)
+    raw_emph = json.loads(clip["emphasis"]) if clip["emphasis"] else []
+    emph = [
+        str(w).strip().lstrip("#").replace(" ", "")
+        for w in raw_emph
+        if str(w).strip().lstrip("#").lower() != "shorts"
+    ][:6]
+    tags = " ".join(f"#{w}" for w in emph if w)
     start = int(clip["start_sec"])
     url = f"https://www.youtube.com/watch?v={clip['video_id']}&t={start}s"
     footer = cfg["upload"]["credit_footer"].format(source_url=url)
@@ -152,7 +162,7 @@ def test_auth(cfg: dict[str, Any]) -> Path:
 def _norm_title_key(text: str) -> str:
     """タイトル比較用の正規化キー（#Shortsや記号・空白を除去）。"""
     t = re.sub(r"#shorts\b", "", text or "", flags=re.IGNORECASE)
-    return re.sub(r"[\s　・/｜|\-_!！?？「」『』()（）]+", "", t).lower()
+    return re.sub(r"[\s　・/｜|\-_!！?？「」『』()（）&＆#＃]+", "", t).lower()
 
 
 def sync_channel_video_ids(
@@ -173,29 +183,36 @@ def sync_channel_video_ids(
     log.info("接続中 YouTube チャンネル (API認証): %s (ID: %s)", ch_title, items[0]["id"])
     uploads_pl = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
 
-    yt_videos: list[tuple[str, str]] = []
+    yt_videos: list[tuple[str, str, str]] = []
     page_token: str | None = None
     for _ in range(max_pages):
         pl_resp = youtube.playlistItems().list(
-            part="snippet", playlistId=uploads_pl, maxResults=50, pageToken=page_token
+            part="snippet,contentDetails", playlistId=uploads_pl, maxResults=50, pageToken=page_token
         ).execute()
         for it in pl_resp.get("items") or []:
             sn = it.get("snippet") or {}
-            vid = (sn.get("resourceId") or {}).get("videoId")
+            cd = it.get("contentDetails") or {}
+            vid = cd.get("videoId") or (sn.get("resourceId") or {}).get("videoId")
             title = sn.get("title") or ""
+            pub_at = sn.get("publishedAt") or ""
             if vid and title:
-                yt_videos.append((vid, title))
+                yt_videos.append((vid, title, pub_at))
         page_token = pl_resp.get("nextPageToken")
         if not page_token:
             break
 
+    if not yt_videos:
+        return 0
+
+    existing_yt_ids = {
+        r["youtube_id"]
+        for r in con.execute("SELECT youtube_id FROM clips WHERE youtube_id IS NOT NULL")
+    }
     unlinked = con.execute(
         "SELECT id, title, headline FROM clips WHERE youtube_id IS NULL AND status IN ('uploaded', 'edited')"
     ).fetchall()
-    if not unlinked or not yt_videos:
-        return 0
 
-    yt_by_key = {_norm_title_key(t): vid for vid, t in yt_videos}
+    yt_by_key = {_norm_title_key(t): vid for vid, t, _ in yt_videos if vid not in existing_yt_ids}
     linked = 0
     for row in unlinked:
         cand_keys = [k for k in (_norm_title_key(row["title"]), _norm_title_key(row["headline"])) if k]
@@ -212,13 +229,37 @@ def sync_channel_video_ids(
                         break
                 if matched_vid:
                     break
-        if matched_vid:
+        if matched_vid and matched_vid not in existing_yt_ids:
             con.execute(
                 "UPDATE clips SET youtube_id=?, status='uploaded', uploaded_at=COALESCE(uploaded_at, datetime('now')) WHERE id=?",
                 (matched_vid, row["id"]),
             )
+            existing_yt_ids.add(matched_vid)
+            yt_by_key = {k: v for k, v in yt_by_key.items() if v != matched_vid}
             linked += 1
             log.info("チャンネル動画と自動紐付け: clip=%d → https://youtu.be/%s", row["id"], matched_vid)
+
+    # DB内のどのクリップとも一致しなかったチャンネル上の公開動画もアナリティクス対象として自動登録
+    for vid, title, pub_at in yt_videos:
+        if vid in existing_yt_ids:
+            continue
+        clean_title = re.sub(r"\s*#shorts\b", "", title, flags=re.IGNORECASE).strip() or title
+        v_key = f"yt:{vid}"
+        con.execute(
+            "INSERT OR IGNORE INTO videos(video_id, playlist_id, title, duration, status) VALUES (?, 'channel', ?, 60.0, 'analyzed')",
+            (v_key, clean_title),
+        )
+        cur = con.execute(
+            """INSERT INTO clips(
+                   video_id, start_sec, end_sec, hook_start, hook_end,
+                   title, headline, status, clip_type, youtube_id, uploaded_at
+               ) VALUES (?, 0.0, 60.0, 0.0, 0.0, ?, ?, 'uploaded', 'single', ?, COALESCE(NULLIF(?, ''), datetime('now')))""",
+            (v_key, clean_title, clean_title[:32], vid, pub_at),
+        )
+        existing_yt_ids.add(vid)
+        linked += 1
+        log.info("チャンネル未登録動画を新規取り込み: clip=%d → https://youtu.be/%s (%s)", cur.lastrowid, vid, clean_title)
+
     return linked
 
 
@@ -360,7 +401,7 @@ def upload_pending(cfg: dict[str, Any], con: sqlite3.Connection, limit: int | No
         log.info("自動投稿オフ(upload.enabled=false)のためアップロードはスキップします（完成動画は 2_未投稿ストック/ に保存済み）")
         export_video_ledger(cfg, con)
         return
-    rows = con.execute("SELECT * FROM clips WHERE status='edited' ORDER BY id").fetchall()
+    rows = con.execute("SELECT * FROM clips WHERE status='ready' ORDER BY id").fetchall()
     if limit is not None:
         rows = rows[:limit]
     if not rows:
@@ -403,26 +444,50 @@ def get_status_dirs(cfg: dict[str, Any]) -> tuple[Path, Path, Path]:
 
 def write_clip_post_txt(cfg: dict[str, Any], clip: sqlite3.Row, mp4_path: Path) -> Path:
     """動画ファイル(.mp4)のすぐ隣に、コピペ投稿用の `<動画名>_投稿文.txt` を生成する。"""
+    from modules import script_gen
+
     txt_path = mp4_path.with_name(f"{mp4_path.stem}_投稿文.txt")
-    sub = clip["title_sub"] if ("title_sub" in clip.keys() and clip["title_sub"]) else ""
+    thumb_path = mp4_path.with_name(f"{mp4_path.stem}_サムネ.jpg")
+    keys = clip.keys() if hasattr(clip, "keys") else ()
+    sub = clip["title_sub"] if ("title_sub" in keys and clip["title_sub"]) else ""
     main = (
         clip["title_main"]
-        if ("title_main" in clip.keys() and clip["title_main"])
-        else (clip["headline"] if "headline" in clip.keys() else "")
+        if ("title_main" in keys and clip["title_main"])
+        else (clip["headline"] if "headline" in keys else "")
     )
     head = f"{sub} / {main}".strip(" /") or "-"
-    cta = clip["cta_text"] if ("cta_text" in clip.keys() and clip["cta_text"]) else "-"
-    ann = clip["bottom_comment"] if ("bottom_comment" in clip.keys() and clip["bottom_comment"]) else "-"
-    score = clip["viral_score"] if "viral_score" in clip.keys() else 0
+    cta = clip["cta_text"] if ("cta_text" in keys and clip["cta_text"]) else "-"
+    ann = clip["bottom_comment"] if ("bottom_comment" in keys and clip["bottom_comment"]) else "-"
+    score = clip["viral_score"] if "viral_score" in keys else 0
+    ctype = clip_type_label(clip["clip_type"] if "clip_type" in keys else None)
     desc = build_description(cfg, clip)
+
+    sdata = script_gen.load_clip_script(clip["script_path"]) if ("script_path" in keys and clip["script_path"]) else None
+    tmeta = (sdata or {}).get("thumbnail") if isinstance(sdata, dict) else None
+    thumb_lines: list[str] = []
+    if thumb_path.exists() or isinstance(tmeta, dict):
+        t_name = thumb_path.name if thumb_path.exists() else (tmeta.get("file_name") if isinstance(tmeta, dict) else "")
+        if t_name:
+            thumb_lines.append(f"画像ファイル: {t_name}")
+        if isinstance(tmeta, dict):
+            c_top = str(tmeta.get("catch_top") or "").strip()
+            c_mid = str(tmeta.get("catch_mid") or "").strip()
+            c_main = str(tmeta.get("catch_main") or "").strip()
+            if any((c_top, c_mid, c_main)):
+                thumb_lines.append(f"3段コピー: {' / '.join(x for x in (c_top, c_mid, c_main) if x)}")
+            if tmeta.get("concept"):
+                thumb_lines.append(f"狙い: {tmeta['concept']}")
+    thumb_block = ("\n【サムネイル】\n" + "\n".join(thumb_lines) + "\n") if thumb_lines else ""
+
     content = (
         "【タイトル（コピペ用）】\n"
         f"{clip['title']} #Shorts\n\n"
         "【概要欄（コピペ用）】\n"
-        f"{desc}\n\n"
+        f"{desc}\n"
+        f"{thumb_block}\n"
         "----------------------------------------\n"
         f"[編集情報メモ]\n"
-        f"Clip ID: {clip['id']} / バズスコア: {score}\n"
+        f"種別: {ctype} / Clip ID: {clip['id']} / バズスコア: {score}\n"
         f"上部2段タイトル: {head}\n"
         f"冒頭注釈(5秒): {ann}\n"
         f"ラストCTA(3.5秒): {cta}\n"
@@ -432,15 +497,16 @@ def write_clip_post_txt(cfg: dict[str, Any], clip: sqlite3.Row, mp4_path: Path) 
 
 
 def _move_with_post_txt(src_mp4: Path, dst_dir: Path) -> Path:
-    """MP4ファイルとペアの `_投稿文.txt` を一緒に dst_dir へ移動する。"""
+    """MP4ファイルとペアの `_投稿文.txt`・`_サムネ.jpg` を一緒に dst_dir へ移動する。"""
     dst_dir.mkdir(parents=True, exist_ok=True)
     dst_mp4 = dst_dir / src_mp4.name
     if src_mp4.resolve() != dst_mp4.resolve():
         shutil.move(str(src_mp4), str(dst_mp4))
-    src_txt = src_mp4.with_name(f"{src_mp4.stem}_投稿文.txt")
-    dst_txt = dst_dir / src_txt.name
-    if src_txt.exists() and src_txt.resolve() != dst_txt.resolve():
-        shutil.move(str(src_txt), str(dst_txt))
+    for suffix in ("_投稿文.txt", "_サムネ.jpg"):
+        src_side = src_mp4.with_name(f"{src_mp4.stem}{suffix}")
+        dst_side = dst_dir / src_side.name
+        if src_side.exists() and src_side.resolve() != dst_side.resolve():
+            shutil.move(str(src_side), str(dst_side))
     return dst_mp4
 
 
@@ -461,7 +527,7 @@ def sync_status_folders(cfg: dict[str, Any], con: sqlite3.Connection) -> dict[st
     rows = con.execute(
         """SELECT c.id, c.video_id, c.clip_type, c.status, c.viral_score, c.start_sec, c.end_sec,
                   c.title, c.title_sub, c.title_main, c.headline, c.bottom_comment, c.cta_text,
-                  c.description, c.emphasis, c.output_path, c.youtube_id, c.publish_at, c.uploaded_at
+                  c.description, c.emphasis, c.output_path, c.script_path, c.youtube_id, c.publish_at, c.uploaded_at
            FROM clips c WHERE c.output_path IS NOT NULL ORDER BY c.id ASC"""
     ).fetchall()
 
@@ -483,11 +549,12 @@ def sync_status_folders(cfg: dict[str, Any], con: sqlite3.Connection) -> dict[st
                     break
             if found_mp4 is None or found_status is None:
                 continue
-            # 元のフォルダに _投稿文.txt が取り残されていれば新しいフォルダへ一緒に移動
-            old_txt = rec_path.with_name(f"{rec_path.stem}_投稿文.txt")
-            new_txt = found_mp4.with_name(f"{found_mp4.stem}_投稿文.txt")
-            if old_txt.exists() and old_txt.resolve() != new_txt.resolve():
-                shutil.move(str(old_txt), str(new_txt))
+            # 元のフォルダに _投稿文.txt・_サムネ.jpg が取り残されていれば新しいフォルダへ一緒に移動
+            for suffix in ("_投稿文.txt", "_サムネ.jpg"):
+                old_side = rec_path.with_name(f"{rec_path.stem}{suffix}")
+                new_side = found_mp4.with_name(f"{found_mp4.stem}{suffix}")
+                if old_side.exists() and old_side.resolve() != new_side.resolve():
+                    shutil.move(str(old_side), str(new_side))
             if found_status == "uploaded":
                 con.execute(
                     "UPDATE clips SET status='uploaded', output_path=?, uploaded_at=COALESCE(uploaded_at, datetime('now')) WHERE id=?",
@@ -549,6 +616,11 @@ def update_clip_publish_state(
             con.execute(
                 "UPDATE clips SET status='trashed', trash_reason=COALESCE(?, trash_reason) WHERE id=?",
                 (clean_reason, cid),
+            )
+        elif new_st == "ready":
+            con.execute(
+                "UPDATE clips SET status='ready', uploaded_at=NULL, trash_reason=NULL WHERE id=?",
+                (cid,),
             )
         else:
             con.execute(
@@ -612,7 +684,7 @@ def export_video_ledger(cfg: dict[str, Any], con: sqlite3.Connection, ledger_pat
         "|---:|:---:|---|---|---:|---:|---:|---:|---|---|",
     ]
     for r in published_rows:
-        ctype = "TOP5" if r["clip_type"] == "ranking" else "単発"
+        ctype = clip_type_label(r["clip_type"])
         up_at = r["publish_at"] or r["uploaded_at"] or "手動公開済"
         views = f"{int(r['views']):,}" if r["views"] else "-"
         pct = f"{float(r['avg_view_pct']):.1f}%" if r["avg_view_pct"] is not None else "-"
@@ -633,7 +705,7 @@ def export_video_ledger(cfg: dict[str, Any], con: sqlite3.Connection, ledger_pat
         "|---:|:---:|---|---|---|---:|---|",
     ]
     for r in draft_rows:
-        ctype = "TOP5" if r["clip_type"] == "ranking" else "単発"
+        ctype = clip_type_label(r["clip_type"])
         lines.append(
             f"| {r['id']} | {ctype} | `{_fname(r['output_path'])}` | {r['title']} | {_head(r)} | {r['viral_score']} | `{r['video_id']}` |"
         )

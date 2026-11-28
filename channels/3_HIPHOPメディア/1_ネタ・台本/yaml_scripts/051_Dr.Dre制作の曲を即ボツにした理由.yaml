@@ -1,0 +1,154 @@
+video_id: iBUw1MfR_78
+source_title: Ice Cube Didn’t Hold Back His Thoughts On The Drake & Kendrick Beef
+format: single
+viral_score: 90
+background_research: NBA殿堂入り選手のシャキール・オニール（シャック）はラッパーとしても活動しており、アイス・キューブが彼のアドバイザーを務めていた。
+story_check:
+  setup: シャックがDr. Dreと制作した気合の入った曲をアイス・キューブに聴かせた。
+  punchline: キューブはノリもせず『お前は子供のヒーローだろ。ギャングスタ気取るな』と即ボツにした。
+  is_complete: true
+  viral_reason: NBAスターのシャックがDr. Dreと作った曲をアイス・キューブが一瞬でボツにした裏話が面白すぎるから。
+title_selection:
+  trigger: 意外な裏話への驚き
+  candidates:
+  - シャックの楽曲を即ボツにした理由
+  - アイスキューブがシャックの曲を拒否
+  - Dr.Dre制作の曲がボツになったワケ
+  - シャックにギャングスタはNG
+  score_reason: 大物NBA選手とDr.Dreが作った曲をボツにしたという衝撃事実が自然な口語で伝わるため。
+title: Dr.Dre制作の曲を即ボツにした理由
+title_sub: シャックの曲を
+title_main: アイスキューブが即ボツ
+headline: アイスキューブが即ボツ
+bottom_comment: ※シャキール・オニールとキューブの秘話
+cta_text: キャラに合わない楽曲ボツは正解？
+bgm_query: Dr Dre Still DRE instrumental
+emphasis_words:
+- シャック
+- Dr.Dre
+- ボツ
+- ギャングスタ
+- ヒーロー
+description: シャキール・オニールがDr. Dreと制作した渾身のギャングスタソングを、アイス・キューブが即座にお蔵入りさせた爆笑の裏話を明かします。
+scenes:
+- part: 1
+  start_sec: 0.2
+  end_sec: 46.64
+  duration_sec: 46.44
+  hook_start_sec: 39.76
+  hook_end_sec: 39.76
+dialogue:
+- time: 0:00〜0:05
+  start_sec: 0.16
+  end_sec: 5.6
+  en: Cube, you mind if I give one confession
+  ja: キューブに1つ告白してもいい？
+  annotation: ''
+- time: 0:02〜0:08
+  start_sec: 2.4
+  end_sec: 8.4
+  en: time? Go for it. So Cube was executive
+  ja: どうぞキューブは俺のアルバムの
+  annotation: ''
+- time: 0:05〜0:10
+  start_sec: 5.6
+  end_sec: 10.72
+  en: producing one of my records
+  ja: エグゼクティブプロデューサーで
+  annotation: ''
+- time: 0:08〜0:13
+  start_sec: 8.4
+  end_sec: 13.2
+  en: and he put me in the studio with Dr.
+  ja: Dr.Dreとのスタジオ入りを手配してくれた
+  annotation: ''
+- time: 0:10〜0:16
+  start_sec: 10.72
+  end_sec: 16.16
+  en: Dre. Oh my gosh. I did a song called
+  ja: マジで？『That's Gangster』って曲を作ったんだ
+  annotation: ''
+- time: 0:13〜0:20
+  start_sec: 13.2
+  end_sec: 20.0
+  en: That's Gangster. Cube heard it was like,
+  ja: キューブはそれを聴いてこう言った
+  annotation: ''
+- time: 0:16〜0:22
+  start_sec: 16.16
+  end_sec: 22.56
+  en: '"Nope, we''re not releasing this."'
+  ja: 「無理だこれはボツだリリースしない」
+  annotation: ''
+- time: 0:20〜0:25
+  start_sec: 20.0
+  end_sec: 25.52
+  en: Dre did the beat. Dre had me there. I
+  ja: Dr.Dreがビートを作り俺も立ち会って
+  annotation: ''
+- time: 0:22〜0:28
+  start_sec: 22.56
+  end_sec: 28.16
+  en: thought it was nice. Uh, one of Cub's
+  ja: 最高だと思ったキューブの相棒の
+  annotation: ''
+- time: 0:25〜0:30
+  start_sec: 25.52
+  end_sec: 30.32
+  en: partners, a dude named Short Chop. Shout
+  ja: ショート・コップにシャウトアウト！
+  annotation: ''
+- time: 0:28〜0:32
+  start_sec: 28.16
+  end_sec: 32.08
+  en: out to Short Chop. He helped me write it
+  ja: 作詞を手伝ってくれて
+  annotation: ''
+- time: 0:30〜0:33
+  start_sec: 30.32
+  end_sec: 33.92
+  en: and I thought it was hard and then I
+  ja: めちゃくちゃヤバいと思って聴かせたら
+  annotation: ''
+- time: 0:32〜0:35
+  start_sec: 32.08
+  end_sec: 35.76
+  en: played it for Q. Q was like no. He
+  ja: キューブは「ナシだ」と
+  annotation: ''
+- time: 0:33〜0:37
+  start_sec: 33.92
+  end_sec: 37.92
+  en: didn't even bo to it at all. No. He's
+  ja: 首すら振らなかった全くノラずに
+  annotation: ''
+- time: 0:35〜0:39
+  start_sec: 35.76
+  end_sec: 39.76
+  en: like, "Nope, we not cuz I mean cuz the
+  ja: 「ダメだ」と言われたよだって
+  annotation: ''
+- time: 0:37〜0:42
+  start_sec: 37.92
+  end_sec: 42.8
+  en: hook was that's gangster." He was like,
+  ja: サビが「それがギャングスタ」だったからね
+  annotation: ''
+- time: 0:39〜0:44
+  start_sec: 39.76
+  end_sec: 44.4
+  en: '"Sha, you''re maker, bro. I don''t I don''t'
+  ja: 「シャックお前はみんなのヒーローだろ」
+  annotation: ''
+- time: 0:42〜0:46
+  start_sec: 42.8
+  end_sec: 46.64
+  en: want you talking about nothing gangster.
+  ja: 「ギャングスタな話なんかするな」
+  annotation: ''
+- time: 0:44〜0:46
+  start_sec: 44.4
+  end_sec: 49.76
+  en: We not doing none of this." And it never
+  ja: 「ボツだ」と言われてお蔵入りさ
+  annotation: ''

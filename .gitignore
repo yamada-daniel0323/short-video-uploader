@@ -1,3 +1,4 @@
+# 作業ディレクトリ・一時ファイル
 work/
 output/
 sources/
@@ -5,12 +6,45 @@ sources/
 2_未投稿ストック/
 3_公開済み/
 4_ボツ置き場/
+
+# 生成された動画・音声・画像・メディア素材（リポジトリに上げない）
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# ビルダー内の素材・レンダリング出力フォルダ
+hiphop_short_builder/animal_lion_reunion/
+hiphop_short_builder/capcut_kit_*/
+hiphop_short_builder/assets/source_*.mp4
+hiphop_short_builder/assets/sfx/
+
+# チャンネル別フォルダの未投稿・公開済み動画ストック（フォルダ構造用の .gitkeep と台本のみ残す）
+channels/*/2_未投稿ストック/*
+!channels/*/2_未投稿ストック/.gitkeep
+channels/*/3_公開済み/*
+!channels/*/3_公開済み/.gitkeep
+
+# DB・認証情報・環境変数
 *.db
 token.json
 client_secret.json
 client_secret*.json
+.env
+.vscode/
+
+# Pythonキャッシュ・仮想環境
 __pycache__/
 .pytest_cache/
 .venv/
 venv/
-.env

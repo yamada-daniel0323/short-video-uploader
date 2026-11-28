@@ -1,11 +1,13 @@
 """全体オーケストレーター。
 
 使い方:
-  python main.py run [--limit N]
+  python main.py run [--limit N] [--mode single|explainer|time_attack|both]
   python main.py discover
   python main.py add --url <YouTube_URL_or_ID>
   python main.py ui [--port 8765]
-  python main.py init-db | auth | watch | analyze | edit | upload | stats | report | digest | status
+  python main.py init-db | auth | watch | analyze | edit | explain | time-attack | upload | stats | report | digest | status
+  python main.py explain [--url <YouTube_URL>] [--limit N]
+  python main.py time-attack [--url <YouTube_URL>] [--limit N]
   python main.py rank --plan <yaml_path>
   python main.py status [--publish <id_or_file> ...] [--draft <id_or_file> ...]
 """
@@ -25,9 +27,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="YouTube Shorts 自動切り抜きパイプライン")
     ap.add_argument(
         "command",
-        choices=["init-db", "ui", "auth", "watch", "discover", "add", "analyze", "edit", "upload", "stats", "report", "digest", "rank", "status", "run"],
+        choices=["init-db", "ui", "auth", "watch", "discover", "add", "analyze", "edit", "explain", "time-attack", "upload", "stats", "report", "digest", "rank", "status", "run"],
     )
-    ap.add_argument("--limit", type=int, default=None, help="edit / run / upload で処理する最大クリップ数")
+    ap.add_argument("--limit", type=int, default=None, help="edit / explain / time-attack / run / upload で処理する最大クリップ数")
+    ap.add_argument("--mode", choices=["single", "explainer", "time_attack", "both"], default=None, help="edit / run で使用する編集方式 (single=単発, explainer=解説型, time_attack=タイムアタック型, both=単発+解説)")
     ap.add_argument("--port", type=int, default=8765, help="ui サーバーのポート番号")
     ap.add_argument("--no-browser", action="store_true", help="ui 起動時にブラウザを自動で開かない")
     ap.add_argument("--plan", type=str, default=None, help="rank で使用するランキング定義YAMLのパス")
@@ -116,6 +119,42 @@ def main(argv: list[str] | None = None) -> int:
             uploader.export_video_ledger(cfg, con)
         return 0
 
+    if args.command == "explain":
+        from pipelines.run_explainer import run_explainer_batch
+
+        ex_cfg = cfg.get("explainer") or {}
+        with connect(db_path) as con:
+            uploader.sync_status_folders(cfg, con)
+            outs = run_explainer_batch(
+                cfg,
+                url=args.url,
+                limit=args.limit,
+                whisper_model=str(ex_cfg.get("whisper_model", "base")),
+                con=con,
+            )
+            con.commit()
+            uploader.export_video_ledger(cfg, con)
+            log.info("解説型ショート生成完了: %s", [str(p) for p in outs])
+        return 0
+
+    if args.command == "time-attack":
+        from pipelines.run_time_attack import run_time_attack_batch
+
+        ta_cfg = cfg.get("time_attack") or {}
+        with connect(db_path) as con:
+            uploader.sync_status_folders(cfg, con)
+            outs = run_time_attack_batch(
+                cfg,
+                url=args.url,
+                limit=args.limit,
+                whisper_model=str(ta_cfg.get("whisper_model", "base")),
+                con=con,
+            )
+            con.commit()
+            uploader.export_video_ledger(cfg, con)
+            log.info("タイムアタック型ショート生成完了: %s", [str(p) for p in outs])
+        return 0
+
     def _run_analyze_with_autofill(c, con):
         analyzer.analyze_pending(c, con)
         con.commit()
@@ -129,10 +168,40 @@ def main(argv: list[str] | None = None) -> int:
                 analyzer.analyze_pending(c, con)
                 con.commit()
 
+    def _run_edit(c, con):
+        mode = args.mode or c.get("automation", {}).get("edit_mode", "single")
+        if mode in ("single", "both"):
+            editor.edit_pending(c, con, limit=args.limit)
+            con.commit()
+        if mode in ("explainer", "both"):
+            from pipelines.run_explainer import run_explainer_batch
+
+            ex_cfg = c.get("explainer") or {}
+            run_explainer_batch(
+                c,
+                url=None,
+                limit=args.limit,
+                whisper_model=str(ex_cfg.get("whisper_model", "base")),
+                con=con,
+            )
+            con.commit()
+        if mode == "time_attack":
+            from pipelines.run_time_attack import run_time_attack_batch
+
+            ta_cfg = c.get("time_attack") or {}
+            run_time_attack_batch(
+                c,
+                url=None,
+                limit=args.limit,
+                whisper_model=str(ta_cfg.get("whisper_model", "base")),
+                con=con,
+            )
+            con.commit()
+
     steps = {
         "watch": lambda c, con: watcher.watch(c, con),
         "analyze": _run_analyze_with_autofill,
-        "edit": lambda c, con: editor.edit_pending(c, con, limit=args.limit),
+        "edit": _run_edit,
         "upload": lambda c, con: uploader.upload_pending(c, con, limit=args.limit),
         "digest": lambda c, con: digest.run_digest(c, con),
     }

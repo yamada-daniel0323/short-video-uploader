@@ -1,0 +1,69 @@
+video_id: x4cjvuk18vo
+source_title: Eminem’s most savage moments
+format: single
+viral_score: 95
+background_research: 2013年のSaturday Night Live出演時の控室またはインタビューでの一コマ。
+story_check:
+  setup: 映画出演や今後のプロジェクトについて真面目に質問するインタビュアー。
+  punchline: 「君とイチャイチャしたい」と真顔で返して周囲を凍らせるエミネム。
+  is_complete: true
+  viral_reason: インタビュー中の真面目な質問に対して、エミネムが予想外すぎるストレートな口説き文句を放つシュールなギャップが笑いを誘うから。
+title_selection:
+  trigger: 予想外の返しへの好奇心
+  candidates:
+  - 映画の質問をされたエミネムの意外すぎる返答
+  - エミネムがインタビュー中に放ったまさかの一言
+  - 真面目な質問にエミネムが真顔で返したこと
+  - インタビュアーを困惑させたエミネムの返し
+  score_reason: ネタバレを避けつつ、真面目な質問に対する予想外の返しという視聴者の好奇心を惹きつける表現にしたため。
+title: 映画の質問をされたエミネムの意外すぎる返答
+title_sub: 映画の質問に
+title_main: まさかの返し
+headline: 映画の質問にまさかの返し
+bottom_comment: ※SNL出演時のインタビュー映像
+cta_text: こんな返しされたらどうする？
+bgm_query: Eminem Without Me instrumental
+emphasis_words:
+- 映画
+- 質問
+- イチャイチャ
+- まさか
+description: 映画出演についての真面目な質問に対し、エミネムが予想外の口説き文句で返してインタビュアーを困惑させるシュールでクスッと笑えるシーン。
+scenes:
+- part: 1
+  start_sec: 29.4
+  end_sec: 41.52
+  duration_sec: 12.12
+  hook_start_sec: 39.4
+  hook_end_sec: 39.4
+dialogue:
+- time: 0:29〜0:33
+  start_sec: 29.42
+  end_sec: 33.48
+  en: would you like to make any more films
+  ja: 今後また映画に出演したいですか？
+  annotation: ''
+- time: 0:31〜0:34
+  start_sec: 31.59
+  end_sec: 34.29
+  en: and if so what kind of projects are you
+  ja: もしそうならどんな企画に
+  annotation: ''
+- time: 0:33〜0:39
+  start_sec: 33.48
+  end_sec: 39.21
+  en: interested in
+  ja: そんな質問に興味がありますか？
+  annotation: ''
+- time: 0:34〜0:41
+  start_sec: 34.29
+  end_sec: 41.52
+  en: I'd like to make out with you wait he's
+  ja: あんたとイチャイチャしたいねえっまさか…
+  annotation: ''
+- time: 0:39〜0:41
+  start_sec: 39.21
+  end_sec: 44.16
+  en: gonna join the Saturday night crew with
+  ja: 番組のコントに参加する気？
+  annotation: ''

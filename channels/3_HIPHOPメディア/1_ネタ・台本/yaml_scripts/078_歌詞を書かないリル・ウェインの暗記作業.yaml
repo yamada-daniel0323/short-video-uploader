@@ -1,0 +1,251 @@
+video_id: T_o6BmTb48A
+source_title: 歌詞を書かないリル・ウェインの暗記作業
+format: explainer
+viral_score: 95
+background_research: 'リル・ウェインは楽曲制作時にリリック（歌詞）を紙やメモに一切書かない手法をとっている。
+
+  レコーディング時はマイクの前でその日に感じた言葉や感情をそのまま録音する。
+
+  本人は「紙に書くと文字に縛られ、学校のテスト勉強のようになるのが嫌だ」と語っている。
+
+  次の新曲制作へ全力を注ぐため、完成した過去の曲の歌詞は頭からすべて忘れてしまう。
+
+  そのためライブ前には、スタッフが聞き取って印刷した自分の歌詞カードを読んで楽屋で暗記している。
+
+  番組内では、実際に印刷された歌詞の紙を片手にリハーサルを行う決定的証拠写真が公開された。'
+story_check:
+  setup: 自分の曲の歌詞を ライブ前の楽屋で
+  punchline: 番組内では、実際に印刷された歌詞の紙を片手にリハーサルを行う決定的証拠写真が公開された。
+  is_complete: true
+  viral_reason: 解説型ショート構成（冒頭3段フック＋VOICEVOX解説＋本人映像）
+title: 歌詞を書かないリル・ウェインの暗記作業
+title_sub: 自分の曲の歌詞を ライブ前の楽屋で
+title_main: 必死に暗記する男。
+headline: 自分の曲の歌詞を ライブ前の楽屋で 必死に暗記する男。
+bgm_query: Lil Wayne A Milli instrumental rap beat
+emphasis_words:
+- リルウェイン
+- Lil Wayne
+- HIPHOP
+description: 'リル・ウェインは楽曲制作時にリリック（歌詞）を紙やメモに一切書かない手法をとっている。
+
+  レコーディング時はマイクの前でその日に感じた言葉や感情をそのまま録音する。
+
+  登場アーティスト：リル・ウェイン（Lil Wayne）
+
+  挿入楽曲：♪『A Milli』 いや、昔に戻ろうとしていた
+
+  BGM：Lil Wayne A Milli instrumental rap beat'
+scenes:
+- part: 1
+  start_sec: 0.0
+  end_sec: 51.2
+  duration_sec: 51.2
+rendered_lines:
+- start_sec: 0.0
+  end_sec: 3.67
+  ja: 自分の曲の歌詞を
+- start_sec: 1.13
+  end_sec: 3.67
+  ja: ライブ前の楽屋で
+- start_sec: 2.23
+  end_sec: 3.67
+  ja: 必死に暗記する男。
+- start_sec: 3.67
+  end_sec: 4.6
+  ja: この男の名は
+- start_sec: 4.6
+  end_sec: 6.07
+  ja: リル・ウェイン。
+- start_sec: 6.07
+  end_sec: 8.51
+  ja: Own right shit 'cause I ain't got time, come
+- start_sec: 6.07
+  end_sec: 8.51
+  ja: ♪『A Milli』
+- start_sec: 8.51
+  end_sec: 10.67
+  ja: On second thought, I was goin' to the old
+- start_sec: 8.51
+  end_sec: 10.67
+  ja: いや、昔に戻ろうとしていた
+- start_sec: 10.8
+  end_sec: 12.0
+  ja: 彼は曲を作る時
+- start_sec: 12.0
+  end_sec: 13.87
+  ja: 歌詞を紙に一切書かない。
+- start_sec: 13.87
+  end_sec: 15.5
+  ja: マイクの前で浮かんだ
+- start_sec: 15.5
+  end_sec: 17.57
+  ja: 感情をそのまま録音する。
+- start_sec: 17.57
+  end_sec: 20.57
+  ja: 嘘だよ 歌詞は書かないから
+- start_sec: 20.57
+  end_sec: 23.57
+  ja: 書かないの？
+- start_sec: 23.57
+  end_sec: 27.57
+  ja: その日の感情を録音するだけ
+- start_sec: 27.7
+  end_sec: 28.7
+  ja: 紙に歌詞を書くと
+- start_sec: 28.7
+  end_sec: 30.53
+  ja: テストみたいで嫌だという。
+- start_sec: 30.53
+  end_sec: 32.73
+  ja: 次の新曲へ集中するため
+- start_sec: 32.73
+  end_sec: 34.77
+  ja: 完成した歌詞はすべて忘れる。
+- start_sec: 34.77
+  end_sec: 36.57
+  ja: その結果、ライブ前に
+- start_sec: 36.57
+  end_sec: 38.63
+  ja: 楽屋でまさかの事態が起きる。
+- start_sec: 38.63
+  end_sec: 40.63
+  ja: スタッフが歌詞を打ち出してくれた
+- start_sec: 40.63
+  end_sec: 45.63
+  ja: だから楽屋で自分の歌詞を暗記中だ
+- start_sec: 45.77
+  end_sec: 46.57
+  ja: テストが嫌で
+- start_sec: 46.57
+  end_sec: 47.8
+  ja: 歌詞を書かない男は、
+- start_sec: 47.8
+  end_sec: 49.93
+  ja: 本番直前に自分の歌詞を
+- start_sec: 49.93
+  end_sec: 51.2
+  ja: テスト勉強していた。
+timeline:
+- type: narration
+  is_hook: true
+  disp_text: 自分の曲の歌詞をライブ前の楽屋で必死に暗記する男。
+  speak_text: じぶんのきょくのかしを、らいぶまえのがくやで、ひっしにあんきするおとこ。
+  hook_parts:
+  - disp_text: 自分の曲の歌詞を
+    speak_text: じぶんのきょくのかしを、
+    visual_query: hiphop song lyrics paper printed
+  - disp_text: ライブ前の楽屋で
+    speak_text: らいぶまえのがくやで、
+    visual_query: office printer
+  - disp_text: 必死に暗記する男。
+    speak_text: ひっしにあんきするおとこ。
+    visual_query: concert stage microphone spotlight
+  visual_query: Lil Wayne backstage concert
+- type: narration
+  is_hook: false
+  disp_text: この男の名はリル・ウェイン。
+  speak_text: このおとこのなは、りる・うぇいん。
+  chunks:
+  - disp_text: この男の名は
+    speak_text: このおとこのなは、
+    visual_query: Lil Wayne portrait close up
+  - disp_text: リル・ウェイン。
+    speak_text: りる・うぇいん。
+    visual_query: Lil Wayne performing on stage
+  visual_query: Lil Wayne rapper concert portrait
+- type: music_clip
+  query: Lil Wayne A Milli official music video
+  ss: 31.2
+  dur: 4.6
+  lines:
+  - rel_s: 0.0
+    rel_e: 2.44
+    en: Own right shit 'cause I ain't got time, come
+    ja: ♪『A Milli』
+  - rel_s: 2.44
+    rel_e: 4.6
+    en: On second thought, I was goin' to the old
+    ja: いや、昔に戻ろうとしていた
+- type: narration
+  is_hook: false
+  disp_text: 彼は曲を作る時、歌詞を紙に一切書かない。
+  speak_text: かれはきょくをつくるとき、かしをかみにいっさいかかない。
+  chunks:
+  - disp_text: 彼は曲を作る時
+    speak_text: かれはきょくをつくるとき、
+    visual_query: recording studio mixing board
+  - disp_text: 歌詞を紙に一切書かない。
+    speak_text: かしをかみに、いっさいかかない。
+    visual_query: blank notepad no pen
+  visual_query: rap artist in recording studio microphone
+- type: narration
+  is_hook: false
+  disp_text: マイクの前で浮かんだ感情をそのまま録音する。
+  speak_text: まいくのまえでうかんだ、かんじょうをそのままろくおんする。
+  chunks:
+  - disp_text: マイクの前で浮かんだ
+    speak_text: まいくのまえで、うかんだ、
+    visual_query: studio condenser microphone close up
+  - disp_text: 感情をそのまま録音する。
+    speak_text: かんじょうを、そのままろくおんする。
+    visual_query: rapper singing into studio mic
+  visual_query: Lil Wayne recording microphone studio
+- type: video_clip
+  clip_id: clip_1
+- type: narration
+  is_hook: false
+  disp_text: 紙に歌詞を書くとテストみたいで嫌だという。
+  speak_text: かみにかしをかくと、てすとみたいでいやだという。
+  chunks:
+  - disp_text: 紙に歌詞を書くと
+    speak_text: かみにかしをかくと、
+    visual_query: handwriting pen paper
+  - disp_text: テストみたいで嫌だという。
+    speak_text: てすとみたいで、いやだという。
+    visual_query: school exam classroom
+  visual_query: student writing exam paper
+- type: narration
+  is_hook: false
+  disp_text: 次の新曲へ集中するため、完成した歌詞はすべて忘れる。
+  speak_text: つぎのしんきょくへしゅうちゅうするため、かんせいしたかしは、すべてわすれる。
+  chunks:
+  - disp_text: 次の新曲へ集中するため
+    speak_text: つぎのしんきょくへ、しゅうちゅうするため、
+    visual_query: music producer studio headphones
+  - disp_text: 完成した歌詞はすべて忘れる。
+    speak_text: かんせいしたかしは、すべてわすれる。
+    visual_query: none
+  visual_query: recording studio headphones
+- type: narration
+  is_hook: false
+  disp_text: その結果、ライブ前になると楽屋でまさかの事態が起きる。
+  speak_text: そのけっか、らいぶまえになると、がくやで、まさかのじたいがおきる。
+  chunks:
+  - disp_text: その結果、ライブ前に
+    speak_text: そのけっか、らいぶまえに、
+    visual_query: concert crowd lights
+  - disp_text: 楽屋でまさかの事態が起きる。
+    speak_text: がくやで、まさかのじたいがおきる。
+    visual_query: none
+  visual_query: concert stage backstage
+- type: video_clip
+  clip_id: clip_2
+- type: narration
+  is_hook: false
+  disp_text: テストが嫌で歌詞を書かない男は、本番直前に自分の歌詞をテスト勉強していた。
+  speak_text: てすとがいやで、かしをかかないおとこは、ほんばんちょくぜんに、じぶんのかしを、てすとべんきょうしていた。
+  chunks:
+  - disp_text: テストが嫌で
+    speak_text: てすとがいやで、
+    visual_query: none
+  - disp_text: 歌詞を書かない男は、
+    speak_text: かしをかかないおとこは、
+    visual_query: none
+  - disp_text: 本番直前に自分の歌詞を
+    speak_text: ほんばんちょくぜんに、じぶんのかしを、
+    visual_query: rehearsal lyrics sheet
+  - disp_text: テスト勉強していた。
+    speak_text: てすとべんきょうしていた。
+    visual_query: rehearsal singing lyrics
+  visual_query: Lil Wayne reading lyrics stage

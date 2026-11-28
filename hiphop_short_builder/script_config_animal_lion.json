@@ -1,0 +1,316 @@
+{
+  "channel": "2_アニマルアイディア",
+  "work_dir": "animal_lion_reunion",
+  "source_url": "https://www.youtube.com/watch?v=DAbruroD-K4",
+  "project_name": "Animal_Lion_Reunion",
+  "output_dir": "capcut_kit_animal_lion",
+  "output_base_video": "lion_final_base_with_zoom.mp4",
+  "output_clean_video": "lion_final_base_clean.mp4",
+  "output_completed_mp4": "animal_lion_completed.mp4",
+  "output_narration_wav": "lion_final_track_narration.wav",
+  "output_original_wav": "lion_final_track_original.wav",
+  "top_title_line1": "野生のライオンと2週間ぶりの再会",
+  "top_title_line2": "直後に見せた「まさかの姿」",
+  "credit_text": "引用元：@Dean Schneider",
+  "post_title": "体重200キロの野生ライオンと2週間ぶりに再会した結果…完全に巨大な猫だったｗ #shorts #動物 #ライオン",
+  "pinned_comment": "12秒あたりで立ち上がった時のサイズ感、人間よりデカすぎて最初ビビった人いませんか？😂 そこからの「200キロの巨大な猫」になるギャップがたまらない…🦁",
+  "hashtags": "#ライオン #動物 #癒し #かわいい #衝撃映像 #感動 #大型猫 #海外 #動物のおもしろ動画 #shorts",
+  "tts_voice": "ja-JP-NanamiNeural",
+  "tts_speed": "+0%",
+  "segments": [
+    {
+      "id": 1,
+      "name": "01_hook_narration",
+      "role": "narration",
+      "src_clips": [
+        {"start": 5.95, "end": 11.05, "zoom": 1.34, "pan_x": 0.03, "audio_start": 5.95}
+      ],
+      "narration": "体重200キロの野生ライオンと、2週間ぶりに再会した結果。",
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 2.65,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "体重200キロの野生ライオンと",
+          "highlights": [
+            {"word": "体重200キロ", "color": "red"},
+            {"word": "野生ライオン", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 1.10,
+          "rel_end": 3.20,
+          "style_type": "tsukkomi",
+          "anim_type": "normal_popup",
+          "x_pos": 0.34,
+          "y_pos": 0.44,
+          "text": "※勢いエグすぎるｗ",
+          "highlights": [
+            {"word": "※勢いエグすぎるｗ", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 2.65,
+          "rel_end": 5.10,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "2週間ぶりに再会した結果",
+          "highlights": [
+            {"word": "2週間ぶりに再会", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 3.40,
+          "rel_end": 5.05,
+          "style_type": "tsukkomi",
+          "anim_type": "normal_popup",
+          "x_pos": -0.32,
+          "y_pos": 0.44,
+          "text": "※完全に大型犬の歓迎ｗ",
+          "highlights": [
+            {"word": "※完全に大型犬の歓迎ｗ", "color": "yellow"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "02_male_lion_approaches",
+      "role": "narration",
+      "src_clips": [
+        {"start": 11.15, "end": 14.85, "zoom": 1.30, "pan_x": -0.04, "audio_start": 11.15}
+      ],
+      "narration": "しかし背後から、巨大なオスライオンが迫ります。",
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.45,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "しかし背後から",
+          "highlights": []
+        },
+        {
+          "rel_start": 1.45,
+          "rel_end": 3.70,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "巨大なオスライオンが迫ります",
+          "highlights": [
+            {"word": "巨大なオスライオン", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 1.65,
+          "rel_end": 3.65,
+          "style_type": "tsukkomi",
+          "anim_type": "normal_popup",
+          "x_pos": -0.34,
+          "y_pos": 0.44,
+          "text": "※ラスボス登場の貫禄…",
+          "highlights": [
+            {"word": "※ラスボス登場の貫禄…", "color": "yellow"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "03_switch_narration",
+      "role": "narration",
+      "src_clips": [
+        {"start": 14.85, "end": 18.25, "zoom": 1.30, "pan_x": 0.02, "audio_start": 14.85}
+      ],
+      "narration": "両手を広げて立ち向かった、次の瞬間。",
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 2.00,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "両手を広げて立ち向かった",
+          "highlights": [
+            {"word": "両手を広げて", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 2.00,
+          "rel_end": 3.40,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "次の瞬間",
+          "highlights": [
+            {"word": "次の瞬間", "color": "red"}
+          ]
+        },
+        {
+          "rel_start": 1.40,
+          "rel_end": 3.35,
+          "style_type": "tsukkomi",
+          "anim_type": "normal_popup",
+          "x_pos": 0.32,
+          "y_pos": 0.44,
+          "text": "※立つと人間よりデカい…",
+          "highlights": [
+            {"word": "※立つと人間よりデカい…", "color": "yellow"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "04_original_climax_hug",
+      "role": "original",
+      "src_clips": [
+        {"start": 18.25, "end": 19.50, "zoom": 1.30, "pan_x": 0.02, "audio_start": 18.25},
+        {"start": 19.60, "end": 22.85, "zoom": 1.26, "pan_x": 0.0, "audio_start": 59.05, "audio_end": 59.95, "pad_with_clip_audio": true}
+      ],
+      "narration": null,
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 2.25,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "（大きな顔を擦り寄せて全力ハグ！）",
+          "highlights": [
+            {"word": "全力ハグ！", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 0.40,
+          "rel_end": 2.35,
+          "style_type": "tsukkomi",
+          "anim_type": "normal_popup",
+          "x_pos": -0.32,
+          "y_pos": 0.44,
+          "text": "※ギャップ激しすぎやろｗ",
+          "highlights": [
+            {"word": "※ギャップ激しすぎやろｗ", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 2.35,
+          "rel_end": 4.45,
+          "style_type": "tsukkomi",
+          "anim_type": "normal_popup",
+          "x_pos": 0.32,
+          "y_pos": 0.44,
+          "text": "※喉ゴロゴロ鳴らして甘えとる",
+          "highlights": [
+            {"word": "※喉ゴロゴロ鳴らして甘えとる", "color": "yellow"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "05_giant_cat_narration",
+      "role": "narration",
+      "src_clips": [
+        {"start": 27.78, "end": 32.63, "zoom": 1.30, "pan_x": 0.0, "audio_start": 27.78}
+      ],
+      "narration": "百獣の王とは思えないほど、巨大な猫のように甘え尽くします。",
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 2.30,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "百獣の王とは思えないほど",
+          "highlights": [
+            {"word": "百獣の王", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 0.40,
+          "rel_end": 2.40,
+          "style_type": "tsukkomi",
+          "anim_type": "normal_popup",
+          "x_pos": 0.33,
+          "y_pos": 0.44,
+          "text": "※完全にただの200kgの猫ｗ",
+          "highlights": [
+            {"word": "※完全にただの200kgの猫ｗ", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 2.30,
+          "rel_end": 4.85,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "巨大な猫のように甘え尽くします",
+          "highlights": [
+            {"word": "巨大な猫", "color": "yellow"},
+            {"word": "甘え尽くします", "color": "red"}
+          ]
+        },
+        {
+          "rel_start": 2.60,
+          "rel_end": 4.75,
+          "style_type": "tsukkomi",
+          "anim_type": "normal_popup",
+          "x_pos": -0.34,
+          "y_pos": 0.44,
+          "text": "※野生の威厳どこいった",
+          "highlights": [
+            {"word": "※野生の威厳どこいった", "color": "yellow"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "06_outro_seamless_loop",
+      "role": "narration",
+      "src_clips": [
+        {"start": 37.65, "end": 40.95, "zoom": 1.28, "pan_x": 0.0, "audio_start": 37.65},
+        {"start": 41.06, "end": 43.56, "zoom": 1.28, "pan_x": -0.02, "audio_start": 41.06}
+      ],
+      "narration": "これには本人も満面の笑みで、固い絆を見せつけました。そう、",
+      "telops": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 2.45,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "これには本人も満面の笑みで",
+          "highlights": [
+            {"word": "満面の笑み", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 2.45,
+          "rel_end": 5.05,
+          "style_type": "narration",
+          "anim_type": "normal_popup",
+          "text": "固い絆を見せつけました",
+          "highlights": [
+            {"word": "固い絆", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 2.60,
+          "rel_end": 4.95,
+          "style_type": "tsukkomi",
+          "anim_type": "normal_popup",
+          "x_pos": 0.34,
+          "y_pos": 0.44,
+          "text": "※ハーレム状態で羨ましい…",
+          "highlights": [
+            {"word": "※ハーレム状態で羨ましい…", "color": "yellow"}
+          ]
+        },
+        {
+          "rel_start": 5.05,
+          "rel_end": 5.80,
+          "style_type": "narration",
+          "anim_type": "emphasis_bounce",
+          "text": "そう、",
+          "highlights": []
+        }
+      ]
+    }
+  ]
+}

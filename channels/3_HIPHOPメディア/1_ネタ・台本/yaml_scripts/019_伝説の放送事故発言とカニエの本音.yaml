@@ -1,0 +1,126 @@
+video_id: ozzoeMs9ks0
+source_title: KANYE WEST FUNNIEST MOMENTS
+format: single
+viral_score: 98
+background_research: ''
+story_check:
+  setup: ''
+  punchline: ''
+  is_complete: true
+  viral_reason: 衝撃的な伝説の発言から始まり、カニエ節全開のぶっちゃけトークがノンストップで続く神回
+title_selection:
+  trigger: ''
+  candidates: []
+  score_reason: ''
+title: 伝説の放送事故発言とカニエの本音
+title_sub: カニエ・ウエスト
+title_main: 生放送で爆弾発言
+headline: 生放送で爆弾発言
+bottom_comment: ''
+cta_text: ''
+bgm_query: Kanye West Flashing Lights instrumental
+emphasis_words:
+- ブッシュ
+- 黒人
+- ガガ
+- カメラ
+- 神
+- ラッパー
+description: テレビ生放送での過激な発言からレディー・ガガへの毒舌、そして「自分は神だ」と言い放つまでのカニエの圧倒的なカリスマ性と破天荒さが凝縮された最高傑作の切り抜き。
+scenes:
+- part: 1
+  start_sec: 50.56
+  end_sec: 68.0
+  duration_sec: 17.44
+  hook_start_sec: 64.16
+  hook_end_sec: 66.16
+dialogue:
+- time: 0:50〜0:54
+  start_sec: 50.56
+  end_sec: 54.64
+  en: subtle but in even many ways more
+  ja: ''
+  annotation: ''
+- time: 0:52〜0:56
+  start_sec: 52.88
+  end_sec: 56.72
+  en: profoundly devastating is the lasting
+  ja: ''
+  annotation: ''
+- time: 0:54〜0:58
+  start_sec: 54.64
+  end_sec: 58.4
+  en: damage to the survivor's will to rebuild
+  ja: ''
+  annotation: ''
+- time: 0:56〜0:59
+  start_sec: 56.72
+  end_sec: 59.76
+  en: and remain in the area the destruction
+  ja: ''
+  annotation: ''
+- time: 0:58〜1:01
+  start_sec: 58.4
+  end_sec: 61.76
+  en: of the spirit of the people of southern
+  ja: ''
+  annotation: ''
+- time: 0:59〜1:04
+  start_sec: 59.76
+  end_sec: 64.16
+  en: louisiana and mississippi may end up
+  ja: ''
+  annotation: ''
+- time: 1:01〜1:08
+  start_sec: 61.76
+  end_sec: 68.0
+  en: being the most tragic loss of all george
+  ja: ''
+  annotation: ''
+- time: 1:04〜1:08
+  start_sec: 64.16
+  end_sec: 68.0
+  en: bush doesn't care about black people
+  ja: ''
+  annotation: ''
+- time: 1:08〜1:10
+  start_sec: 68.24
+  end_sec: 70.88
+  en: please call
+  ja: ''
+  annotation: ''
+rendered_annotations:
+- start_sec: 2.0
+  end_sec: 7.0
+  text: ※ハリケーン被害の生放送での発言
+- start_sec: 16.04
+  end_sec: 19.04
+  text: ※カニエの伝説的なテレビ生放送での告発
+rendered_lines:
+- start_sec: 0.12
+  end_sec: 2.36
+  ja: ブッシュは黒人を見てねぇ
+- start_sec: 2.72
+  end_sec: 5.42
+  ja: もっと深刻で甚大な被害は
+- start_sec: 5.42
+  end_sec: 8.12
+  ja: 生き残った人々の心に残る
+- start_sec: 8.12
+  end_sec: 10.06
+  ja: 深い傷跡だ
+- start_sec: 10.26
+  end_sec: 11.25
+  ja: ルイジアナや
+- start_sec: 11.25
+  end_sec: 12.73
+  ja: ミシシッピの人々の
+- start_sec: 12.73
+  end_sec: 13.88
+  ja: 魂の破壊こそが
+- start_sec: 13.88
+  end_sec: 15.72
+  ja: 最大の悲劇だ
+- start_sec: 16.04
+  end_sec: 18.28
+  ja: ブッシュは黒人を見てねぇ

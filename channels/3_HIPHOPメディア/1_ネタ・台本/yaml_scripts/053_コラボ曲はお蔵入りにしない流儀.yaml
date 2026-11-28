@@ -1,0 +1,136 @@
+video_id: iBUw1MfR_78
+source_title: Ice Cube Didn’t Hold Back His Thoughts On The Drake & Kendrick Beef
+format: single
+viral_score: 82
+background_research: アイス・キューブが楽曲制作における自身のこだわりと、未発表のソロ曲をまとめたアルバム構想について語っている場面。
+story_check:
+  setup: 豪華アーティストとの未発表曲がお蔵入りになっているか尋ねられる。
+  punchline: 素晴らしいアーティストとのコラボ曲はお蔵入りさせず必ずリリースし、眠っているのは自身のソロ曲だけだと答える。
+  is_complete: true
+  viral_reason: 未発表曲やお蔵入り曲について、大物ラッパーならではの流儀とプライドを語る興味深いシーン。
+title_selection:
+  trigger: 大物アーティストの裏ルール
+  candidates:
+  - コラボ曲をお蔵入りにしない理由
+  - 未発表曲に対するアイスキューブの流儀
+  - 大物アーティストとの楽曲はお蔵入りゼロ
+  - ソロ曲だけを眠らせるワケ
+  score_reason: コラボ相手への敬意から曲をお蔵入りにしないという男気溢れるポリシーが際立っているため。
+title: コラボ曲はお蔵入りにしない流儀
+title_sub: コラボ曲を絶対
+title_main: お蔵入りにしない流儀
+headline: お蔵入りにしない流儀
+bottom_comment: ※アイス・キューブの楽曲制作ポリシー
+cta_text: 聴いてみたい未発表曲はある？
+bgm_query: Ice Cube Check Yo Self instrumental
+emphasis_words:
+- コラボ
+- お蔵入り
+- リリース
+- ソロ曲
+- 流儀
+description: 豪華アーティストと制作した楽曲を絶対にお蔵入りにしない理由と、未発表のソロ曲に対するアイス・キューブ独自のこだわりを明かします。
+scenes:
+- part: 1
+  start_sec: 380.6
+  end_sec: 424.4
+  duration_sec: 43.8
+  hook_start_sec: 392.08
+  hook_end_sec: 392.08
+dialogue:
+- time: 6:20〜6:23
+  start_sec: 377.68
+  end_sec: 383.68
+  en: that's never made it out?
+  ja: 世に出なかった曲はあるかって？
+  annotation: ''
+- time: 6:20〜6:26
+  start_sec: 380.56
+  end_sec: 386.32
+  en: Um, well, you know, to me, if I'mma do a
+  ja: 俺の流儀としては誰かと一緒に
+  annotation: ''
+- time: 6:23〜6:29
+  start_sec: 383.68
+  end_sec: 389.12
+  en: song with you, it's going out. I'm not
+  ja: コラボした曲は必ずリリースする
+  annotation: ''
+- time: 6:26〜6:32
+  start_sec: 386.32
+  end_sec: 392.08
+  en: gonna hold a song with with a great
+  ja: 素晴らしいアーティストとの曲を
+  annotation: ''
+- time: 6:29〜6:34
+  start_sec: 389.12
+  end_sec: 394.96
+  en: artist. So, I'm not sitting on songs
+  ja: お蔵入りには絶対にしない
+  annotation: ''
+- time: 6:32〜6:37
+  start_sec: 392.08
+  end_sec: 397.68
+  en: that got features that I haven't put
+  ja: だから他人が参加した未発表曲はゼロだ
+  annotation: ''
+- time: 6:34〜6:40
+  start_sec: 394.96
+  end_sec: 400.88
+  en: out. I'm sitting on songs that are just
+  ja: 眠っているのは自分のソロ曲だけさ
+  annotation: ''
+- time: 6:37〜6:44
+  start_sec: 397.68
+  end_sec: 404.16
+  en: solo songs that I felt for whatever
+  ja: 当時は何らかの理由で出すタイミングじゃなかったり
+  annotation: ''
+- time: 6:40〜6:47
+  start_sec: 400.88
+  end_sec: 407.84
+  en: reason not wasn't ready at the time or
+  ja: 時代の波を逃してしまったり
+  annotation: ''
+- time: 6:44〜6:49
+  start_sec: 404.16
+  end_sec: 409.36
+  en: missed their mark or just wasn't
+  ja: クオリティがイマイチだった曲だな
+  annotation: ''
+- time: 6:47〜6:51
+  start_sec: 407.84
+  end_sec: 411.92
+  en: topnotch.
+  ja: 最高とは言えないようなやつさ
+  annotation: ''
+- time: 6:49〜6:53
+  start_sec: 409.36
+  end_sec: 413.84
+  en: Um, you know, I got some I listen to
+  ja: でも今聴き返すと「これ超クールだな」って
+  annotation: ''
+- time: 6:51〜6:58
+  start_sec: 411.92
+  end_sec: 418.16
+  en: back and I'm like, yo, that's cold. You
+  ja: 思えるソロ曲も結構あるんだよ
+  annotation: ''
+- time: 6:53〜7:01
+  start_sec: 413.84
+  end_sec: 421.92
+  en: know, I may I may drop a un unreleased,
+  ja: だから未発表のソロ曲を集めて
+  annotation: ''
+- time: 6:58〜7:04
+  start_sec: 418.16
+  end_sec: 424.4
+  en: you know, a greatest misses kind of uh
+  ja: 『ボツ曲ベスト集』みたいなアルバムを出すかもな
+  annotation: ''
+- time: 7:01〜7:04
+  start_sec: 421.92
+  end_sec: 425.92
+  en: Were you ever asked to be a feature on a
+  ja: 逆に客演を頼まれたことは？
+  annotation: ''

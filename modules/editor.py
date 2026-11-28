@@ -150,7 +150,8 @@ def build_ass(words: list[tuple[Any, ...]], headline: str, emphasis: list[str],
               palette: dict[str, str], total: float, ed: dict[str, Any],
               bottom_comment: str | None = None, cta_text: str | None = None,
               annotation_start: float | None = None,
-              title_sub: str | None = None, title_main: str | None = None) -> str:
+              title_sub: str | None = None, title_main: str | None = None,
+              annotations: list[tuple[float, float, str]] | None = None) -> str:
     """参考ショート風レイアウトのASS (PlayResX: 1080, PlayResY: 1920):
     - 上部タイトル2段: HeadSub(上段・人物/状況・14字以内・白・小さめ) + Head(下段・強い引き・10字以内・アクセント色・大きめ)
     - メイン字幕(Sub): Alignment=2, MarginV=640
@@ -200,15 +201,27 @@ def build_ass(words: list[tuple[Any, ...]], headline: str, emphasis: list[str],
     main_text = tmain if tmain else wrap_headline(headline, ed.get("title_wrap", 10))
     ev.append(f"Dialogue: 0,{t0},{t1},Head,,0,0,0,,{main_text}")
 
-    # 注釈（Annotation）: 「※」で始まる22文字以内の1行、5秒間のみ表示、終了上限を total - 4.0 にクランプ
-    ann = normalize_annotation(bottom_comment, max_len=22)
-    if ann:
-        a_start = float(ed.get("annotation_start_sec", 2.0) if annotation_start is None else annotation_start)
-        a_dur = min(float(ed.get("annotation_duration_sec", 5.0)), 5.0)
-        max_ann_end = total - 4.0
-        a_end = min(a_start + a_dur, max_ann_end)
-        if a_end > a_start + 0.2:
-            ev.append(f"Dialogue: 0,{ass_time(a_start)},{ass_time(a_end)},Annotation,,0,0,0,,{{\\fad(200,300)}}{ann}")
+    # 注釈（Annotation）: 複数タイムスタンプ指定があれば動的表示、無ければ bottom_comment を冒頭5秒間表示
+    max_ann_end = total - 4.0
+    if annotations:
+        prev_end = -1.0
+        for st_a, en_a, txt_a in sorted(annotations, key=lambda x: x[0]):
+            ann = normalize_annotation(txt_a, max_len=22)
+            if not ann:
+                continue
+            a_start = max(0.0, float(st_a), prev_end + 0.2)
+            a_end = min(float(en_a), max_ann_end)
+            if a_end > a_start + 0.4:
+                ev.append(f"Dialogue: 0,{ass_time(a_start)},{ass_time(a_end)},Annotation,,0,0,0,,{{\\fad(200,300)}}{ann}")
+                prev_end = a_end
+    else:
+        ann = normalize_annotation(bottom_comment, max_len=22)
+        if ann:
+            a_start = float(ed.get("annotation_start_sec", 2.0) if annotation_start is None else annotation_start)
+            a_dur = min(float(ed.get("annotation_duration_sec", 5.0)), 5.0)
+            a_end = min(a_start + a_dur, max_ann_end)
+            if a_end > a_start + 0.2:
+                ev.append(f"Dialogue: 0,{ass_time(a_start)},{ass_time(a_end)},Annotation,,0,0,0,,{{\\fad(200,300)}}{ann}")
 
     # コメント誘導（CTA）: 15文字以内の短い問いかけ、ラスト3.5秒に下の黒余白へフェードイン表示
     if ed.get("cta_enabled", True):
@@ -523,6 +536,21 @@ def transcribe_segments(cfg: dict[str, Any], media: Path) -> list[tuple[float, f
     return out
 
 
+def extract_audio_bytes(cfg: dict[str, Any], media: Path, max_bytes: int = 4_000_000) -> bytes | None:
+    """翻訳精度向上のため、動画から軽量モノラルMP3を抽出してバイト列で返す（失敗時はNone）。"""
+    tmp = media.with_suffix(".gemini.mp3")
+    try:
+        run([ffmpeg_bin(cfg), "-y", "-i", str(media), "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", str(tmp)],
+            check=False)
+        if tmp.exists() and 0 < tmp.stat().st_size <= max_bytes:
+            return tmp.read_bytes()
+    except Exception as e:  # noqa: BLE001
+        log.warning("Gemini用音声抽出をスキップ: %s", e)
+    finally:
+        tmp.unlink(missing_ok=True)
+    return None
+
+
 def subtitle_tokens(cfg: dict[str, Any], media: Path, emphasis: list[str], title: str = "") -> list[tuple[float, float, str, int]]:
     """書き起こし → 日本語フレーズへ翻訳 → (開始, 終了, フレーズ, セグメントID) の列。"""
     from modules.translate import translate_segments
@@ -601,19 +629,44 @@ def safe_filename(name: str, max_len: int = 50) -> str:
 
 
 def edit_clip(cfg: dict[str, Any], con: sqlite3.Connection, clip_id: int) -> Path:
-    """1クリップを完成まで編集し、出力パスを返す。"""
+    """1クリップを完成まで編集し、出力パスを返す。台本YAMLがあればそれを優先適用し、確定字幕・注釈も台本へ記録する。"""
+    from modules.script_gen import build_script_dict, load_clip_script, save_clip_script
     from modules.translate import translate_segments_with_meta
 
-    c = con.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
-    clip_type = c["clip_type"] if "clip_type" in c.keys() and c["clip_type"] else "single"
+    c = dict(con.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone())
+    script_path_str = c.get("script_path")
+    script_data = load_clip_script(script_path_str)
+    if script_data is None:
+        sdir = resolve_path(cfg.get("paths", {}).get("scripts_dir", "scripts"))
+        found = sorted(sdir.glob(f"{clip_id:03d}_*.yaml")) if sdir.exists() else []
+        if found:
+            script_path_str = str(found[0])
+            script_data = load_clip_script(script_path_str)
+    if script_data:
+        scenes = script_data.get("scenes") or []
+        if scenes:
+            c["start_sec"] = float(scenes[0].get("start_sec", c["start_sec"]))
+            c["end_sec"] = float(scenes[0].get("end_sec", c["end_sec"]))
+        for k in ("title", "title_sub", "title_main", "headline", "cta_text", "bottom_comment", "bgm_query", "description"):
+            if k in script_data and script_data[k] is not None:
+                c[k] = script_data[k]
+        if script_data.get("emphasis_words") is not None:
+            c["emphasis"] = json.dumps(script_data["emphasis_words"], ensure_ascii=False)
+
+    clip_type = c.get("clip_type") or "single"
     wd = resolve_path(cfg["paths"]["work_dir"]) / "clips" / str(clip_id)
     wd.mkdir(parents=True, exist_ok=True)
     palette = cfg["palettes"][c["palette_idx"] % len(cfg["palettes"])]
     emphasis = json.loads(c["emphasis"])
     vrow = con.execute("SELECT title FROM videos WHERE video_id=?", (c["video_id"],)).fetchone()
     vtitle = (vrow["title"] if vrow else "") or ""
+    bg_note = (script_data or {}).get("background_research") or ""
+    dlg_ja = " / ".join(
+        str(d.get("ja") or "").strip() for d in ((script_data or {}).get("dialogue") or []) if d.get("ja")
+    )
     clip_context = " / ".join(
-        x for x in (c["title"], c["description"] if "description" in c.keys() else "", c["viral_reason"] if "viral_reason" in c.keys() else "")
+        x for x in (c["title"], c.get("description", ""), c.get("viral_reason", ""), bg_note,
+                    f"台本訳: {dlg_ja}" if dlg_ja else "")
         if x
     )
     ed = cfg.get("editor", {})
@@ -636,7 +689,10 @@ def edit_clip(cfg: dict[str, Any], con: sqlite3.Connection, clip_id: int) -> Pat
         concat_parts(cfg, wd / "part2_cut.mp4", wd / "part1_cut.mp4", wd / "main_cut.mp4")
         cleanup: tuple[Path, ...] = (p1_dl, p2_dl, wd / "part1_cut.mp4", wd / "part2_cut.mp4", wd / "combined.mp4")
         w_segs = transcribe_segments(cfg, wd / "combined.mp4")
-        words, meta = translate_segments_with_meta(cfg, w_segs, emphasis, vtitle, context_summary=clip_context)
+        audio_bytes = extract_audio_bytes(cfg, wd / "combined.mp4")
+        words, meta = translate_segments_with_meta(
+            cfg, w_segs, emphasis, vtitle, context_summary=clip_context, audio_bytes=audio_bytes
+        )
     else:
         from modules.analyzer import clamp_end_to_sentence, parse_json3
 
@@ -666,7 +722,10 @@ def edit_clip(cfg: dict[str, Any], con: sqlite3.Connection, clip_id: int) -> Pat
                 trim_hook_segment(cfg, wd / "main_cut.mp4", 0.0, target_end, wd / "main_trimmed.mp4")
                 shutil.move(str(wd / "main_trimmed.mp4"), str(wd / "main_cut.mp4"))
                 main_dur = probe_duration(ffmpeg_bin(cfg), wd / "main_cut.mp4")
-        words, meta = translate_segments_with_meta(cfg, w_segs, emphasis, vtitle, context_summary=clip_context)
+        audio_bytes = extract_audio_bytes(cfg, wd / "main_cut.mp4")
+        words, meta = translate_segments_with_meta(
+            cfg, w_segs, emphasis, vtitle, context_summary=clip_context, audio_bytes=audio_bytes
+        )
 
         # clip_type == 'ranking' のときはコード側でフック先出しを強制オフ
         hook_enabled = (clip_type != "ranking") and bool(ed.get("hook_enabled", True))
@@ -716,9 +775,29 @@ def edit_clip(cfg: dict[str, Any], con: sqlite3.Connection, clip_id: int) -> Pat
         if ("title_main" in c.keys() and c["title_main"])
         else meta.get("title_main") or c["headline"]
     )
+    seg_start_map: dict[int, float] = {}
+    for w_st, _w_en, _w_txt, w_sid in words:
+        if w_sid >= 0 and w_sid not in seg_start_map:
+            seg_start_map[w_sid] = float(w_st)
+    timed_annotations: list[tuple[float, float, str]] = []
+    if bottom:
+        ann_s = float(ed.get("annotation_start_sec", 2.0))
+        ann_d = min(float(ed.get("annotation_duration_sec", 5.0)), 5.0)
+        timed_annotations.append((ann_s, ann_s + ann_d, str(bottom)))
+    seen_ann_texts = {str(bottom).strip()} if bottom else set()
+    for ta in (meta.get("annotations") or []):
+        txt = str(ta.get("text") or "").strip()
+        sid = ta.get("seg_id")
+        if not txt or txt in seen_ann_texts or sid not in seg_start_map:
+            continue
+        seen_ann_texts.add(txt)
+        st_a = seg_start_map[sid]
+        dur_a = float(ta.get("duration_sec", 3.5))
+        timed_annotations.append((st_a, st_a + dur_a, txt))
     ass = build_ass(words, c["headline"], emphasis, palette, trim_end, cfg["editor"],
                     bottom_comment=bottom, cta_text=cta_val,
-                    title_sub=tsub_val, title_main=tmain_val)
+                    title_sub=tsub_val, title_main=tmain_val,
+                    annotations=timed_annotations or None)
     (wd / "subs.ass").write_text(ass, encoding="utf-8")
     bgm_path = None
     if cfg["editor"].get("bgm_enabled", False) and "bgm_query" in c.keys() and c["bgm_query"]:
@@ -735,10 +814,28 @@ def edit_clip(cfg: dict[str, Any], con: sqlite3.Connection, clip_id: int) -> Pat
     out = out_dir / f"{clip_id:03d}_{safe_filename(c['title'])}.mp4"
     shutil.move(str(wd / "final.mp4"), str(out))
     con.execute(
-        "UPDATE clips SET status='edited', raw_path=?, output_path=?, bottom_comment=?, cta_text=?,"
-        " title_sub=?, title_main=?, error=NULL WHERE id=?",
-        (str(wd / "main_cut.mp4"), str(out), bottom, cta_val, tsub_val, tmain_val, clip_id),
+        "UPDATE clips SET status='edited', raw_path=?, output_path=?, start_sec=?, end_sec=?, title=?,"
+        " headline=?, bottom_comment=?, cta_text=?, title_sub=?, title_main=?, error=NULL WHERE id=?",
+        (str(wd / "main_cut.mp4"), str(out), c["start_sec"], c["end_sec"], c["title"],
+         c["headline"], bottom, cta_val, tsub_val, tmain_val, clip_id),
     )
+    if script_data is None:
+        script_data = build_script_dict(
+            video_id=c["video_id"],
+            source_title=vtitle or c["video_id"],
+            clip_data={**c, "clip_type": clip_type, "bottom_comment": bottom or "", "cta_text": cta_val or "",
+                       "title_sub": tsub_val or "", "title_main": tmain_val or "", "emphasis_words": emphasis},
+        )
+    script_data["rendered_annotations"] = [
+        {"start_sec": round(float(st_a), 2), "end_sec": round(float(en_a), 2), "text": str(txt_a)}
+        for st_a, en_a, txt_a in timed_annotations
+    ]
+    script_data["rendered_lines"] = [
+        {"start_sec": round(float(ln[0][0]), 2), "end_sec": round(float(ln[-1][1]), 2), "ja": "".join(x[2].strip() for x in ln)}
+        for ln in group_lines(words, max_chars=cfg["editor"].get("subtitle_max_chars", 14)) if ln
+    ]
+    saved_script = save_clip_script(cfg, clip_id, script_data)
+    con.execute("UPDATE clips SET script_path=? WHERE id=?", (str(saved_script), clip_id))
     updated_row = con.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
     if updated_row is not None:
         from modules.uploader import write_clip_post_txt
@@ -848,16 +945,120 @@ def update_ass_text_fields(
     return "\n".join(out_lines) + "\n"
 
 
+def parse_ass_time(s: str) -> float:
+    """ASS 時刻文字列 'H:MM:SS.cs' を秒数へ変換する。"""
+    parts = s.strip().split(":")
+    if len(parts) != 3:
+        return 0.0
+    return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+
+
+def shift_ass_timings(ass_text: str, trim_start: float, trim_end: float) -> str:
+    """main_cut トリミング [trim_start, trim_end] に合わせて ASS の時間軸をシフト・調整する。"""
+    new_dur = max(0.5, trim_end - trim_start)
+    out_lines: list[str] = []
+    for raw in ass_text.splitlines():
+        if not raw.startswith("Dialogue:"):
+            out_lines.append(raw)
+            continue
+        parts = raw.split(",", 9)
+        if len(parts) != 10:
+            out_lines.append(raw)
+            continue
+        style = parts[3]
+        st = parse_ass_time(parts[1])
+        en = parse_ass_time(parts[2])
+        if style in ("HeadSub", "Head", "HeadTop"):
+            parts[1] = ass_time(0.0)
+            parts[2] = ass_time(min(new_dur, max(en, 10.0)))
+        elif style == "Cta":
+            cta_len = min(3.5, max(1.0, en - st))
+            parts[1] = ass_time(max(0.0, new_dur - cta_len))
+            parts[2] = ass_time(new_dur)
+        else:
+            ns = max(0.0, st - trim_start)
+            ne = min(new_dur, en - trim_start)
+            if ne <= ns + 0.05:
+                continue
+            parts[1] = ass_time(ns)
+            parts[2] = ass_time(ne)
+        out_lines.append(",".join(parts))
+    return "\n".join(out_lines) + "\n"
+
+
+def extract_audio_waveform(cfg: dict[str, Any], video_path: Path, bins: int = 160) -> dict[str, Any]:
+    """動画ファイルから音声波形ピーク配列 (0.0..1.0) を高速抽出する。"""
+    import array
+
+    ff = ffmpeg_bin(cfg)
+    dur = probe_duration(ff, video_path)
+    if dur <= 0.1:
+        return {"duration": 0.0, "peaks": [0.1] * bins}
+    try:
+        proc = subprocess.run(
+            [ff, "-v", "error", "-i", str(video_path), "-ac", "1", "-ar", "4000", "-f", "s16le", "-vn", "-"],
+            capture_output=True,
+            check=True,
+            timeout=15,
+        )
+        samples = array.array("h")
+        samples.frombytes(proc.stdout)
+        n = len(samples)
+        if n == 0:
+            return {"duration": round(dur, 2), "peaks": [0.05] * bins}
+        step = max(1, n // bins)
+        raw_peaks: list[int] = []
+        for i in range(bins):
+            s = i * step
+            e = n if i == bins - 1 else min(n, s + step)
+            chunk = samples[s:e]
+            pk = max((abs(v) for v in chunk), default=0) if chunk else 0
+            raw_peaks.append(pk)
+        mx = max(raw_peaks) or 1
+        peaks = [round(max(0.04, p / mx), 3) for p in raw_peaks]
+        return {"duration": round(dur, 2), "peaks": peaks}
+    except Exception as e:  # noqa: BLE001
+        log.warning("波形抽出フォールバック (%s): %s", video_path.name, e)
+        return {"duration": round(dur, 2), "peaks": [0.15] * bins}
+
+
+def resolve_hook_bounds(
+    hook_start: float | None,
+    hook_end: float | None,
+    clip_start: float,
+    clip_end: float,
+    main_dur: float,
+) -> tuple[float, float] | None:
+    """フック区間を main_cut.mp4 内の有効な秒数 (0..main_dur) に正規化する。無効なら None。"""
+    if hook_start is None or hook_end is None or main_dur <= 0.5:
+        return None
+    h_start = float(hook_start)
+    h_end = float(hook_end)
+    if h_end <= h_start or (h_end - h_start) < 0.5:
+        return None
+    # 旧データで元動画の絶対秒数が入っている場合は main_cut 内の相対位置へ変換する
+    if h_start >= main_dur and clip_start <= h_start < h_end <= clip_end:
+        h_start -= float(clip_start)
+        h_end -= float(clip_start)
+    h_start = max(0.0, min(h_start, main_dur))
+    h_end = max(0.0, min(h_end, main_dur))
+    if (h_end - h_start) < 0.5 or h_start >= (main_dur - 0.5):
+        return None
+    return (round(h_start, 2), round(h_end, 2))
+
+
 def load_clip_ass_fields(cfg: dict[str, Any], clip_id: int) -> dict[str, Any]:
     """work/clips/<clip_id>/subs.ass から現在焼き込まれている字幕行などを読み込む。"""
     wd = resolve_path(cfg["paths"]["work_dir"]) / "clips" / str(clip_id)
     ass_path = wd / "subs.ass"
     main_cut = wd / "main_cut.mp4"
+    main_dur = probe_duration(ffmpeg_bin(cfg), main_cut) if main_cut.exists() else None
     if not ass_path.exists():
-        return {"can_rerender": False, "sub_lines": []}
+        return {"can_rerender": False, "sub_lines": [], "main_dur": main_dur}
     return {
         "can_rerender": main_cut.exists(),
         "sub_lines": parse_ass_subtitle_lines(ass_path.read_text(encoding="utf-8")),
+        "main_dur": round(main_dur, 2) if main_dur else None,
     }
 
 
@@ -871,8 +1072,13 @@ def rerender_clip_text(
     bottom_comment: str | None = None,
     cta_text: str | None = None,
     sub_lines: list[str] | None = None,
+    hook_enabled: bool | None = None,
+    hook_start: float | None = None,
+    hook_end: float | None = None,
+    trim_start: float | None = None,
+    trim_end: float | None = None,
 ) -> Path:
-    """既存の main_cut.mp4 と subs.ass を流用し、テキスト変更のみを反映して高速再出力する。"""
+    """既存の main_cut.mp4 と subs.ass を流用し、テキスト・トリミング・フック変更を反映して高速再出力する。"""
     c = con.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
     if c is None:
         raise ValueError(f"clip_id={clip_id} が見つかりません")
@@ -896,21 +1102,44 @@ def rerender_clip_text(
         cta_text=new_cta if cta_text is not None else None,
         sub_lines=sub_lines,
     )
+
+    ff = ffmpeg_bin(cfg)
+    main_dur = probe_duration(ff, main_cut)
+    ts = max(0.0, float(trim_start)) if trim_start is not None else 0.0
+    te = min(main_dur, float(trim_end)) if trim_end is not None else main_dur
+    if (te - ts) >= 1.0 and (ts > 0.05 or te < main_dur - 0.05):
+        trimmed = wd / "main_trimmed.mp4"
+        trim_hook_segment(cfg, main_cut, ts, te, trimmed)
+        shutil.move(str(trimmed), str(main_cut))
+        updated_ass = shift_ass_timings(updated_ass, ts, te)
+        main_dur = probe_duration(ff, main_cut)
+        con.execute(
+            "UPDATE clips SET start_sec=?, end_sec=? WHERE id=?",
+            (round(float(c["start_sec"]) + ts, 2), round(float(c["start_sec"]) + te, 2), clip_id),
+        )
     ass_path.write_text(updated_ass, encoding="utf-8")
 
     ed = cfg.get("editor", {})
-    has_hook = abs(float(c["hook_end"]) - float(c["hook_start"])) >= 0.5
+    if hook_enabled is False:
+        hook_bounds = None
+    else:
+        raw_hs = hook_start if hook_start is not None else float(c["hook_start"])
+        raw_he = hook_end if hook_end is not None else float(c["hook_end"])
+        hook_bounds = resolve_hook_bounds(raw_hs, raw_he, float(c["start_sec"]), float(c["end_sec"]), main_dur)
+
     combined = wd / "combined.mp4"
     cleanup: list[Path] = [combined]
-    if has_hook and not ed.get("loop_seamless", False):
+    if hook_bounds is not None and not ed.get("loop_seamless", False):
+        h_start, h_end = hook_bounds
         hook_mp4 = wd / "hook.mp4"
-        trim_hook_segment(cfg, main_cut, float(c["hook_start"]), float(c["hook_end"]), hook_mp4)
+        trim_hook_segment(cfg, main_cut, h_start, h_end, hook_mp4)
         concat_hook_with_flash(cfg, hook_mp4, main_cut, combined)
         cleanup.append(hook_mp4)
+        new_hs, new_he = h_start, h_end
     else:
         shutil.copy2(str(main_cut), str(combined))
+        new_hs, new_he = (0.0, 0.0) if hook_enabled is False else (float(c["hook_start"]), float(c["hook_end"]))
 
-    ff = ffmpeg_bin(cfg)
     total = probe_duration(ff, combined)
     palette = cfg["palettes"][int(c["palette_idx"]) % len(cfg["palettes"])]
     bgm_path = None
@@ -935,9 +1164,10 @@ def rerender_clip_text(
 
     con.execute(
         """UPDATE clips
-           SET title=?, title_sub=?, title_main=?, bottom_comment=?, cta_text=?, output_path=?, error=NULL
+           SET title=?, title_sub=?, title_main=?, bottom_comment=?, cta_text=?,
+               hook_start=?, hook_end=?, output_path=?, error=NULL
            WHERE id=?""",
-        (new_title, new_sub or None, new_main or None, new_ann or None, new_cta or None, str(new_out), clip_id),
+        (new_title, new_sub or None, new_main or None, new_ann or None, new_cta or None, new_hs, new_he, str(new_out), clip_id),
     )
     row = con.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
     if row is not None:

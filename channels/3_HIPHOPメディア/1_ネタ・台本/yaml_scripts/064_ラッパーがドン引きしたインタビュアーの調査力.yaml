@@ -1,0 +1,81 @@
+video_id: UvJmjnngkG8
+source_title: Rappers SHOCKED By Nardwuar
+format: single
+viral_score: 96
+background_research: 伝説のインタビューアーNardwuarが、アーティストの家族や幼少期のマニアックな事実を掘り起こして困惑させる名場面。
+story_check:
+  setup: インタビュアーのありえない過去調査に困惑するラッパー
+  punchline: 叔母がセキュリティをしていたというマニアックすぎる事実を暴露され爆笑する
+  is_complete: true
+  viral_reason: ナードウアの異常すぎるリサーチ力にパニックになりながらも、親戚のセキュリティの思い出で大爆笑するラッパーのリアクションが最高。
+title_selection:
+  trigger: 予想外の返しへの好奇心
+  candidates:
+  - ラッパーがドン引きしたインタビュアーの調査力
+  - 親戚の秘密まで知っていたインタビュアー
+  - 完璧すぎるリサーチに大爆笑するラッパー
+  - あまりにマニアックすぎる過去の暴露
+  score_reason: ネタバレを防ぎつつ、インタビュアーの異常なリサーチに対するラッパーのリアルな反応への好奇心を惹きつけるため。
+title: ラッパーがドン引きしたインタビュアーの調査力
+title_sub: ドン引きした
+title_main: 異常な調査力
+headline: ラッパーがドン引き
+bottom_comment: ※伝説のインタビュアーNardwuar
+cta_text: こんなリサーチされたらどうする？
+bgm_query: instrumental hip hop beat
+emphasis_words:
+- リサーチ
+- セキュリティ
+- 嘘だろ
+- 笑いが止まらない
+description: インタビュアーの異常なリサーチ力に驚愕し、プライベートな情報を次々と当てられて爆笑するラッパーのハイライトシーン。
+scenes:
+- part: 1
+  start_sec: 715.0
+  end_sec: 740.32
+  duration_sec: 25.32
+  hook_start_sec: 725.22
+  hook_end_sec: 725.22
+dialogue:
+- time: 11:55〜11:57
+  start_sec: 705.55
+  end_sec: 717.31
+  en: Betty did security yeah damn bro you
+  ja: ベティがセキュリティ？マジかよ
+  annotation: ''
+- time: 11:55〜11:58
+  start_sec: 714.4
+  end_sec: 718.59
+  en: defense bro oh you are tensile curry we
+  ja: マジで調査力がヤバすぎだろ
+  annotation: ''
+- time: 11:57〜12:01
+  start_sec: 717.31
+  end_sec: 721.84
+  en: have to know but your Aunt Betty
+  ja: 知るべきだお前の叔母のベティが
+  annotation: ※Nardwuar（伝説のインタビュアー）
+- time: 11:58〜12:05
+  start_sec: 718.59
+  end_sec: 725.22
+  en: security bro you like the [ __ ] phase
+  ja: セキュリティだったのかよ
+  annotation: ''
+- time: 12:01〜12:07
+  start_sec: 721.84
+  end_sec: 727.42
+  en: right not all Chauncy
+  ja: すごいよなショーンシー
+  annotation: ''
+- time: 12:05〜12:20
+  start_sec: 725.22
+  end_sec: 740.32
+  en: don't you even know [ __ ] from our
+  ja: 嘘だろ俺の地元まで知ってるとは
+  annotation: ''
+- time: 12:07〜12:20
+  start_sec: 727.42
+  end_sec: 742.63
+  en: black whoa then so curry true logic they
+  ja: 笑いが止まらないよマジで
+  annotation: ''

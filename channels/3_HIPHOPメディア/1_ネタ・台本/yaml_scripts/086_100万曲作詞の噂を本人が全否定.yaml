@@ -1,0 +1,123 @@
+video_id: T_o6BmTb48A
+source_title: Lil Wayne Talks Tha Carter V and Memorizing His Own Song Lyrics for Performances
+source_credit: The Tonight Show Starring Jimmy Fallon
+format: time_attack
+viral_score: 95
+story_check:
+  setup: 100万曲近く書いた噂をトーク番組で問われたリル・ウェイン。あり得ないと笑う司会者に対し本人が突きつけた予想外の事実…その瞬間
+  punchline: あり得ない話だよね？ / それデタラメだよ / だって曲を書かないから
+  is_complete: true
+  viral_reason: タイムアタック型（前半AIナレーション＋後半生音声ドロップ・0秒カット）
+title: 100万曲作詞の噂を本人が全否定
+title_sub: 100万曲作詞の噂を問われた
+title_main: 返した一言が予想外すぎた
+headline: 100万曲作詞の噂を問われた 返した一言が予想外すぎた
+bgm_query: tense_minimal_01.mp3
+emphasis_words:
+- リルウェイン
+- LilWayne
+- ジミーファロン
+- HIPHOP
+hashtags:
+- '#リルウェイン'
+- '#LilWayne'
+- '#ジミーファロン'
+- '#HIPHOP'
+- '#Shorts'
+description: 'トーク番組に出演したリル・ウェインが自身の作詞数に関する噂を語りました。司会者の質問に対して彼が返した言葉とは？皆さんは彼の曲をいくつ知っていますか？
+
+
+  引用元：The Tonight Show Starring Jimmy Fallon'
+full_description: 'トーク番組に出演したリル・ウェインが自身の作詞数に関する噂を語りました。司会者の質問に対して彼が返した言葉とは？皆さんは彼の曲をいくつ知っていますか？
+
+
+  引用元：The Tonight Show Starring Jimmy Fallon
+
+
+  元動画: https://www.youtube.com/watch?v=T_o6BmTb48A&t=0s
+
+  ※本動画は元動画の一部を編集して紹介するものです。
+
+
+  #リルウェイン #LilWayne #ジミーファロン #HIPHOP #Shorts'
+thumbnail:
+  file_name: 085_リル・ウェインが語る自身の歌詞と制作の真実_リル・ウェイン_サムネ.jpg
+  path: C:\Users\RD\dev\short-video-uploader\2_未投稿ストック\085_リル・ウェインが語る自身の歌詞と制作の真実_リル・ウェイン_サムネ.jpg
+timing:
+  setup_duration: 9.533333333333333
+  drop_duration: 6.733333333333333
+  total_duration: 16.266666666666666
+  atempo_applied: 0.92
+rendered_lines:
+- start_sec: 0.0
+  end_sec: 1.97
+  ja: 100万曲近く書いた噂を
+- start_sec: 1.97
+  end_sec: 3.43
+  ja: トーク番組で問われた
+- start_sec: 3.43
+  end_sec: 4.1
+  ja: リル・ウェイン。
+- start_sec: 4.1
+  end_sec: 5.17
+  ja: あり得ないと笑う
+- start_sec: 5.17
+  end_sec: 6.84
+  ja: 司会者に対し本人が
+- start_sec: 6.84
+  end_sec: 8.61
+  ja: 突きつけた予想外の事実
+- start_sec: 8.61
+  end_sec: 9.53
+  ja: …その瞬間
+- start_sec: 10.53
+  end_sec: 11.71
+  ja: あり得ない話だよね？
+- start_sec: 11.71
+  end_sec: 13.91
+  ja: それデタラメだよ
+- start_sec: 14.01
+  end_sec: 15.71
+  ja: だって曲を書かないから
+time_attack_script:
+  video_id: T_o6BmTb48A
+  source_credit: The Tonight Show Starring Jimmy Fallon
+  header_title:
+    line1_yellow: 100万曲作詞の噂を問われた
+    line2_red: 返した一言が予想外すぎた
+  timeline:
+    setup_clips:
+    - start: 135.0
+      end: 140.0
+    - start: 140.0
+      end: 147.0
+    - start: 147.0
+      end: 153.0
+    drop_clip:
+      start: 153.72
+      end: 160.47
+      mute_caption_first_sec: 1.0
+  narration_phase:
+    text: 100万曲近く書いた噂をトーク番組で問われたリル・ウェイン。あり得ないと笑う司会者に対し本人が突きつけた予想外の事実…その瞬間
+    chunks:
+    - 100万曲近く書いた噂を
+    - トーク番組で問われた
+    - リル・ウェイン。
+    - あり得ないと笑う
+    - 司会者に対し本人が
+    - 突きつけた予想外の事実
+    - …その瞬間
+    target_duration_sec: 12.8
+    bgm_track: tense_minimal_01.mp3
+    bgm_volume_db: -18.0
+  drop_captions_yellow:
+  - offset_sec: 1.0
+    duration_sec: 1.18
+    text: あり得ない話だよね？
+  - offset_sec: 2.18
+    duration_sec: 2.2
+    text: それデタラメだよ
+  - offset_sec: 4.48
+    duration_sec: 1.7
+    text: だって曲を書かないから
+  has_embedded_subs: false

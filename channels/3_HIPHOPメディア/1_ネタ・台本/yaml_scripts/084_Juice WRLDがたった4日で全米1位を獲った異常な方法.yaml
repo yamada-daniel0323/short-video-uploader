@@ -1,0 +1,145 @@
+video_id: jw_drfl_4days
+source_title: Juice WRLDがたった4日で全米1位を獲った異常な方法
+format: explainer
+viral_score: 95
+background_research: 'Juice WRLDは『Death Race for Love』をわずか約4日間のスタジオセッションで完成させたと語っている。
+
+  紙やペンに歌詞を書かず、ビートを聴いて即興フリースタイル（オフ・ザ・ドーム）でほぼ全曲を一発録りし、Billboard 200全米1位を獲得した。'
+story_check:
+  setup: Juice WRLDがたった4日で全米1位を獲った異常な方法
+  punchline: 紙やペンに歌詞を書かず、ビートを聴いて即興フリースタイル（オフ・ザ・ドーム）でほぼ全曲を一発録りし、Billboard 200全米1位を獲得した。
+  is_complete: true
+  viral_reason: 解説型ショート構成（冒頭3段フック＋VOICEVOX解説＋本人映像）
+title: Juice WRLDがたった4日で全米1位を獲った異常な方法
+title_sub: ''
+title_main: Juice WRLDが\Nたった4日で全米1位を
+headline: Juice WRLDが\Nたった4日で全米1位を
+bgm_query: Crying Over You (Base BGM) + Juice WRLD - Robbery Instrumental (一部4.8秒のみ)
+emphasis_words:
+- JuiceWRLD
+- ジュースワールド
+- DeathRaceForLove
+- HIPHOP
+- 洋楽
+hashtags:
+- '#JuiceWRLD'
+- '#ジュースワールド'
+- '#DeathRaceForLove'
+- '#HIPHOP'
+- '#洋楽'
+- '#Shorts'
+description: 'わずか4日・紙もペンもなし。
+
+  ビートが流れた瞬間に頭の中だけで即興ラップを紡ぎ、全米1位『Death Race for Love』を生んだJuice WRLDの衝撃制作秘話。
+
+  登場アーティスト：ジュース・ワールド（Juice WRLD）
+
+  BGM：Crying Over You (Base BGM) + Juice WRLD - Robbery Instrumental (一部4.8秒のみ)'
+full_description: 'わずか4日・紙もペンもなし。
+
+  ビートが流れた瞬間に頭の中だけで即興ラップを紡ぎ、全米1位『Death Race for Love』を生んだJuice WRLDの衝撃制作秘話。
+
+  登場アーティスト：ジュース・ワールド（Juice WRLD）
+
+  BGM：Crying Over You (Base BGM) + Juice WRLD - Robbery Instrumental (一部4.8秒のみ)
+
+
+  元動画: https://www.youtube.com/watch?v=jw_drfl_4days&t=0s
+
+  ※本動画は元動画の一部を編集して紹介するものです。
+
+
+  #JuiceWRLD #ジュースワールド #DeathRaceForLove #HIPHOP #洋楽 #Shorts'
+thumbnail:
+  catch_top: Juice WRLDが
+  catch_mid: たった4日で全米1位
+  catch_main: 紙もペンもゼロ
+  sec: 18.0
+  concept: 赤く照らされたブース内でBeatsヘッドホンを着けマイクに向かうJuice WRLDのアップ＋3段強調文字
+  file_name: 084_Juice WRLDがたった4日で全米1位を獲った異常な方法_Juice WRLD_サムネ.jpg
+  path: C:\Users\RD\dev\short-video-uploader\2_未投稿ストック\084_Juice WRLDがたった4日で全米1位を獲った異常な方法_Juice WRLD_サムネ.jpg
+scenes:
+- part: 1
+  start_sec: 0.0
+  end_sec: 27.77
+  duration_sec: 27.77
+rendered_lines:
+- start_sec: 0.0
+  end_sec: 2.57
+  ja: Juice WRLDが たった4日で全米1位を獲った
+- start_sec: 2.57
+  end_sec: 4.87
+  ja: 「本当にありえないスピードだった」
+- start_sec: 4.87
+  end_sec: 6.03
+  ja: 異常な方法。
+- start_sec: 6.03
+  end_sec: 7.7
+  ja: 通常、アルバム制作には
+- start_sec: 7.7
+  end_sec: 9.23
+  ja: 数ヶ月から1年以上かかり
+- start_sec: 9.23
+  end_sec: 11.07
+  ja: 何度も歌詞を書き直すのが 当たり前です。
+- start_sec: 11.07
+  end_sec: 13.13
+  ja: しかし彼は紙もペンも一切使わず
+- start_sec: 13.13
+  end_sec: 15.7
+  ja: ブースでビートを流した瞬間に マイクへ向かいました。
+- start_sec: 15.7
+  end_sec: 17.97
+  ja: 紙もペンも使わず 即興で歌い始める
+- start_sec: 17.97
+  end_sec: 19.3
+  ja: そのまま頭の中だけで
+- start_sec: 19.3
+  end_sec: 21.77
+  ja: 即興ラップを始め ほぼ全曲一発録りで
+- start_sec: 21.77
+  end_sec: 25.33
+  ja: 『Death Race for Love』を 完成させました。
+- start_sec: 25.33
+  end_sec: 27.77
+  ja: ほぼ一発録りで 全米チャート1位を獲得
+timeline:
+- type: narration
+  disp_text: Juice WRLDが\Nたった4日で全米1位を獲った
+  is_hook: true
+- type: video_clip
+  disp_text: 「本当にありえないスピードだった」
+  is_hook: false
+- type: narration
+  disp_text: 異常な方法。
+  is_hook: false
+- type: narration
+  disp_text: 通常、アルバム制作には
+  is_hook: false
+- type: narration
+  disp_text: 数ヶ月から1年以上かかり
+  is_hook: false
+- type: narration
+  disp_text: 何度も歌詞を書き直すのが\N当たり前です。
+  is_hook: false
+- type: narration
+  disp_text: しかし彼は紙もペンも一切使わず
+  is_hook: false
+- type: narration
+  disp_text: ブースでビートを流した瞬間に\Nマイクへ向かいました。
+  is_hook: false
+- type: narration
+  disp_text: 紙もペンも使わず\N即興で歌い始める
+  is_hook: false
+- type: narration
+  disp_text: そのまま頭の中だけで
+  is_hook: false
+- type: narration
+  disp_text: 即興ラップを始め\Nほぼ全曲一発録りで
+  is_hook: false
+- type: narration
+  disp_text: 『Death Race for Love』を\N完成させました。
+  is_hook: false
+- type: narration
+  disp_text: ほぼ一発録りで\N全米チャート1位を獲得
+  is_hook: false

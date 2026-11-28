@@ -1,0 +1,124 @@
+video_id: fBt37Y4-4pI
+source_title: Jay-Z On Eminem And LeBron James | David Letterman
+format: single
+viral_score: 90
+background_research: ニューヨークのバスケットボールチームの低迷ぶりをユーモアたっぷりにディスる伝説のトーク。
+story_check:
+  setup: ネッツとニックスの勝率をめぐってレターマンとジェイ・Zが言い争う。
+  punchline: 勝率の低さをガールスカウトに例えてスタジオが大爆笑に包まれる。
+  is_complete: true
+  viral_reason: ニューヨークのチームの勝率を例えたブラックユーモアが強烈で思わず笑ってしまうから。
+title_selection:
+  trigger: 予想外の返しへの好奇心
+  candidates:
+  - ニックスの勝率を例えた一言
+  - ジェイZが放ったまさかの例え
+  - 勝率の低さを例えた強烈な一言
+  - レターマンを沈黙させたユーモア
+  score_reason: オチそのものを明かさず、シュールな例えが気になって最後まで見てしまうタイトルにした。
+title: 勝率の低さを例えた強烈な一言
+title_sub: ニューヨークの
+title_main: 勝率を例えた一言
+headline: 勝率の低さを例えた一言
+bottom_comment: ※ニューヨークのチームの勝率を巡る論争
+cta_text: この例えは言い過ぎ？
+bgm_query: Jay-Z Dirt off Your Shoulder instrumental
+emphasis_words:
+- 勝率
+- チーム
+- ニューヨーク
+- ジョーク
+- 大爆笑
+description: ニューヨークのチームの勝率の低さをめぐり、ジェイ・Zが放ったブラックユーモア溢れる例え話がスタジオを爆笑の渦に巻き込む。
+scenes:
+- part: 1
+  start_sec: 341.5
+  end_sec: 360.64
+  duration_sec: 19.14
+  hook_start_sec: 356.05
+  hook_end_sec: 356.05
+dialogue:
+- time: 5:41〜5:41
+  start_sec: 338.96
+  end_sec: 341.52
+  en: '>> A little more. A little more what?'
+  ja: もう少し何がもう少し？
+  annotation: ''
+- time: 5:41〜5:42
+  start_sec: 340.8
+  end_sec: 342.4
+  en: '>> Chance.'
+  ja: 勝率
+  annotation: ''
+- time: 5:41〜5:43
+  start_sec: 341.52
+  end_sec: 343.44
+  en: '>> A little more chance.'
+  ja: もう少しの勝率 だ
+  annotation: ''
+- time: 5:42〜5:44
+  start_sec: 342.4
+  end_sec: 344.8
+  en: '>> Just a little more.'
+  ja: ほんの少しだけな
+  annotation: ''
+- time: 5:43〜5:45
+  start_sec: 343.44
+  end_sec: 345.68
+  en: '>> Okay. All right. Okay. So, he''s got a'
+  ja: OK分かったよつまり彼は
+  annotation: ''
+- time: 5:44〜5:47
+  start_sec: 344.8
+  end_sec: 347.12
+  en: he's got a little more.
+  ja: 少しはマシなんだな
+  annotation: ''
+- time: 5:45〜5:48
+  start_sec: 345.68
+  end_sec: 348.56
+  en: '>> He''s got a better chance with the Nets'
+  ja: ニューヨーク のチーム だと
+  annotation: ※ネッツとニックスはNYの2大バスケチーム
+- time: 5:47〜5:49
+  start_sec: 347.12
+  end_sec: 349.84
+  en: than with the Knicks,
+  ja: ニックスよりネッツの方が勝率 が高いと？
+  annotation: ''
+- time: 5:48〜5:51
+  start_sec: 348.56
+  end_sec: 351.12
+  en: '>> right? That''s like saying you got a'
+  ja: それって例えるなら
+  annotation: ''
+- time: 5:49〜5:54
+  start_sec: 349.84
+  end_sec: 354.36
+  en: better chance with the Cub Scouts than
+  ja: ガールスカウトより
+  annotation: ''
+- time: 5:51〜5:54
+  start_sec: 351.12
+  end_sec: 354.36
+  en: the Girl Scouts.
+  ja: カブスカウトの方がマシなジョーク だよ
+  annotation: ※どちらも子供のスカウト組織を例えに使用
+- time: 5:56〜6:00
+  start_sec: 356.05
+  end_sec: 360.64
+  en: '[Applause]'
+  ja: （拍手）
+  annotation: ''
+- time: 5:57〜6:00
+  start_sec: 357.16
+  end_sec: 364.68
+  en: '[Laughter]'
+  ja: （会場は大爆笑 ）
+  annotation: ''
+- time: 6:00〜6:00
+  start_sec: 360.64
+  end_sec: 364.68
+  en: Oh man,
+  ja: いやあ参ったね
+  annotation: ''

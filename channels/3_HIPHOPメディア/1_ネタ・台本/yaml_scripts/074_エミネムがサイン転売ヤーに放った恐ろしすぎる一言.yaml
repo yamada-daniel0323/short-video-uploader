@@ -1,0 +1,64 @@
+video_id: 7FIQQVWNE1U
+source_title: Eminem's Top Ten Pieces Of Advice For The Kids | Letterman
+format: single
+viral_score: 95
+background_research: レイト・ショー・ウィズ・デイヴィッド・レターマンに出演した際のエミネムによるトップ10アドバイスのコーナー。
+story_check:
+  setup: サインしたものをすぐに転売するファンに対してエミネムが放った警告。
+  punchline: 家まで追いかけてベッドの下に潜むという過激なジョーク。
+  is_complete: true
+  viral_reason: ファン層に向けたエミネムらしい黒みの強い脅しとユーモアが強烈なインパクトを残すため。
+title_selection:
+  trigger: 予想外の返しへの好奇心
+  candidates:
+  - エミネムがサイン転売ヤーに放った恐ろしすぎる一言
+  - ファンに直筆サインを渡したエミネムの脅し
+  - エミネムが転売ヤーのベッドの下に隠れる理由
+  - エミネムのサインをもらった後に気をつけるべきこと
+  score_reason: ネタバレを防ぎつつ、転売に対するエミネムのユーモアと恐怖の警告が気になるように自然な口語で表現した。
+title: エミネムがサイン転売ヤーに放った恐ろしすぎる一言
+title_sub: サイン転売ヤーに
+title_main: エミネムが放った一言
+headline: サイン転売への恐怖の警告
+bottom_comment: ※レターマン番組でのトップ10アドバイス
+cta_text: サイン転売を見かけたらどうする？
+bgm_query: Eminem Lose Yourself instrumental
+emphasis_words:
+- サイン
+- ebay
+- ベッド
+- 怒り
+- 警告
+description: エミネムがレターマンの番組で語った、サインの転売ヤーに対する黒さ全開のユーモア溢れる警告シーン。
+scenes:
+- part: 1
+  start_sec: 132.6
+  end_sec: 143.84
+  duration_sec: 11.24
+  hook_start_sec: 142.6
+  hook_end_sec: 142.6
+dialogue:
+- time: 2:12〜2:15
+  start_sec: 132.56
+  end_sec: 135.2
+  en: number two
+  ja: 第2位
+  annotation: ''
+- time: 2:15〜2:20
+  start_sec: 135.76
+  end_sec: 140.32
+  en: if i sign something for you and i see it
+  ja: サインした物を即効
+  annotation: ''
+- time: 2:18〜2:23
+  start_sec: 138.08
+  end_sec: 143.84
+  en: on ebay when you go home
+  ja: ebayで売ったりしたら
+  annotation: ''
+- time: 2:20〜2:23
+  start_sec: 140.32
+  end_sec: 143.84
+  en: i'm gonna be under your bed
+  ja: ベッドの下に潜むからな
+  annotation: ※自宅のベッドの下に潜むという過激な脅し

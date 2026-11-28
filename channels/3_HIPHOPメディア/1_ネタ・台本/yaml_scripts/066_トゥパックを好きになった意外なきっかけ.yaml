@@ -1,0 +1,190 @@
+video_id: 31VXPmZlD9w
+source_title: Prodigy Details His Beef With Tupac
+format: single
+viral_score: 95
+background_research: Mobb DeepのメンバーであるProdigyが、Tupac Shakurとの因縁や楽曲について回顧しているインタビュー。
+story_check:
+  setup: インタビュアーからトゥパックの強烈なディス曲『Hit 'Em Up』を最初に聴いた時の心境を聞かれる。
+  punchline: 自分たちはギャングスタな曲が好きで、結局トゥパックが自分たちをディスり始めてから逆に好きになったと語る。
+  is_complete: true
+  viral_reason: トゥパックにディスられた名曲『Hit 'Em Up』を聴いてから逆にファンになったという予想外すぎる本音が衝撃だから。
+title_selection:
+  trigger: 予想外の返しへの好奇心
+  candidates:
+  - ディス曲を聴いた時のリアルな感想
+  - トゥパックを好きになった意外なきっかけ
+  - ディスられて逆にファンになった理由
+  - 名曲ヒットエムアップを聴いた本音
+  score_reason: ネタバレを避けつつ、ディス曲を聴いてファンになったという意外な心理に興味を惹かれる表現にしたため。
+title: トゥパックを好きになった意外なきっかけ
+title_sub: ディスられて
+title_main: 逆にファンになった理由
+headline: ディスられてファンに
+bottom_comment: ''
+cta_text: ディス曲を聴いてファンになる？
+bgm_query: Mobb Deep Shook Ones Pt 2 instrumental
+emphasis_words:
+- ディス
+- ファン
+- 衝撃
+- 本音
+- 裏側
+description: Mobb DeepのProdigyが、トゥパックの強烈なディス曲を最初に聴いた時の衝撃と、そこから意外な形でファンになっていった経緯を赤裸々に語る。
+scenes:
+- part: 1
+  start_sec: 166.8
+  end_sec: 219.07
+  duration_sec: 52.27
+  hook_start_sec: 203.3
+  hook_end_sec: 203.3
+dialogue:
+- time: 2:46〜2:46
+  start_sec: 159.2
+  end_sec: 166.82
+  en: dumb [ __ ] but on that's what it is so
+  ja: まあそんな感じだけどさ
+  annotation: ''
+- time: 2:46〜2:48
+  start_sec: 164.27
+  end_sec: 168.14
+  en: who was your what was like your initial
+  ja: 最初の反応はどうだった？
+  annotation: ''
+- time: 2:46〜2:49
+  start_sec: 166.82
+  end_sec: 169.34
+  en: reaction when you heard hit him up for
+  ja: 「Hit 'em Up」を聴いた時だよ
+  annotation: ''
+- time: 2:48〜2:52
+  start_sec: 168.14
+  end_sec: 172.1
+  en: the first time exactly that was the
+  ja: まさにその曲だったな
+  annotation: ''
+- time: 2:49〜2:53
+  start_sec: 169.34
+  end_sec: 173.39
+  en: track that I just got at every New York
+  ja: ニューヨークのラッパー全員が
+  annotation: ''
+- time: 2:52〜2:55
+  start_sec: 172.1
+  end_sec: 175.88
+  en: rapper you could think of
+  ja: ブチギレてたよ
+  annotation: ''
+- time: 2:53〜2:59
+  start_sec: 173.39
+  end_sec: 179.99
+  en: I tell you truth I didn't ever like to
+  ja: ぶっちゃけ俺は元々パックが
+  annotation: ''
+- time: 2:55〜3:01
+  start_sec: 175.88
+  end_sec: 181.58
+  en: pot until I like songs like um keep your
+  ja: 好きじゃなかった「Keep YaHead Up」は
+  annotation: ''
+- time: 2:59〜3:03
+  start_sec: 179.99
+  end_sec: 183.59
+  en: head up that was cool I'm saying but
+  ja: クールだったけどそうだな
+  annotation: ''
+- time: 3:01〜3:06
+  start_sec: 181.58
+  end_sec: 186.65
+  en: keep your head up wasn't what mile deep
+  ja: あれは俺らのスタイルじゃねえ
+  annotation: ''
+- time: 3:03〜3:06
+  start_sec: 183.59
+  end_sec: 186.95
+  en: was done all deep was on some gangster
+  ja: 俺らは完全なギャングスタだ
+  annotation: ''
+- time: 3:06〜3:08
+  start_sec: 186.65
+  end_sec: 188.93
+  en: '[ __ ]'
+  ja: だからさ
+  annotation: ''
+- time: 3:06〜3:10
+  start_sec: 186.95
+  end_sec: 190.79
+  en: I don't saying so you gotta keep your
+  ja: あいつらも筋通せよって
+  annotation: ''
+- time: 3:08〜3:13
+  start_sec: 188.93
+  end_sec: 193.46
+  en: head up by cool and I know he had his
+  ja: 思ってたけど向こうにも
+  annotation: ''
+- time: 3:10〜3:16
+  start_sec: 190.79
+  end_sec: 196.34
+  en: haul cold records back then too but I we
+  ja: ハードコアな名曲はあるしさ
+  annotation: ''
+- time: 3:13〜3:19
+  start_sec: 193.46
+  end_sec: 199.63
+  en: wasn't internet that's the truth nobody
+  ja: でも当時の俺らは正直言ってさ
+  annotation: ''
+- time: 3:16〜3:23
+  start_sec: 196.34
+  end_sec: 203.3
+  en: was like into that and I neighborhood so
+  ja: 誰もそんなのに興味なかったんだ
+  annotation: ''
+- time: 3:19〜3:25
+  start_sec: 199.63
+  end_sec: 205.7
+  en: um I actually didn't start liking pop
+  ja: 実は俺がパックを好きになったのはさ
+  annotation: ''
+- time: 3:23〜3:28
+  start_sec: 203.3
+  end_sec: 208.24
+  en: until he started dissing us like we're
+  ja: 俺らをディスり始めてからなんだ
+  annotation: ※まさかのディスられてから好きに
+- time: 3:25〜3:30
+  start_sec: 205.7
+  end_sec: 210.56
+  en: hitting mother and Hail Mary
+  ja: 「Hit 'em Up」や「Hail Mary」を聴いてさ
+  annotation: ''
+- time: 3:28〜3:32
+  start_sec: 208.24
+  end_sec: 212.72
+  en: those are records that were more like
+  ja: そういう曲こそモブ・ディープの
+  annotation: ''
+- time: 3:30〜3:34
+  start_sec: 210.56
+  end_sec: 214.76
+  en: mom deke records and I'm saying so
+  ja: レコードに近かったんだよ
+  annotation: ''
+- time: 3:32〜3:36
+  start_sec: 212.72
+  end_sec: 216.47
+  en: that's not so to say guys are City going
+  ja: だからこそしびれたね
+  annotation: ''
+- time: 3:34〜3:39
+  start_sec: 214.76
+  end_sec: 219.07
+  en: that as I like to say my head comes
+  ja: 最高だったぜ
+  annotation: ''
+- time: 3:36〜3:39
+  start_sec: 216.47
+  end_sec: 219.07
+  en: Ansel
+  ja: マジでな
+  annotation: ''

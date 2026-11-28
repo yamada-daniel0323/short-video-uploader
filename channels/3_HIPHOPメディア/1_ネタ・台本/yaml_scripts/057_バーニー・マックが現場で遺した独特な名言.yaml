@@ -1,0 +1,152 @@
+video_id: r-Qrx-BMQSE
+source_title: Terry Crews Went From Ice Cube’s Bodyguard To Hollywood Star I CLUB SHAY SHAY
+format: single
+viral_score: 95
+background_research: 『Club Shay Shay』にて、アイス・キューブが故バーニー・マックの残したユニークな名言や、撮影現場の裏での人間模様を回想している。
+story_check:
+  setup: アイス・キューブが撮影現場でバーニー・マックから教わった独特な人生の教訓や、現場での若手とベテランの衝突について語る。
+  punchline: 『子犬と遊ぶと、口を舐められて唇を噛まれる』というバーニー独特のシュールな警告で、現場の緊張感をシュールに制していた。
+  is_complete: true
+  viral_reason: バーニー・マックが残した強烈で哲学的な名言（例え話）がシュールかつ秀逸で、コメント欄が盛り上がる要素が詰まっているから。
+title_selection:
+  trigger: 予想外の比喩表現と強烈な名言への好奇心
+  candidates:
+  - バーニー・マックが遺した独特な名言
+  - 現場で飛び出したバーニー・マックの警告
+  - アイス・キューブが明かすバーニーの名言
+  - 撮影現場でのシュールな教え
+  score_reason: 過度な誇張を避け、バーニー・マックのユニークな名言に焦点を当てて知的好奇心を刺激するタイトルにしたため。
+title: バーニー・マックが現場で遺した独特な名言
+title_sub: ''
+title_main: バーニーの強烈な名言
+headline: バーニーの強烈な名言
+bottom_comment: ※撮影現場で語られた教訓
+cta_text: この名言の意味どう思う？
+bgm_query: Ice Cube Check Yo Self instrumental
+emphasis_words:
+- 名言
+- 警告
+- 教訓
+description: アイス・キューブがバーニー・マックから教わった強烈な名言と撮影現場のエピソードを明かす。独特な比喩を用いたユーモア溢れるエピソード。
+scenes:
+- part: 1
+  start_sec: 465.5
+  end_sec: 500.43
+  duration_sec: 34.93
+  hook_start_sec: 485.0
+  hook_end_sec: 488.2
+dialogue:
+- time: 7:45〜7:47
+  start_sec: 462.0
+  end_sec: 467.8
+  en: '>> just a master, man, and a good dude.'
+  ja: アイツは天才で最高の奴だったよ
+  annotation: ''
+- time: 7:45〜7:50
+  start_sec: 465.5
+  end_sec: 470.5
+  en: And you know, he was he used to always
+  ja: いつも口にしてた教訓があってね
+  annotation: ''
+- time: 7:47〜7:52
+  start_sec: 467.8
+  end_sec: 472.8
+  en: say you know, he who hesitates is lost.
+  ja: 「ためらう者は敗北する」って名言だ
+  annotation: ''
+- time: 7:50〜7:54
+  start_sec: 470.5
+  end_sec: 474.19
+  en: You know, and it was Bible parable or
+  ja: 聖書のたとえ話か何かみたいだろ
+  annotation: ''
+- time: 7:52〜7:56
+  start_sec: 472.8
+  end_sec: 476.69
+  en: something. He would hit you with that.
+  ja: よくその言葉で発破をかけてきた
+  annotation: ''
+- time: 7:54〜8:00
+  start_sec: 474.19
+  end_sec: 480.89
+  en: You know, he who hesitates is lost. So
+  ja: 「迷う奴は負ける」ってな
+  annotation: ''
+- time: 7:56〜8:03
+  start_sec: 476.69
+  end_sec: 483.59
+  en: um he also hit me with one. He said uh
+  ja: あと俺に言ったこんな警告もある
+  annotation: ''
+- time: 8:00〜8:04
+  start_sec: 480.89
+  end_sec: 485.0
+  en: play with a puppy, he'll lick you in the
+  ja: 「子犬と遊ぶと口を舐められて」
+  annotation: ''
+- time: 8:03〜8:06
+  start_sec: 483.6
+  end_sec: 486.3
+  en: lick you in the mouth and bite you on
+  ja: 「挙句の果てに唇を噛まれるぞ」
+  annotation: ''
+- time: 8:04〜8:08
+  start_sec: 485.0
+  end_sec: 488.2
+  en: the lips. I was [laughter] like don't
+  ja: ってな（笑）つまり
+  annotation: ''
+- time: 8:06〜8:10
+  start_sec: 486.3
+  end_sec: 490.2
+  en: play with no damn
+  ja: 「なめられるな」って意味だ
+  annotation: ''
+- time: 8:08〜8:12
+  start_sec: 488.2
+  end_sec: 492.3
+  en: Talking about cuz
+  ja: というのも
+  annotation: ''
+- time: 8:10〜8:14
+  start_sec: 490.2
+  end_sec: 494.1
+  en: because we was like, you know, these old
+  ja: 俺たちみたいなおっさん連中と
+  annotation: ''
+- time: 8:12〜8:15
+  start_sec: 492.3
+  end_sec: 495.7
+  en: dudes, you know, was getting into it
+  ja: 現場の若い奴らがバチバチにやり合ってて
+  annotation: ''
+- time: 8:14〜8:17
+  start_sec: 494.1
+  end_sec: 497.8
+  en: with some young dudes on the set,
+  ja: 撮影現場はピリついてた
+  annotation: ''
+- time: 8:15〜8:19
+  start_sec: 495.7
+  end_sec: 499.5
+  en: especially Players Club. It was, you
+  ja: 映画の現場は特に
+  annotation: ''
+- time: 8:17〜8:20
+  start_sec: 497.8
+  end_sec: 500.43
+  en: know, a lot of testosterone going
+  ja: 男のプライドがぶつかり合ってたからな
+  annotation: ''
+- time: 8:19〜8:20
+  start_sec: 499.5
+  end_sec: 500.8
+  en: around.
+  ja: 熱気が凄かった
+  annotation: ''
+- time: 8:20〜8:20
+  start_sec: 500.43
+  end_sec: 501.6
+  en: '>> [clears throat]'
+  ja: （ゲップ）
+  annotation: ''

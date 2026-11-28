@@ -1,0 +1,113 @@
+video_id: vvSySR8RdzY
+source_title: Eminem | Hotboxin' with Mike Tyson
+format: single
+viral_score: 92
+background_research: エミネムがボクシングの練習をしていた頃、伝説のトレーナー、エマニュエル・スチュワードのジムでの体験談。
+story_check:
+  setup: ボクシングを学び始めたエミネムが、14歳の天才少年にボコボコにされた時の話。
+  punchline: 3ラウンド戦った後に相手の年齢が14歳だと知り、その場でボクシングを辞めることを決意した。
+  is_complete: true
+  viral_reason: マイク・タイソンがスパーリング相手の年齢を聞いて即座に引退を決意したという、大物同士のシュールな笑いがあるため。
+title_selection:
+  trigger: 権威×シュールな笑い
+  candidates:
+  - エミネムがボクシングを辞めた理由
+  - 14歳の少年にボコボコにされたエミネム
+  - エミネムが語るボクシング引退の真相
+  - 天才少年に完敗したエミネム
+  score_reason: 誇張を避け、エミネムがボクシングを辞めたという結果への好奇心を刺激するタイトルにした。
+title: エミネムがボクシングを辞めた理由
+title_sub: 14歳の少年に完敗
+title_main: エミネムの引退話
+headline: ボクシング引退の理由
+bottom_comment: ※エミネムのボクシング体験談
+cta_text: 14歳に完敗はキツい？
+bgm_query: Eminem instrumental
+emphasis_words:
+- ボクシング
+- 14歳
+- 天才
+- ボコボコ
+- 引退
+- 完敗
+description: ボクシングの練習をしていたエミネムが、スパーリング相手の年齢を聞いて即座に引退を決意した爆笑エピソード。
+scenes:
+- part: 1
+  start_sec: 1008.0
+  end_sec: 1028.4
+  duration_sec: 20.4
+  hook_start_sec: 1022.88
+  hook_end_sec: 1022.88
+dialogue:
+- time: 16:48〜16:48
+  start_sec: 1005.28
+  end_sec: 1008.56
+  en: going at it and he kicked the [ __ ] out
+  ja: 激しくやり合ってめちゃくちゃに
+  annotation: ''
+- time: 16:48〜16:50
+  start_sec: 1007.6
+  end_sec: 1010.8
+  en: of me
+  ja: ボコボコにされた
+  annotation: ''
+- time: 16:48〜16:52
+  start_sec: 1008.56
+  end_sec: 1012.24
+  en: '[ __ ] me up'
+  ja: 本当にやられたよ
+  annotation: ''
+- time: 16:50〜16:53
+  start_sec: 1010.8
+  end_sec: 1013.84
+  en: so after we're done we go like three
+  ja: そうして3ラウンド
+  annotation: ''
+- time: 16:52〜16:54
+  start_sec: 1012.24
+  end_sec: 1014.88
+  en: rounds right i don't think i got one hit
+  ja: 終えたんだけど一発も
+  annotation: ''
+- time: 16:53〜16:56
+  start_sec: 1013.84
+  end_sec: 1016.48
+  en: in
+  ja: 当てられなかった
+  annotation: ''
+- time: 16:54〜16:58
+  start_sec: 1014.88
+  end_sec: 1018.08
+  en: after three rounds he takes off his
+  ja: 3ラウンド終わってあいつが
+  annotation: ''
+- time: 16:56〜16:59
+  start_sec: 1016.48
+  end_sec: 1019.44
+  en: '[ __ ] headgear'
+  ja: ヘッドギアを取って
+  annotation: ''
+- time: 16:58〜17:02
+  start_sec: 1018.08
+  end_sec: 1022.88
+  en: and i said
+  ja: 俺はこう聞いたんだ
+  annotation: ''
+- time: 16:59〜17:05
+  start_sec: 1019.44
+  end_sec: 1025.92
+  en: man how old are you he said 14.
+  ja: 「おい、何歳だ？」「14歳です」
+  annotation: ※相手はまさかの14歳
+- time: 17:02〜17:08
+  start_sec: 1022.88
+  end_sec: 1028.4
+  en: i was like man i [ __ ] quit
+  ja: 「マジかよ、もう辞める」「ボクシングは終わりだ」
+  annotation: ※完敗して即引退を決意
+- time: 17:05〜17:08
+  start_sec: 1025.92
+  end_sec: 1028.4
+  en: i'm done
+  ja: もう引退だね
+  annotation: ''

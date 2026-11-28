@@ -1,0 +1,81 @@
+video_id: UvJmjnngkG8
+source_title: Rappers SHOCKED By Nardwuar
+format: single
+viral_score: 95
+background_research: Nardwuarのインタビューでゲストが思わず本音や下ネタをうっかり口走ってしまうお決まりの展開。
+story_check:
+  setup: 古い映画のポスターを見せられたラッパーの思い出話
+  punchline: 初めての自慰行為の相手がその女優だったと電撃告白する
+  is_complete: true
+  viral_reason: インタビュー中盤で唐突に飛び出す衝撃的なプライベートの告白と、それに動じないインタビュアーのシュールな対比。
+title_selection:
+  trigger: 意外な一面への共感
+  candidates:
+  - インタビューで思わずポロリと言ってしまったこと
+  - 大物ラッパーがガチトーンで語った秘密
+  - カメラの前でやらかした衝撃の告白
+  - インタビュアーの前で暴走するラッパー
+  score_reason: 過激な発言そのものをタイトルでバラさず、何をやらかしたのか気になる自然な表現にした。
+title: 大物ラッパーがガチトーンで語った秘密
+title_sub: ガチトーンで
+title_main: 衝撃の告白
+headline: カメラの前で暴走
+bottom_comment: ※映画『コフィー』のポスターを見て
+cta_text: この告白はどう思う？
+bgm_query: smooth soul instrumental
+emphasis_words:
+- 秘密
+- 衝撃
+- まさか
+- やばい
+description: 懐かしい女優のポスターを渡されたラッパーが、テンションのあまり思わず赤裸々な過去の思い出を語ってしまう爆笑シーン。
+scenes:
+- part: 1
+  start_sec: 947.8
+  end_sec: 963.01
+  duration_sec: 15.21
+  hook_start_sec: 957.8
+  hook_end_sec: 957.8
+dialogue:
+- time: 15:47〜15:50
+  start_sec: 945.82
+  end_sec: 950.02
+  en: like oh man this is gonna sound so weird
+  ja: いやマジで超変に聞こえるかも
+  annotation: ''
+- time: 15:47〜15:52
+  start_sec: 947.77
+  end_sec: 952.98
+  en: but when I first discovered what
+  ja: オナニーってものを初めて知った頃
+  annotation: ''
+- time: 15:50〜15:56
+  start_sec: 950.02
+  end_sec: 956.31
+  en: masturbation was I used to jerk off to
+  ja: 俺がシコってたその相手ってのが
+  annotation: ''
+- time: 15:52〜16:02
+  start_sec: 952.98
+  end_sec: 962.38
+  en: to Pam Grier and now we have Cherokee I
+  ja: パム・グリアでさ今じゃチェロキーも
+  annotation: ※パム・グリアは伝説の黒人映画女優
+- time: 15:56〜16:03
+  start_sec: 956.31
+  end_sec: 963.01
+  en: don't know I don't know what do you like
+  ja: 知らんけどさ…何が好きなの？
+  annotation: ''
+- time: 16:02〜16:03
+  start_sec: 962.38
+  end_sec: 967.39
+  en: to eat
+  ja: 何食うの？
+  annotation: ''
+- time: 16:03〜16:03
+  start_sec: 963.01
+  end_sec: 969.34
+  en: Raleigh's restaurant Oh [ __ ] uh-uh
+  ja: ローリーズでさおっとヤバい…
+  annotation: ''

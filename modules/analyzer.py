@@ -32,17 +32,45 @@ class ClipPlan(BaseModel):
     )
     viral_score: int = Field(description="バズる可能性の自己評価スコア（1〜100）", ge=1, le=100)
     viral_reason: str = Field(description="この区間がバズる理由（フックの強さ・意外性・コメントを誘う要素など1文）")
-    title: str = Field(
-        description="日本語の動画タイトル（口語で引きの強いエピソード名、例: 'エミネムが唯一後輩にボコられた話'、35字以内、#Shortsは付けない）"
+    story_setup: str = Field(
+        default="",
+        description="話のフリ・前提（冒頭で提示される主張・質問・状況）",
     )
-    headline: str = Field(default="", description="日本語の上部見出しバー用の短いキャッチ（最大16字）")
+    story_punchline: str = Field(
+        default="",
+        description="話の理由・オチ・結論（end_sec 直前で言い切られる具体的な答え。主張だけで終わる場合は不可）",
+    )
+    is_story_complete: bool = Field(
+        default=True,
+        description="この区間だけで『フリ→理由・オチ』が完結し、直後に『どういう意味？』等の回答が続いていないか",
+    )
+    background_research: str = Field(
+        default="",
+        description="このシーンの背景（番組名・年代・登場人物・元ネタの曲や事件など、調査結果に基づく1〜2文の要約）",
+    )
+    title_trigger: str = Field(
+        default="",
+        description="ステップ① 心理トリガー分類（例: '予想外の返しへの好奇心', '権威×シュールな笑い', '意外な一面への共感'）",
+    )
+    title_candidates: list[str] = Field(
+        default_factory=list,
+        description="ステップ② 異なる切り口で生成したタイトル候補（3〜5個）",
+    )
+    title_score_reason: str = Field(
+        default="",
+        description="ステップ③ 候補を自己採点し、ネタバレ・誇張・AI構文を除外して最終タイトルを選んだ理由（1文）",
+    )
+    title: str = Field(
+        description="ステップ③で選んだ最良の日本語タイトル（自然な口語、誇張・ネタバレ・〇〇乱用なし、35字以内、#Shorts不要）"
+    )
+    headline: str = Field(default="", description="日本語の上部見出し（最大16字）")
     title_sub: str = Field(
         default="",
-        description="上部2段タイトルの1行目：1つの強い口語タイトルの前半（10字以内、例: 'エミネムを完封した男' 'カニエが唯一宿敵に'）",
+        description="上部2段タイトルの1行目（12字以内）。1段構成で十分自然な場合は空文字''にする",
     )
     title_main: str = Field(
         default="",
-        description="上部2段タイトルの2行目：後半の伏せ字フック・パワーワード（10字以内、例: '実は〇〇歳だった話' 'ガチで頭を下げた話'）",
+        description="上部タイトルのメイン行（2段時は12字以内、1段時は16字以内）",
     )
     bottom_comment: str = Field(
         default="",
@@ -155,26 +183,30 @@ PROMPT = """あなたはYouTube Shortsで100万再生超えを連発する切り
 バズる切り抜きの選定基準:
 1. 冒頭の強さ: 最初の数秒で「えっ？」「どういうこと？」と手が止まる衝撃発言・結論・笑い・緊張感があるか。
 2. 感情と議論性: 意外な本音、鋭い名言、爆笑、有名人の裏話など「コメント欄で語りたくなる・シェアしたくなる」要素があるか。
-3. 動画の性質に応じた臨機応変な構成（1つの話題が終わった瞬間に必ず切る）:
-   - **1つの話題・インタビューが終わった瞬間に必ず切ること（目標25〜48秒、最大でも55秒以内）**。
-   - インタビューやトークが終わった後の無関係な別シーン・別インタビューが後ろに混入しないよう、話題のオチが付いた直後の文末で end_sec を切ること。
+3. **1シーン完結の徹底（シーン跨ぎ＆途中切れ絶対禁止）**:
+   - **コンピレーション・まとめ動画であっても、別のインタビュー・別番組・別場面を絶対に1秒も跨がないこと**。
+   - **「主張やフリ」だけで切らず、必ず「なぜそうなのか（理由・具体例・オチ）」を言い切るまで end_sec を伸ばすこと**（直後にインタビュアーの `"What you mean?"` `"Why?"` 等の質問と本人の回答が続いているなら、その回答の終わりまで含める）。
+   - 短尺（{min_s}〜20秒）は「1問1答のボケ・リアクション」だけで完結するものに限定し、理由説明が必要なトーク・意見系は **25〜{max_s}秒** で結論まで収めること。
+   - 話題のオチが付いた直後の文末で end_sec を切ること。
 4. 全体からの厳選: 前半だけでなく動画の後半までくまなく探し、本当に強いシーンだけを選ぶ。
 {loop_rule}
 6. ヒートマップ活用: 以下の『視聴者が実際に最もリプレイした時間帯』に該当または近接する話題は優先的に検討する。
 
+【事前背景リサーチ結果（番組・人物・元ネタ）】
+{background_context}
+
 条件:
-- 各本編は必ず {min_s}〜{max_s}秒（目標25〜48秒、最大55秒）に収める。1つの話題・インタビューが終わった瞬間に必ず切る。
-- hook_segment_id は**クリップ開始から10秒以降**のセグメントの中から、**インタビュアーの質問や前置き、文の途中切れは除外し、ラッパー本人の一番面白い・過激な発言（発話が一区切りつくオチ・パンチライン、1.5秒〜3.5秒）**のセグメントID（字幕の #番号）を整数で指定する。あわせて hook_start_sec にそのセグメントの開始秒を入れる。
-- タイトル（title / title_sub / title_main）は、硬いニュース見出し風やオチの完全ネタバレ（「14歳少年に完敗で引退」等）を絶対禁止し、**オチの数字や核心を「〇〇」や「まさかの正体」で伏せて、答えを知るまでスワイプできなくさせる口語フック（「実は〇〇だった話」「唯一〇〇された話」）**にする：
-  - 最優先のお手本1（伏せ字フック型）: title='エミネムを完封した男が実は〇〇歳だった話' → title_sub='エミネムを完封した男' / title_main='実は〇〇歳だった話'（※上下どちらも10字以内。「14歳」というオチを「〇〇歳」と伏せて最後まで見させる）
-  - お手本2（唯一×ギャップ型）: title='カニエが唯一宿敵にガチで頭を下げた話' → title_sub='カニエが唯一宿敵に' / title_main='ガチで頭を下げた話'
-  - お手本3（黒歴史・正体型）: title='あのタイソンが唯一ガチでビビった男' → title_sub='あのタイソンが唯一' / title_main='ガチでビビった男'
-  - ルール:
-    1. オチの核心（年齢・金額・人物名・まさかの結末）は絶対にタイトルでバラさず、「実は〇〇歳だった話」「実は〇〇だった話」「まさかの正体」のように伏せて強い好奇心を作る。
-    2. 上下どちらも同じ大きなフォント(104pt)で1行ずつ表示するため、**`title_sub`（1行目）も `title_main`（2行目）も必ず10字以内**に収める（2行を繋げて読むと1つの自然な口語文になること）。
-    3. `headline` には `title_main` と同じ文言を入れる。
-- bottom_comment は動画冒頭に5秒間だけ表示する補足注釈。必ず「※」で始まる22文字以内の1行にする（例: '※当時の生放送で実際に起きたハプニング'）。不要な場合は空文字 '' にする。
-- cta_text は動画のラスト3.5秒に表示するコメント誘導（15文字以内の1行）。「どっちが好き？」「どう思う？」のような汎用文言は禁止し、**クリップ内の具体的な固有名詞や対立軸を使った二択・意見募集**にする（例: 'カニエ派？50セント派？👇'、'Graduation聴いた？👇'）。
+- 各本編は必ず {min_s}〜{max_s}秒に収める（1つの話題が終わった瞬間に必ず切る）。
+- hook_segment_id は**クリップ開始から10秒以降**のセグメントの中から、**インタビュアーの質問や前置き、文の途中切れは除外し、ラッパー本人の一番面白い・過激な発言（発話が一区切りつくオチ・パンチライン、1.5秒〜3.5秒）**のセグメントID（字幕の #番号）を整数で指定する。あわせて hook_start_sec にそのセグメントの開始秒を入れる。（※20秒未満の超短尺はフック不要なら null でも可）
+- **タイトル選定は必ず以下の3ステップで行うこと（1発で決め打ちしない）**:
+  - **ステップ① 心理トリガーの分類 (`title_trigger`)**: このシーンで視聴者の手が止まる理由を分類する（例: 予想外の返しへの好奇心 / 権威×シュールな笑い / 意外な素顔）。
+  - **ステップ② 複数パターンの生成 (`title_candidates`)**: 異なる切り口で **3〜5個** のタイトル候補を出す。
+  - **ステップ③ 自己採点と選定 (`title_score_reason` → `title` / `title_sub` / `title_main`)**:
+    - 減点対象: ①オチのセリフそのものをバラすネタバレ、②「〇〇」「完封」「〜の末路」「衝撃」「残酷すぎる」など動画の空気感とズレた誇張やAI構文、③「大物ラッパー」等の抽象表現（必ず具体的な人物名を入れる）。
+    - お手本トーン: `'エミネムの意外なアドバイス'`、`'エミネムが一言だけで相手を黙らせた'` のように、**飾らない自然な口語で「結局どうなったの？」と結果が気になる表現**を最上位に選ぶ。
+    - 上部表示: 1段で自然に決まるなら `title_sub=''`・`title_main=16字以内` にする。2段にする場合のみ `title_sub`・`title_main` とも12字以内で自然な区切りにする。`headline` には `title_main` を入れる。
+- bottom_comment は動画冒頭に5秒間だけ表示する補足注釈。上記の背景リサーチを活かし、必ず「※」で始まる**22文字以内**の1行にする（例: '※2013年MTV授賞式での余興コント'）。不要なら空文字 ''。
+- cta_text は動画のラスト3.5秒に表示するコメント誘導（15文字以内の1行）。「どっちが好き？」「どう思う？」のような汎用文言は禁止し、**エピソードの話題に直接ツッコめる具体的な質問**にする（自然な質問が作れない場合は空文字 ''）。
 - bgm_query はその動画のメイン人物（ラッパー等）の代表曲インストの英語検索語（例: 'Kanye West Runaway instrumental'）。※フリースタイルや歌唱自体がメインの映像で別BGMが不要な場合は空文字 '' にする。
 - 字幕の原文は英語。title / title_sub / title_main / headline / bottom_comment / cta_text / emphasis_words / description / viral_reason はすべて日本語で書く（emphasis_words は本編を日本語訳したときに出てくる語）。
 - description は他クリップと重複しない、このクリップ固有の概要文。
@@ -188,8 +220,39 @@ PROMPT = """あなたはYouTube Shortsで100万再生超えを連発する切り
 """
 
 
+def research_video_context(cfg: dict[str, Any], title: str, transcript_sample: str) -> str:
+    """Google Search Grounding を使い、元動画の番組名・年代・登場人物・元ネタ背景を事前調査する（失敗時は空文字）。"""
+    from google import genai
+    from google.genai import types
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return ""
+    try:
+        client = genai.Client(api_key=api_key)
+        prompt = (
+            "以下の英語動画（海外ヒップホップ関連）について、Google検索を使って背景事実を簡潔に3〜5行の日本語で整理してください。\n"
+            "調査項目: ①番組・イベント名と年代、②登場人物（インタビュアー含む）、③話題に出てくる事件・曲・スラングの背景。\n"
+            f"動画タイトル: {title}\n"
+            f"字幕抜粋:\n{transcript_sample[:2500]}"
+        )
+        res = client.models.generate_content(
+            model=cfg["gemini"]["model"],
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                tools=[{"google_search": {}}],
+                temperature=0.2,
+            ),
+        )
+        return (res.text or "").strip()[:1200]
+    except Exception as e:  # noqa: BLE001
+        log.debug("背景リサーチをスキップ (%s): %s", title, e)
+        return ""
+
+
 def call_gemini(cfg: dict[str, Any], title: str, duration: float, transcript: str,
-                heatmap: list[tuple[float, float, float]] | None = None) -> AnalysisResult:
+                heatmap: list[tuple[float, float, float]] | None = None,
+                background_context: str = "") -> AnalysisResult:
     """Structured Outputs で切り抜きプランを取得する。"""
     from google import genai
     from google.genai import types
@@ -208,6 +271,7 @@ def call_gemini(cfg: dict[str, Any], title: str, duration: float, transcript: st
         title=title, cand_n=max(g["max_clips_per_video"] * 3, 10), min_s=g["min_clip_sec"],
         max_s=g["max_clip_sec"], hook=g["hook_sec"], dur=duration,
         heatmap=hm_text, transcript=transcript, loop_rule=loop_rule,
+        background_context=background_context or "（事前調査なし・字幕とタイトルから文脈を読み取ること）",
     )
     models = [
         g["model"],
@@ -338,10 +402,11 @@ def normalize_two_line_title(
     tl = (title or "").replace("\\N", " ").splitlines()[0].strip() if title else ""
     if not main:
         main = trim_at_boundary(hl, main_max) if hl else trim_at_boundary(tl, main_max)
-    if not sub and tl and tl != main:
+    if title_sub is None and not sub and tl and tl != main:
         cand = tl.replace(main, "").strip(" ・/｜|-ー〜")
         sub = trim_at_boundary(cand, sub_max)
-    return (trim_at_boundary(sub, sub_max), trim_at_boundary(main, main_max))
+    effective_main_max = max(main_max, 16) if not sub else main_max
+    return (trim_at_boundary(sub, sub_max), trim_at_boundary(main, effective_main_max))
 
 
 def normalize_annotation(text: str | None, max_len: int = 22) -> str:
@@ -410,6 +475,9 @@ def validate_clips(
     main_max = int(ed.get("title_main_max_chars", 10))
     ok: list[ClipPlan] = []
     for p in sorted(plans, key=lambda x: x.viral_score, reverse=True):
+        if not getattr(p, "is_story_complete", True):
+            log.warning("ストーリー未完結クリップを除外: %s", p.title)
+            continue
         if p.start_sec < 0 or (duration and p.end_sec > duration + 1):
             log.warning("範囲外クリップを除外: %s", p.title)
             continue
@@ -449,6 +517,11 @@ def validate_clips(
         p.headline = (p.headline or p.title_main or p.title)[:16]
         p.bottom_comment = normalize_annotation(p.bottom_comment, max_len=22)
         p.cta_text = normalize_cta(p.cta_text, max_len=cta_max)
+        from modules.script_gen import has_trailing_followup_question, snap_end_to_complete_sentence
+
+        p.end_sec = snap_end_to_complete_sentence(p.start_sec, p.end_sec, segs, min_sec=min_sec - 2, max_sec=max_sec)
+        if has_trailing_followup_question(p.end_sec, segs):
+            log.warning("終了直後に深掘り質問が続く可能性あり（要台本確認）: %s (end=%.1fs)", p.title, p.end_sec)
         ok.append(p)
     return sorted(ok, key=lambda x: x.start_sec)
 
@@ -461,7 +534,9 @@ def analyze_video(cfg: dict[str, Any], con: sqlite3.Connection, video_id: str) -
         raise RuntimeError("字幕/文字起こしが取得できません")
     duration = row["duration"] or segs[-1][1]
     heatmap = fetch_heatmap(cfg, video_id)
-    result = call_gemini(cfg, row["title"] or video_id, duration, format_transcript(segs), heatmap)
+    formatted_tx = format_transcript(segs)
+    bg_ctx = research_video_context(cfg, row["title"] or video_id, formatted_tx)
+    result = call_gemini(cfg, row["title"] or video_id, duration, formatted_tx, heatmap, background_context=bg_ctx)
     clips = validate_clips(cfg, result.clips, duration, segs=segs)
     for c in clips:
         log.info("採用候補 [score=%d] %s (%.0fs〜%.0fs): %s", c.viral_score, c.title, c.start_sec, c.end_sec, c.viral_reason)
@@ -473,19 +548,33 @@ def analyze_video(cfg: dict[str, Any], con: sqlite3.Connection, video_id: str) -
     hook = cfg["gemini"]["hook_sec"]
     # viral_score 上位 max_clips_per_video 件を編集対象(planned)、残りの候補は目印(candidate)として保存
     top_ids = {id(c) for c in sorted(clips, key=lambda x: x.viral_score, reverse=True)[: cfg["gemini"]["max_clips_per_video"]]}
+    from modules.script_gen import build_script_dict, populate_script_translations, save_clip_script
+
     for i, c in enumerate(clips):
         idx = base + i
         st = "planned" if id(c) in top_ids else "candidate"
         hook_end = c.hook_end_sec if c.hook_end_sec is not None else c.hook_start_sec
-        con.execute(
+        reason_text = f"{c.viral_reason} / 背景: {c.background_research}" if c.background_research else c.viral_reason
+        cur = con.execute(
             """INSERT INTO clips(video_id,start_sec,end_sec,hook_start,hook_end,title,headline,title_sub,title_main,
                emphasis,description,palette_idx,zoom_idx,status,viral_score,viral_reason,bottom_comment,cta_text,bgm_query,clip_type)
                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'single')""",
             (video_id, c.start_sec, c.end_sec, c.hook_start_sec, hook_end, c.title,
              c.headline, c.title_sub, c.title_main, json.dumps(c.emphasis_words, ensure_ascii=False), c.description,
-             idx % n_pal, (idx * 3 + idx // n_zoom) % n_zoom, st, c.viral_score, c.viral_reason,
+             idx % n_pal, (idx * 3 + idx // n_zoom) % n_zoom, st, c.viral_score, reason_text,
              c.bottom_comment, c.cta_text, c.bgm_query),
         )
+        clip_id = cur.lastrowid
+        if clip_id is not None:
+            script_data = build_script_dict(
+                video_id=video_id,
+                source_title=row["title"] or video_id,
+                clip_data={**c.model_dump(), "clip_type": "single"},
+                segs=segs,
+            )
+            script_data = populate_script_translations(cfg, video_id, script_data, segs)
+            spath = save_clip_script(cfg, int(clip_id), script_data)
+            con.execute("UPDATE clips SET script_path=? WHERE id=?", (str(spath), clip_id))
     con.execute("UPDATE videos SET status='analyzed' WHERE video_id=?", (video_id,))
     con.commit()
     try:

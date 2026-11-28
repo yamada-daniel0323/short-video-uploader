@@ -1,0 +1,275 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=lHoVJMCwyXI",
+  "top_title_line1": "ライブに上がった普通の少女",
+  "top_title_line2": "直後に起きた衝撃の逆転劇",
+  "credit_text": "引用元：@anees",
+  "tts_voice": "ja-JP-KeitaNeural",
+  "patterns": {
+    "pattern_A_strict_32s": {
+      "description": "台本秒数32.0秒厳守版（①2.5s / ②8.5s / ③2.5s / ④5.5s / ⑤1.5s / ⑥11.5s）",
+      "tts_speed": "+28%",
+      "fit_tts_to_segment": true,
+      "segments": [
+        {
+          "id": 1,
+          "name": "01_hook_narration",
+          "role": "narration",
+          "src_start": 1.5,
+          "src_end": 4.0,
+          "zoom_type": "in",
+          "play_se": false,
+          "narration": "ライブステージに上げられた少女に、衝撃の展開が起きます。",
+          "center_telop": "ステージに上がった少女に\n衝撃の展開が…",
+          "ass_telop": "ステージに上がった少女に\\N{\\c&H00FFFF&}衝撃の展開が…{\\c&HFFFFFF&}",
+          "subtitles": []
+        },
+        {
+          "id": 2,
+          "name": "02_original_talk1",
+          "role": "original",
+          "src_start": 6.5,
+          "src_end": 15.0,
+          "zoom_type": "none",
+          "play_se": false,
+          "narration": null,
+          "center_telop": null,
+          "ass_telop": null,
+          "subtitles": [
+            {
+              "rel_start": 1.5,
+              "rel_end": 4.8,
+              "text": "名前は？ ペニー？",
+              "ass_text": "名前は？ {\\c&H00FFFF&}ペニー？{\\c&HFFFFFF&}"
+            },
+            {
+              "rel_start": 4.8,
+              "rel_end": 8.5,
+              "text": "今ここは君のショーだぞ！",
+              "ass_text": "今ここは{\\c&H00FFFF&}君のショーだぞ！{\\c&HFFFFFF&}"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "03_microhook_narration",
+          "role": "narration",
+          "src_start": 38.5,
+          "src_end": 41.0,
+          "zoom_type": "in",
+          "play_se": false,
+          "narration": "緊張で固まり、プロに助けを求める少女。しかし…",
+          "center_telop": "緊張で固まる少女…\nしかし！",
+          "ass_telop": "緊張で固まる少女…\\N{\\c&H00FFFF&}しかし！{\\c&HFFFFFF&}",
+          "subtitles": []
+        },
+        {
+          "id": 4,
+          "name": "04_original_talk2",
+          "role": "original",
+          "src_start": 41.0,
+          "src_end": 46.5,
+          "zoom_type": "none",
+          "play_se": false,
+          "narration": null,
+          "center_telop": null,
+          "ass_telop": null,
+          "subtitles": [
+            {
+              "rel_start": 0.5,
+              "rel_end": 2.8,
+              "text": "一緒にやろうか？",
+              "ass_text": "一緒にやろうか？"
+            },
+            {
+              "rel_start": 2.8,
+              "rel_end": 5.5,
+              "text": "韻は踏まなくていいから好きなこと言って！",
+              "ass_text": "{\\c&H00FFFF&}韻は踏まなくていいよ！{\\c&HFFFFFF&}"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "05_switch_narration",
+          "role": "narration",
+          "src_start": 46.5,
+          "src_end": 48.0,
+          "zoom_type": "snap_zoom",
+          "play_se": true,
+          "narration": "ビートが鳴った瞬間。",
+          "center_telop": "ビートが鳴った瞬間…！",
+          "ass_telop": "{\\c&H00FFFF&}ビートが鳴った瞬間…！{\\c&HFFFFFF&}",
+          "subtitles": []
+        },
+        {
+          "id": 6,
+          "name": "06_original_rap_climax",
+          "role": "original",
+          "src_start": 48.0,
+          "src_end": 59.5,
+          "zoom_type": "cut_zoom_climax",
+          "play_se": false,
+          "narration": null,
+          "center_telop": null,
+          "ass_telop": null,
+          "subtitles": [
+            {
+              "rel_start": 0.0,
+              "rel_end": 2.5,
+              "text": "♪ みんな美しくて強い",
+              "ass_text": "♪ みんな{\\c&H00FFFF&}美しくて強い{\\c&HFFFFFF&}"
+            },
+            {
+              "rel_start": 2.5,
+              "rel_end": 6.2,
+              "text": "♪ ペニーがみんなを引っ張っていく！",
+              "ass_text": "♪ {\\c&H00FFFF&}ペニーがみんなを引っ張っていく！{\\c&HFFFFFF&}"
+            },
+            {
+              "rel_start": 6.5,
+              "rel_end": 11.5,
+              "text": "「ペニー！！」（会場大熱狂）",
+              "ass_text": "{\\c&H00FFFF&}「ペニー！！」{\\c&HFFFFFF&}（会場大熱狂）"
+            }
+          ]
+        }
+      ]
+    },
+    "pattern_B_natural_dialog": {
+      "description": "セリフ完走・自然な間合い補正版（④で『韻を踏まなくていいよ』完走＋⑥で歌い出しの頭欠け防止）",
+      "tts_speed": "+22%",
+      "fit_tts_to_segment": false,
+      "segments": [
+        {
+          "id": 1,
+          "name": "01_hook_narration",
+          "role": "narration",
+          "src_start": 1.2,
+          "src_end": 4.2,
+          "zoom_type": "in",
+          "play_se": false,
+          "narration": "ライブステージに上げられた少女に、衝撃の展開が起きます。",
+          "center_telop": "ステージに上がった少女に\n衝撃の展開が…",
+          "ass_telop": "ステージに上がった少女に\\N{\\c&H00FFFF&}衝撃の展開が…{\\c&HFFFFFF&}",
+          "subtitles": []
+        },
+        {
+          "id": 2,
+          "name": "02_original_talk1",
+          "role": "original",
+          "src_start": 6.8,
+          "src_end": 15.3,
+          "zoom_type": "none",
+          "play_se": false,
+          "narration": null,
+          "center_telop": null,
+          "ass_telop": null,
+          "subtitles": [
+            {
+              "rel_start": 1.4,
+              "rel_end": 4.6,
+              "text": "名前は？ ペニー？",
+              "ass_text": "名前は？ {\\c&H00FFFF&}ペニー？{\\c&HFFFFFF&}"
+            },
+            {
+              "rel_start": 4.6,
+              "rel_end": 8.5,
+              "text": "今ここは君のショーだぞ！",
+              "ass_text": "今ここは{\\c&H00FFFF&}君のショーだぞ！{\\c&HFFFFFF&}"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "03_microhook_narration",
+          "role": "narration",
+          "src_start": 38.2,
+          "src_end": 41.0,
+          "zoom_type": "in",
+          "play_se": false,
+          "narration": "緊張で固まり、プロに助けを求める少女。しかし…",
+          "center_telop": "緊張で固まる少女…\nしかし！",
+          "ass_telop": "緊張で固まる少女…\\N{\\c&H00FFFF&}しかし！{\\c&HFFFFFF&}",
+          "subtitles": []
+        },
+        {
+          "id": 4,
+          "name": "04_original_talk2",
+          "role": "original",
+          "src_start": 41.0,
+          "src_end": 47.6,
+          "zoom_type": "none",
+          "play_se": false,
+          "narration": null,
+          "center_telop": null,
+          "ass_telop": null,
+          "subtitles": [
+            {
+              "rel_start": 0.6,
+              "rel_end": 2.7,
+              "text": "一緒にやろうか？",
+              "ass_text": "一緒にやろうか？"
+            },
+            {
+              "rel_start": 2.8,
+              "rel_end": 5.4,
+              "text": "好きなことを言っていいんだよ",
+              "ass_text": "好きなことを言っていいんだよ"
+            },
+            {
+              "rel_start": 5.4,
+              "rel_end": 6.6,
+              "text": "韻だって踏まなくていい！",
+              "ass_text": "{\\c&H00FFFF&}韻だって踏まなくていい！{\\c&HFFFFFF&}"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "05_switch_narration",
+          "role": "narration",
+          "src_start": 46.1,
+          "src_end": 47.6,
+          "zoom_type": "snap_zoom",
+          "play_se": true,
+          "narration": "ビートが鳴った瞬間。",
+          "center_telop": "ビートが鳴った瞬間…！",
+          "ass_telop": "{\\c&H00FFFF&}ビートが鳴った瞬間…！{\\c&HFFFFFF&}",
+          "subtitles": []
+        },
+        {
+          "id": 6,
+          "name": "06_original_rap_climax",
+          "role": "original",
+          "src_start": 47.6,
+          "src_end": 59.5,
+          "zoom_type": "cut_zoom_climax",
+          "play_se": false,
+          "narration": null,
+          "center_telop": null,
+          "ass_telop": null,
+          "subtitles": [
+            {
+              "rel_start": 0.0,
+              "rel_end": 2.7,
+              "text": "♪ みんな美しくて強い",
+              "ass_text": "♪ みんな{\\c&H00FFFF&}美しくて強い{\\c&HFFFFFF&}"
+            },
+            {
+              "rel_start": 2.7,
+              "rel_end": 6.6,
+              "text": "♪ ペニーがみんなを引っ張っていく！",
+              "ass_text": "♪ {\\c&H00FFFF&}ペニーがみんなを引っ張っていく！{\\c&HFFFFFF&}"
+            },
+            {
+              "rel_start": 6.8,
+              "rel_end": 11.9,
+              "text": "「ペニー！！」（会場大熱狂）",
+              "ass_text": "{\\c&H00FFFF&}「ペニー！！」{\\c&HFFFFFF&}（会場大熱狂）"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

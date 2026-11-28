@@ -1,0 +1,116 @@
+video_id: ozzoeMs9ks0
+source_title: KANYE WEST FUNNIEST MOMENTS
+format: single
+viral_score: 92
+background_research: カニエ・ウェストが奇抜な写真や自身の表情についてユーモア交じりに裏側を明かしたインタビュー。
+story_check:
+  setup: コンサートのシュールな写真を見せられたカニエが、その時の状況について質問される。
+  punchline: 写真でわざと最悪に写るための独自のテクニックを真剣に実演・解説して周囲を笑わせる。
+  is_complete: true
+  viral_reason: 写真写りが最悪になるコツを真顔でドヤ顔解説するというカニエらしい斜め上のユーモアが爆笑を生むため。
+title_selection:
+  trigger: 権威×シュールな笑い
+  candidates:
+  - カニエ・ウェストが教えるわざと写真写りを最悪にするコツ
+  - 謎の写真の真相を語るカニエ・ウェストのシュールな解説
+  - カメラマンに最悪の角度で撮らせるカニエの持論
+  score_reason: オチをバラさず、カニエのシュールな回答への興味を惹きつけるタイトルにした。
+title: カニエ・ウェストが明かす写真写りを最悪にするコツ
+title_sub: 謎の写真の真相
+title_main: 写真写りを最悪に
+headline: 写真写りを最悪に
+bottom_comment: ※奇抜な写真の真相を語るインタビュー
+cta_text: わざと変に写真写るコツ知ってる？
+bgm_query: Kanye West Flashing Lights instrumental
+emphasis_words:
+- 写真
+- カメラマン
+- 角度
+- 歯
+description: カニエ・ウェストが奇抜な写真の真相を尋ねられ、あえて最悪な角度や表情で写真に写るためのコツを独自の理論でコミカルに解説する。
+scenes:
+- part: 1
+  start_sec: 663.8
+  end_sec: 691.04
+  duration_sec: 27.24
+  hook_start_sec: 676.56
+  hook_end_sec: 676.56
+dialogue:
+- time: 11:03〜11:07
+  start_sec: 663.76
+  end_sec: 667.68
+  en: you performed at this concert that was
+  ja: あのコンサートで君は
+  annotation: ''
+- time: 11:05〜11:08
+  start_sec: 665.28
+  end_sec: 668.96
+  en: uh kind of organized by the two princes
+  ja: プリンス2人が主催した
+  annotation: ''
+- time: 11:07〜11:10
+  start_sec: 667.68
+  end_sec: 670.8
+  en: uh we've got a picture of you with the
+  ja: その時の写真があるんだけどさ
+  annotation: ''
+- time: 11:08〜11:14
+  start_sec: 668.96
+  end_sec: 674.56
+  en: two princes here now can you just tell
+  ja: ここに2人との写真がある教えてくれよ
+  annotation: ''
+- time: 11:10〜11:16
+  start_sec: 670.8
+  end_sec: 676.56
+  en: us what the [ __ ] is going on there
+  ja: 一体そこで何が起きてるんだよ？
+  annotation: ※英王室のイベントでの一コマ
+- time: 11:14〜11:18
+  start_sec: 674.56
+  end_sec: 678.4
+  en: i was showing them this is how you make
+  ja: 教えてやってたんだよこうやって
+  annotation: ''
+- time: 11:16〜11:20
+  start_sec: 676.56
+  end_sec: 680.16
+  en: your mouth look as [ __ ] up as possible
+  ja: 口をできる限りぶっ壊すのさ
+  annotation: ''
+- time: 11:18〜11:22
+  start_sec: 678.4
+  end_sec: 682.16
+  en: for a picture
+  ja: 写真を撮る時は
+  annotation: ''
+- time: 11:20〜11:25
+  start_sec: 680.16
+  end_sec: 685.12
+  en: this is how you make sure the cameraman
+  ja: カメラマンに確実に
+  annotation: ''
+- time: 11:22〜11:26
+  start_sec: 682.16
+  end_sec: 686.8
+  en: catches you at the worst possible angle
+  ja: 最悪の角度で捉えさせるんだ
+  annotation: ''
+- time: 11:25〜11:30
+  start_sec: 685.12
+  end_sec: 690.08
+  en: not a red part and make it look like you
+  ja: 赤い部分を見せずまるで
+  annotation: ''
+- time: 11:26〜11:31
+  start_sec: 686.8
+  end_sec: 691.04
+  en: only have teeth on the top part
+  ja: 上側にしか歯がないように見せるのさ
+  annotation: ''
+- time: 11:30〜11:31
+  start_sec: 690.08
+  end_sec: 695.68
+  en: with a
+  ja: こんな風にな
+  annotation: ''

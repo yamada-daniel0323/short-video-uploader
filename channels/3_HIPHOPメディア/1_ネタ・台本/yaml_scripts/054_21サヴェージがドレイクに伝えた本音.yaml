@@ -1,0 +1,283 @@
+video_id: lO6q33TU0kA
+source_title: '21 Savage Told Drake Not To Get Into Kendrick Beef: "He Can''t Win"'
+format: single
+viral_score: 95
+background_research: Big Bankのポッドキャスト番組『Perspectives』に21サヴェージが出演し、話題のビーフについて率直に語ったインタビュー。
+story_check:
+  setup: ドレイク対ケンドリックのビーフについて、21サヴェージがドレイクに止めるよう忠告した電話の内容を明かす。
+  punchline: トップにいる人間は勝っても1.1位にはなれない、つまり最初から勝てない戦いだったと論理的に説明している。
+  is_complete: true
+  viral_reason: 21サヴェージがドレイクに『勝てない戦いをするな』と直接忠告した裏話を語る緊張感と納得感が強いから。
+title_selection:
+  trigger: 大物ラッパーの裏側への好奇心
+  candidates:
+  - 21サヴェージがドレイクに伝えた本音
+  - ドレイクに勝てないと忠告した理由
+  - トップの人間がビーフに勝てない理由
+  score_reason: ネタバレや誇張を避け、21サヴェージが語る核心的な理由に自然な口語で焦点を当てたため。
+title: 21サヴェージがドレイクに伝えた本音
+title_sub: ドレイクに
+title_main: 勝てない理由
+headline: 勝てない理由
+bottom_comment: ※Perspectivesでのインタビュー
+cta_text: トップがビーフに参加するのはアリ？
+bgm_query: 21 Savage instrumental
+emphasis_words:
+- 勝てない
+- トップ
+- ドレイク
+- アドバイス
+description: 21サヴェージがドレイクとケンドリック・ラマンのビーフについて言及。ドレイクに直接『勝てない戦いをするな』と伝えた理由を赤裸々に語る。
+scenes:
+- part: 1
+  start_sec: 51.6
+  end_sec: 96.32
+  duration_sec: 44.72
+  hook_start_sec: 63.12
+  hook_end_sec: 65.52
+dialogue:
+- time: 0:51〜0:53
+  start_sec: 50.48
+  end_sec: 53.68
+  en: take a listen.
+  ja: 聞いてくれ
+  annotation: ''
+- time: 0:51〜0:55
+  start_sec: 51.6
+  end_sec: 55.52
+  en: '>> But I told Drake, he called me one of'
+  ja: ドレイクに言ったんだ電話がかかってきて
+  annotation: ''
+- time: 0:53〜0:57
+  start_sec: 53.68
+  end_sec: 57.6
+  en: them days. I called him. I think this
+  ja: 掛け直したあれは確か
+  annotation: ''
+- time: 0:55〜1:00
+  start_sec: 55.52
+  end_sec: 60.32
+  en: was after the first song, the song with
+  ja: 最初の曲の後だメトロ達の曲の後で
+  annotation: ''
+- time: 0:57〜1:03
+  start_sec: 57.6
+  end_sec: 63.12
+  en: Metro them and I said, "Goddamn, you fa
+  ja: 俺はドレイクに言ったんだ
+  annotation: ''
+- time: 1:00〜1:04
+  start_sec: 60.32
+  end_sec: 64.64
+  en: to go into a battle that you can't win."
+  ja: 絶対に勝てない戦いに挑む気か？
+  annotation: ''
+- time: 1:03〜1:05
+  start_sec: 63.12
+  end_sec: 65.52
+  en: Like there's no way you can win.
+  ja: 絶対に勝てっこないって
+  annotation: ''
+- time: 1:04〜1:07
+  start_sec: 64.64
+  end_sec: 67.92
+  en: '>> What you mean?'
+  ja: どういう意味だ？
+  annotation: ''
+- time: 1:05〜1:10
+  start_sec: 65.52
+  end_sec: 70.32
+  en: '>> No matter what, bro. Certain situations,'
+  ja: 何があってもだどんな状況でも
+  annotation: ''
+- time: 1:07〜1:12
+  start_sec: 67.92
+  end_sec: 72.0
+  en: even if you win, you still don't win.
+  ja: たとえ勝っても勝ちにはならない
+  annotation: ''
+- time: 1:10〜1:13
+  start_sec: 70.32
+  end_sec: 73.76
+  en: The what he would have got if people
+  ja: 世間が「彼の勝ちだ」と
+  annotation: ''
+- time: 1:12〜1:15
+  start_sec: 72.0
+  end_sec: 75.2
+  en: would have quote unquote say he won cuz
+  ja: 言ったとして何が得られる？
+  annotation: ''
+- time: 1:13〜1:17
+  start_sec: 73.76
+  end_sec: 77.12
+  en: I don't really look at like who won or
+  ja: 俺自身は誰の勝ち負けなんて
+  annotation: ''
+- time: 1:15〜1:19
+  start_sec: 75.2
+  end_sec: 79.28
+  en: who lost if I'm still being streamed the
+  ja: 気にしてない再生数が一番なら
+  annotation: ''
+- time: 1:17〜1:21
+  start_sec: 77.12
+  end_sec: 81.92
+  en: most. Like, so, but people say like,
+  ja: 満足だからなでも世間は
+  annotation: ''
+- time: 1:19〜1:23
+  start_sec: 79.28
+  end_sec: 83.2
+  en: '"Oh, Kendrick won. Kendrick a good ass'
+  ja: 「ケンドリックの勝ちだ」「アイツは最高のラッパーだ」
+  annotation: ''
+- time: 1:21〜1:23
+  start_sec: 81.92
+  end_sec: 83.92
+  en: rapper though." You get what I'm saying?
+  ja: って言うだろ？分かるか？
+  annotation: ''
+- time: 1:23〜1:25
+  start_sec: 83.2
+  end_sec: 85.52
+  en: And
+  ja: それに
+  annotation: ''
+- time: 1:23〜1:28
+  start_sec: 83.92
+  end_sec: 88.24
+  en: '>> some of his songs was hard,'
+  ja: 彼の曲もマジでヤバい
+  annotation: ''
+- time: 1:25〜1:29
+  start_sec: 85.52
+  end_sec: 89.84
+  en: '>> but goddamn Drake. I like Drake songs,'
+  ja: でもドレイクの曲だって最高だろ
+  annotation: ''
+- time: 1:28〜1:31
+  start_sec: 88.24
+  end_sec: 91.6
+  en: too. You feel what I'm saying? But I
+  ja: 分かるだろ？ただ
+  annotation: ''
+- time: 1:29〜1:33
+  start_sec: 89.84
+  end_sec: 93.36
+  en: feel like the only difference is when
+  ja: 決定的な違いは
+  annotation: ''
+- time: 1:31〜1:36
+  start_sec: 91.6
+  end_sec: 96.32
+  en: you're at the top, when you the number
+  ja: お前がトップでナンバーワンの時
+  annotation: ''
+- time: 1:33〜1:36
+  start_sec: 93.36
+  end_sec: 96.96
+  en: one, where does winning put you?
+  ja: 勝ったところでどこに行けるってんだ？
+  annotation: ''
+rendered_annotations:
+- start_sec: 2.0
+  end_sec: 7.0
+  text: ※Perspectivesでのインタビュー
+rendered_lines:
+- start_sec: 0.0
+  end_sec: 0.65
+  ja: 勝ったところで
+- start_sec: 0.65
+  end_sec: 1.66
+  ja: どこへ行けるってんだ？
+- start_sec: 1.94
+  end_sec: 2.7
+  ja: ドレイクに言ったんだ
+- start_sec: 3.06
+  end_sec: 5.18
+  ja: 電話で彼にアドバイスしたんだ
+- start_sec: 5.52
+  end_sec: 7.1
+  ja: あれは確か最初のディス曲の後
+- start_sec: 7.36
+  end_sec: 8.62
+  ja: メトロたちの曲が出た後
+- start_sec: 8.62
+  end_sec: 9.2
+  ja: 俺は言った
+- start_sec: 9.3
+  end_sec: 9.84
+  ja: 「マジかよ」ってな
+- start_sec: 10.52
+  end_sec: 11.63
+  ja: 「お前は勝てない
+- start_sec: 11.63
+  end_sec: 13.16
+  ja: 戦いに挑もうとしてる」
+- start_sec: 13.6
+  end_sec: 14.82
+  ja: 「絶対に勝ち目はない」って
+- start_sec: 15.1
+  end_sec: 15.48
+  ja: 「どういう意味だ？」
+- start_sec: 15.92
+  end_sec: 17.76
+  ja: どんな状況だろうといいか？
+- start_sec: 18.32
+  end_sec: 19.18
+  ja: たとえ勝ったとしても
+- start_sec: 19.6
+  end_sec: 20.54
+  ja: 勝利にはならない
+- start_sec: 20.92
+  end_sec: 22.31
+  ja: 世間が「彼の勝ち」と
+- start_sec: 22.31
+  end_sec: 24.12
+  ja: 言ったとして何が得られる？
+- start_sec: 24.12
+  end_sec: 24.68
+  ja: 俺自身は
+- start_sec: 24.68
+  end_sec: 26.35
+  ja: 勝ち負けなんて気にしない
+- start_sec: 26.35
+  end_sec: 27.46
+  ja: 再生数が一番なら
+- start_sec: 27.46
+  end_sec: 27.64
+  ja: それでいい
+- start_sec: 27.64
+  end_sec: 29.04
+  ja: でもみんな言うだろ
+- start_sec: 29.04
+  end_sec: 31.22
+  ja: 「ケンドリックの勝ちだ」って
+- start_sec: 31.22
+  end_sec: 32.78
+  ja: あいつは最高な奴だし
+- start_sec: 32.78
+  end_sec: 35.6
+  ja: ヤバい曲も出してる
+- start_sec: 35.6
+  end_sec: 37.48
+  ja: でももちろん
+- start_sec: 37.48
+  end_sec: 39.85
+  ja: 俺はドレイクの曲も大好きだ
+- start_sec: 39.85
+  end_sec: 40.76
+  ja: ただ違いは
+- start_sec: 40.76
+  end_sec: 43.12
+  ja: お前がトップにいて
+- start_sec: 43.12
+  end_sec: 45.22
+  ja: ナンバーワンの時
+- start_sec: 45.22
+  end_sec: 45.87
+  ja: 勝ったところで
+- start_sec: 45.87
+  end_sec: 46.88
+  ja: どこへ行けるってんだ？

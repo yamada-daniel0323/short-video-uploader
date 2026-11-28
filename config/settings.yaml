@@ -56,14 +56,45 @@ discovery:
 
 # 自律実行（python main.py run）のストック・バッチ制御
 automation:
+  edit_mode: single                # 編集方式: single (単発) | explainer (解説型) | time_attack (タイムアタック型) | both (両方)
   edit_per_run: 3                  # 1回の run で自動レンダリングする最大本数（--limit 指定時はそちらを優先）
   target_draft_stock: 0            # 未公開の完成動画(edited)の上限（0=上限なし・毎回 edit_per_run 本ずつ生成）
   auto_promote_candidates: true    # planned が足りない時、高スコアの candidate（予備候補）を自動昇格する
   auto_promote_min_score: 88       # 自動昇格させる candidate の最低 viral_score
 
+# 解説型ショート動画パイプライン（clip_type: explainer）設定
+explainer:
+  edit_per_run: 1                  # explain / both モード時に1回で生成する解説動画の本数
+  whisper_model: base              # 文字起こしモデルサイズ
+
+# タイムアタック型ショート動画パイプライン（clip_type: time_attack / 前半AIナレーション＋後半生音声ドロップ）設定
+time_attack:
+  edit_per_run: 1                  # time_attack モード時に1回で生成する本数
+  whisper_model: base              # 文字起こしモデルサイズ
+  setup_min_sec: 10.0              # 前半（Setup）の最短目標秒数
+  setup_max_sec: 18.0              # 前半（Setup）の最長目標秒数
+  drop_min_sec: 5.0                # 後半（Drop）の最短秒数
+  drop_max_sec: 10.0               # 後半（Drop）の最長秒数
+  chars_per_sec_min: 5.5           # 高速AIナレーション目標文字速度（下限）
+  chars_per_sec_max: 6.0           # 高速AIナレーション目標文字速度（上限）
+  tts_speed_scale: 1.02            # VOICEVOX基本話速（atempo 1.05〜1.15 適用後に秒速5.5〜6文字になる値）
+  atempo_min: 1.05                 # 尺同期時のTTS再生速度調整レンジ下限
+  atempo_max: 1.15                 # 尺同期時のTTS再生速度調整レンジ上限
+  bgm_track: "tense_minimal_01.mp3"
+  bgm_volume_db: -18               # Setup区間のBGM音量 (dB)
+  setup_source_audio_db: -25       # Setup区間の元動画音声 (-25dB または mute)
+  mute_source_in_setup: true       # trueならSetup区間の元動画音声を完全ミュート、falseなら -25dB
+  mute_caption_first_sec: 1.0      # Drop開始から字幕を出さない秒数
+  blur_sub_region:                 # has_embedded_subs: true 時の元映像下部字幕ぼかし設定
+    y_ratio: 0.74
+    h_ratio: 0.24
+    luma_radius: 16
+    luma_power: 4
+
 paths:
   ffmpeg: ffmpeg                  # ffmpeg 実行ファイル or bin ディレクトリのパス
   sources_dir: 1_ネタ倉庫         # 自動収集された元動画(.mp4)＋切り抜き候補シート(.md)
+  scripts_dir: scripts           # 制作台本YAMLの保存先（編集前に構成・背景・セリフを確認可能）
   output_dir: 2_未投稿ストック    # 完成した未投稿ショート動画(.mp4)＋コピペ用「_投稿文.txt」
   published_dir: 3_公開済み       # 投稿完了した動画（2_未投稿ストック からここへ移動するだけ）
   trash_dir: 4_ボツ置き場         # イマイチだった動画（ここへ移動すればボツ扱い＆再生成されない）
@@ -77,8 +108,8 @@ gemini:
   model: gemini-3.5-flash-lite   # 公式: gemini-2.5-flash の後継(新規提供終了のため)。環境変数 GEMINI_API_KEY を使用
   translate_model: gemini-3.5-flash   # 翻訳は品質重視で上位Flashを使用
   max_clips_per_video: 3
-  min_clip_sec: 20
-  max_clip_sec: 55               # 1つの話題が終わった瞬間に切る（目標25〜48秒、最大55秒）
+  min_clip_sec: 12
+  max_clip_sec: 55               # 1つの話題が終わった瞬間に切る（短尺12秒〜最大55秒）
   hook_sec: 2.0
   hook_min_sec: 1.5
   hook_max_sec: 3.5
@@ -121,13 +152,13 @@ editor:
   tail_pad_sec: 0.2                  # ループ向けに最後のセリフ終了直後でカット
   loop_fade_sec: 0.03                # 冒頭・末尾の音声微小フェード（ループ時のプチノイズ防止）
   loop_seamless: false               # [後半(hook〜end) + 前半(start〜hook)] で終わりと冒頭を繋ぐ無限ループ構成
-  hook_enabled: false                # loop_seamless=false 時、1.5〜3.5秒の文境界フックを先出しするか
+  hook_enabled: true                 # loop_seamless=false 時、1.5〜3.5秒の文境界フックを先出しするか
   hook_flash_sec: 0.15               # フックと本編の間のフラッシュ秒数
   hook_flash_color: "white"          # フラッシュ色 ("white" または "black")
   hook_se_path: ""                   # フラッシュ時に重ねるSE音源パス（任意）
   bgm_enabled: true                  # 関連BGMの自動ミックス
   bgm_volume: 0.08                   # BGM音量比（話し声を邪魔しない控えめ音量）
-  zoom_enabled: false                # 動的ズームのオン/オフ（オフ時 zoom_pattern_count は無視）
+  zoom_enabled: false                # 動的ズームのオン/オフ（画面酔い防止のためオフ。base_zoomのみ適用）
   base_zoom: 1.06                    # 5:4クロップ前の基本ズーム倍率（端の元動画ロゴ見切れを除去）
   video_y: 440                       # 動画(1080x864)の上端Y座標 (overlay=0:440 → y=440〜1304)
   silence_noise_db: -35
@@ -152,9 +183,9 @@ zoom_pattern_count: 4
 upload:
   enabled: false            # false のときは YouTube API 予約投稿を行わず 2_未投稿ストック/ への生成までで完了
   timezone: Asia/Tokyo
-  # 予約投稿のピーク時間帯（ローカル時刻）。1日あたり最大 max_uploads_per_day 枠を使う
-  post_windows: ["07:30", "12:15", "18:30", "20:30", "22:00"]
-  max_uploads_per_day: 5    # videos.insert=1,600ユニット × 5 = 8,000 (上限10,000内)
+  # 予約投稿のピーク時間帯（ローカル時刻）。連投によるフィード停止を防ぐため1日1本(20:00)に絞る
+  post_windows: ["20:00"]
+  max_uploads_per_day: 1    # 初期チャンネルの連投制限回避のため1日1本まで
   insert_cost_units: 1600
   daily_quota_units: 10000
   category_id: "24"

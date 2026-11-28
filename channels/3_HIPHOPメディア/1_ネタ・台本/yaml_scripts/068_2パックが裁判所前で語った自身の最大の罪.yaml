@@ -1,0 +1,210 @@
+video_id: o9j8fs6SSfc
+source_title: 'Full Interview: Tupac Outside Courthouse, N.Y. - November 29, 1994 (#2PacLegacy.net)'
+format: single
+viral_score: 92
+background_research: 1994年11月、性的暴行容疑の裁判所外でメディアの取材に応じる若き日のTupac Shakur。
+story_check:
+  setup: 裁判の陪審員である中高年の女性層が自分の生き方やバックグラウンドを理解できるかという疑問を投げかける。
+  punchline: 世間では殺人事件などが起きているのに、自分の最大の罪はラップをして大声で話すことだけだと皮肉を込めて締めくくる。
+  is_complete: true
+  viral_reason: 裁判所の陪審員制度に対する率直かつ皮肉交じりの批判と、自身の最大の罪は「大声でラップすることだ」と言い切る強烈なパンチラインが視聴者の共感とコメントを誘うため。
+title_selection:
+  trigger: 権威や常識に対する痛烈な皮肉
+  candidates:
+  - 2パックが語った裁判とメディアの真実
+  - 2パックが明かす自身の最大の罪とは
+  - 裁判所前で2パックが語った本音
+  - 2パックが一刀両断した世間の偏見
+  score_reason: ネタバレやAI構文を避け、2パックの本音に迫る自然な口語表現として最適なタイトルを選んだ。
+title: 2パックが裁判所前で語った自身の最大の罪
+title_sub: 2パックが語った
+title_main: 最大の罪とは
+headline: 最大の罪とは
+bottom_comment: ※1994年裁判所外でのインタビュー
+cta_text: 2パックのこの主張どう思う？
+bgm_query: 2Pac Changes instrumental
+emphasis_words:
+- 陪審員
+- ラッパー
+- 犯罪
+- 大声
+- 真実
+description: 1994年の裁判所外で、Tupacが陪審員やメディアの報道姿勢について鋭く言及する。自身の生き方やラップに対する世間の偏見を独自の視点で語った見ごたえのあるシーン。
+scenes:
+- part: 1
+  start_sec: 355.0
+  end_sec: 384.84
+  duration_sec: 29.84
+  hook_start_sec: 377.76
+  hook_end_sec: 380.88
+dialogue:
+- time: 5:55〜5:55
+  start_sec: 351.36
+  end_sec: 355.04
+  en: jury and the composition of it. You
+  ja: 陪審員の構成について
+  annotation: ''
+- time: 5:55〜5:56
+  start_sec: 353.12
+  end_sec: 356.72
+  en: didn't think they they understood you.
+  ja: 理解されてないと感じたか
+  annotation: ''
+- time: 5:55〜5:58
+  start_sec: 355.04
+  end_sec: 358.96
+  en: Tell me about that. I hope they do. But
+  ja: 教えてくれ理解してほしいが
+  annotation: ''
+- time: 5:56〜6:01
+  start_sec: 356.72
+  end_sec: 361.84
+  en: it's hard for me to believe that a jury
+  ja: 俺には到底信じられない
+  annotation: ''
+- time: 5:58〜6:03
+  start_sec: 358.96
+  end_sec: 363.04
+  en: full of older, more middle class women
+  ja: 高齢の中流階級の女性ばかりの陪審員が
+  annotation: ''
+- time: 6:01〜6:04
+  start_sec: 361.84
+  end_sec: 364.4
+  en: are going to understand where I'm coming
+  ja: 俺の気持ちを理解できるとは
+  annotation: ''
+- time: 6:03〜6:06
+  start_sec: 363.04
+  end_sec: 366.08
+  en: from because y'all barely understand
+  ja: 思えないねお前らだって分かってないんだから
+  annotation: ''
+- time: 6:04〜6:07
+  start_sec: 364.4
+  end_sec: 367.92
+  en: where I'm coming from. And y'all cover
+  ja: 俺のバックグラウンドをいつも
+  annotation: ''
+- time: 6:06〜6:10
+  start_sec: 366.08
+  end_sec: 370.16
+  en: murders and [ __ ] every day. And y'all
+  ja: 殺人事件ばかり追ってるくせに
+  annotation: ''
+- time: 6:07〜6:12
+  start_sec: 367.92
+  end_sec: 372.0
+  en: treat me like I'm New York's most
+  ja: 俺をNY一番の極悪人のように扱う
+  annotation: ※メディアから極悪人扱いされていた2パック
+- time: 6:10〜6:13
+  start_sec: 370.16
+  end_sec: 373.52
+  en: notorious criminal. But y'all know it's
+  ja: 世間では分かってるはずだ
+  annotation: ''
+- time: 6:12〜6:15
+  start_sec: 372.0
+  end_sec: 375.6
+  en: people throwing babies out of windows
+  ja: 赤ん坊を窓から投げ捨てたり
+  annotation: ''
+- time: 6:13〜6:17
+  start_sec: 373.52
+  end_sec: 377.76
+  en: and putting them in incinerator. All I
+  ja: 焼却炉に入れる奴らもいるのに
+  annotation: ''
+- time: 6:15〜6:19
+  start_sec: 375.6
+  end_sec: 379.6
+  en: do is make raps. All I do is rap and
+  ja: 俺の仕事はラップを作ることだけ
+  annotation: ''
+- time: 6:17〜6:20
+  start_sec: 377.76
+  end_sec: 380.88
+  en: talk loud. My biggest crime is talking
+  ja: 大声でラップして話すことだけだ
+  annotation: ''
+- time: 6:19〜6:24
+  start_sec: 379.6
+  end_sec: 384.84
+  en: loud. You know what I'm saying? Y'all
+  ja: 俺の最大の犯罪は大声で話すことだよ
+  annotation: ''
+- time: 6:20〜6:24
+  start_sec: 380.88
+  end_sec: 384.84
+  en: don't have nothing else besides that.
+  ja: 分かるか？それ以外に何もないだろ
+  annotation: ''
+rendered_annotations:
+- start_sec: 2.0
+  end_sec: 7.0
+  text: ※1994年裁判所外でのインタビュー
+- start_sec: 5.46
+  end_sec: 8.46
+  text: ※陪審員は年配の中流階級女性が中心だった
+- start_sec: 25.1
+  end_sec: 28.1
+  text: ※自身の発言力に対する世間の恐れを揶揄
+rendered_lines:
+- start_sec: 0.0
+  end_sec: 1.59
+  ja: ラップして大声で喋るだけ
+- start_sec: 1.59
+  end_sec: 3.44
+  ja: 最大の犯罪は大声で話すことだ
+- start_sec: 3.64
+  end_sec: 5.28
+  ja: そう願うよボブ
+- start_sec: 5.46
+  end_sec: 7.62
+  ja: 俺には信じがたいね年配で
+- start_sec: 7.62
+  end_sec: 9.6
+  ja: 中流階級の陪審員たちが
+- start_sec: 9.6
+  end_sec: 10.24
+  ja: 女性ばかりで
+- start_sec: 10.24
+  end_sec: 11.21
+  ja: 俺の生きてきた道を
+- start_sec: 11.21
+  end_sec: 12.72
+  ja: 理解できるとはねマスコミすら
+- start_sec: 12.72
+  end_sec: 13.58
+  ja: わかってないのに
+- start_sec: 13.58
+  end_sec: 15.08
+  ja: 殺人事件ばかり追ってるくせに
+- start_sec: 15.08
+  end_sec: 18.17
+  ja: 俺のことをNYで一番の
+- start_sec: 18.17
+  end_sec: 19.86
+  ja: 凶悪犯扱いだ
+- start_sec: 19.86
+  end_sec: 21.23
+  ja: 赤ん坊を窓から捨てたり
+- start_sec: 21.23
+  end_sec: 22.98
+  ja: 焼却炉に入れる奴らもいるのに
+- start_sec: 22.98
+  end_sec: 24.1
+  ja: 俺はラッパーとして
+- start_sec: 24.1
+  end_sec: 25.1
+  ja: 曲を作ってるだけ
+- start_sec: 25.1
+  end_sec: 26.69
+  ja: ラップして大声で喋るだけ
+- start_sec: 26.69
+  end_sec: 28.54
+  ja: 最大の犯罪は大声で話すことだ
+- start_sec: 28.64
+  end_sec: 30.52
+  ja: それが真実だ他には何も無い

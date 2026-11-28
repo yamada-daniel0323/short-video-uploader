@@ -1,0 +1,146 @@
+video_id: r-Qrx-BMQSE
+source_title: Terry Crews Went From Ice Cube’s Bodyguard To Hollywood Star I CLUB SHAY SHAY
+format: single
+viral_score: 92
+background_research: アイス・キューブがホストを務めるポッドキャスト『Club Shay Shay』にゲスト出演し、伝説的コメディアン故バーニー・マックとの思い出を振り返るシーン。
+story_check:
+  setup: アイス・キューブは映画『Friday』の教会シーンの牧師役でバーニー・マックを起用した際のエピソードを語る。
+  punchline: オーディションなしで一目で才能を見抜き、さらに彼の演技が素晴らしかったため『Players Club』のドール・ビル役として再度メインにキャスティングした。
+  is_complete: true
+  viral_reason: バーニー・マックをオーディションなしで起用した裏話と、彼の圧倒的な才能に対するアイス・キューブの称賛がドラマチックだから。
+title_selection:
+  trigger: 伝説的コメディアンの知られざる起用秘話への好奇心
+  candidates:
+  - アイス・キューブが語るバーニー・マック起用秘話
+  - オーディションなしで役を勝ち取った男
+  - アイス・キューブが惚れ込んだバーニー・マックの才能
+  - 伝説のコメディアンを即決した理由
+  score_reason: ネタバレを避けつつ、オーディションなしで即決されたバーニー・マックの圧倒的なスター性を自然な口語で表現したため。
+title: アイス・キューブがバーニー・マックを即決した理由
+title_sub: ''
+title_main: バーニー・マックを即決
+headline: バーニー・マックを即決
+bottom_comment: ※伝説のコメディアンズの裏話
+cta_text: バーニー・
+bgm_query: Ice Cube It Was A Good Day instrumental
+emphasis_words:
+- オーディションなし
+- 即決
+- 才能
+description: アイス・キューブが伝説的コメディアンのバーニー・マックを映画に起用した際の裏話を語る。オーディションなしで役に抜擢した圧倒的な才能と当時の制作秘話が明かされる。
+scenes:
+- part: 1
+  start_sec: 422.5
+  end_sec: 450.9
+  duration_sec: 28.4
+  hook_start_sec: 436.0
+  hook_end_sec: 439.0
+dialogue:
+- time: 7:02〜7:03
+  start_sec: 422.0
+  end_sec: 423.79
+  en: like he did?
+  ja: 彼みたいに？
+  annotation: ''
+- time: 7:02〜7:04
+  start_sec: 422.5
+  end_sec: 424.3
+  en: '>> it was a fool, man.'
+  ja: マジでヤバい奴だったよ
+  annotation: ''
+- time: 7:03〜7:06
+  start_sec: 423.79
+  end_sec: 426.29
+  en: '>> [laughter]'
+  ja: （笑）
+  annotation: ''
+- time: 7:04〜7:07
+  start_sec: 424.3
+  end_sec: 427.69
+  en: '>> I couldn''t When I saw Bernie I couldn''t'
+  ja: バーニーを見たとき
+  annotation: ''
+- time: 7:06〜7:08
+  start_sec: 426.3
+  end_sec: 428.5
+  en: wait to work with him.
+  ja: 一緒に仕事したかった
+  annotation: ''
+- time: 7:07〜7:10
+  start_sec: 427.69
+  end_sec: 430.8
+  en: '>> Okay.'
+  ja: なるほど
+  annotation: ''
+- time: 7:08〜7:13
+  start_sec: 428.5
+  end_sec: 433.3
+  en: '>> And even working with him in that'
+  ja: 実際共演してみて
+  annotation: ''
+- time: 7:10〜7:15
+  start_sec: 430.8
+  end_sec: 435.19
+  en: I was like man, I wish we had more.
+  ja: 『もっとやりたい』と思った
+  annotation: ''
+- time: 7:13〜7:15
+  start_sec: 433.3
+  end_sec: 436.0
+  en: '>> You didn''t audition him, did he? You'
+  ja: オーディションなしで
+  annotation: ''
+- time: 7:15〜7:17
+  start_sec: 435.19
+  end_sec: 437.54
+  en: just gave him the role.
+  ja: そのまま役を？
+  annotation: ''
+- time: 7:15〜7:18
+  start_sec: 436.0
+  end_sec: 439.0
+  en: '>> just gave him that one.'
+  ja: ああ即決だったよ
+  annotation: ''
+- time: 7:17〜7:20
+  start_sec: 437.54
+  end_sec: 440.29
+  en: '[laughter] I gave that one. After I saw'
+  ja: （笑）速攻で決めたよ
+  annotation: ''
+- time: 7:18〜7:21
+  start_sec: 439.0
+  end_sec: 441.89
+  en: his ass
+  ja: その才能に一目で惚れて
+  annotation: ''
+- time: 7:20〜7:25
+  start_sec: 440.3
+  end_sec: 445.6
+  en: I gave him that one. He flew in. I was
+  ja: 役をあげたんだわざわざ
+  annotation: ''
+- time: 7:21〜7:28
+  start_sec: 441.89
+  end_sec: 448.29
+  en: happy he was flying in to do it too. Um
+  ja: 飛んできてくれて嬉しかったね
+  annotation: ''
+- time: 7:25〜7:30
+  start_sec: 445.6
+  end_sec: 450.9
+  en: but I was like man, it wasn't enough. I
+  ja: でも『これじゃ足りない』って
+  annotation: ''
+- time: 7:28〜7:30
+  start_sec: 448.3
+  end_sec: 454.1
+  en: needed more. That's why I end up casting
+  ja: もっと欲しくなってだから次回作で
+  annotation: ''
+- time: 7:30〜7:30
+  start_sec: 450.89
+  end_sec: 456.5
+  en: him as Dollar Bill in the Players Club
+  ja: ダラー・ビル役に抜擢したんだ
+  annotation: ''

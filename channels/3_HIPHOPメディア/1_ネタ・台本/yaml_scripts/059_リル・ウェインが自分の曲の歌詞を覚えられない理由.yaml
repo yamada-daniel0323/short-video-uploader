@@ -1,0 +1,96 @@
+video_id: T_o6BmTb48A
+source_title: Lil Wayne Talks Tha Carter V and Memorizing His Own Song Lyrics for Performances
+format: single
+viral_score: 98
+background_research: トーク番組に出演したリル・ウェインが、レコーディングで一切歌詞を書かないがゆえのライブ前の裏話を語ったシーン。
+story_check:
+  setup: 自分の曲をライブでパフォーマンスする際、どうやって歌詞を覚えているのかと聞かれ...
+  punchline: スタッフが歌詞をタイピングしてくれて、控室でそれを勉強していると明かした。
+  is_complete: true
+  viral_reason: 自身の曲の歌詞を自分で覚えておらずスタッフが紙に書いて勉強しているという予想外すぎる暴露が爆笑を誘うから。
+title_selection:
+  trigger: 予想外の返しへの好奇心
+  candidates:
+  - リル・ウェインが自分の曲の歌詞を覚えられない理由
+  - ライブ前に自分の歌詞を勉強している男の衝撃の真実
+  - リル・ウェインが自分の曲の歌詞を忘れてしまうわけ
+  - 「スタッフが書いてくれる」リル・ウェインの意外なライブ前
+  score_reason: オチを完全にネタバレせず、なぜ歌詞を勉強しているのかという驚きに焦点を当てた自然な口語タイトルを選んだ。
+title: リル・ウェインが自分の曲の歌詞を覚えられない理由
+title_sub: 自分の歌詞を勉強？
+title_main: ライブ前の意外な裏側
+headline: ライブ前の意外な裏側
+bottom_comment: ※リハーサル直前の控室でのエピソード
+cta_text: 歌詞を覚えないスタイルどう思う？
+bgm_query: Lil Wayne A Milli instrumental
+emphasis_words:
+- 歌詞
+- 覚えていない
+- 勉強
+- スタッフ
+- リハーサル
+description: リル・ウェインがライブで自分の曲の歌詞をどうやって思い出しているのかを語る。一切歌詞を書かない彼が明かした予想外の事実とは。
+scenes:
+- part: 1
+  start_sec: 193.6
+  end_sec: 208.97
+  duration_sec: 15.37
+  hook_start_sec: 203.6
+  hook_end_sec: 203.6
+dialogue:
+- time: 3:13〜3:13
+  start_sec: 189.62
+  end_sec: 193.99
+  en: -But how do you remember the song when you perform it?
+  ja: でもライブで歌詞をどうやって覚えているの？
+  annotation: ''
+- time: 3:13〜3:18
+  start_sec: 193.99
+  end_sec: 198.2
+  en: -Your guys are so, so, so kind and so generous.
+  ja: ここのスタッフが本当に優しくてね
+  annotation: ''
+- time: 3:18〜3:19
+  start_sec: 198.2
+  end_sec: 199.97
+  en: They typed up my lyrics for me.
+  ja: 俺の歌詞を代わりに文字起こししてくれたんだ
+  annotation: ''
+- time: 3:19〜3:22
+  start_sec: 199.97
+  end_sec: 202.6
+  en: And so I'm back there studying them right now.
+  ja: だから楽屋で必死に勉強してるとこさ
+  annotation: ''
+- time: 3:22〜3:28
+  start_sec: 202.6
+  end_sec: 208.97
+  en: '[ Laughter, cheers, applause ]'
+  ja: ［会場大爆笑］
+  annotation: ''
+rendered_annotations:
+- start_sec: 2.0
+  end_sec: 7.0
+  text: ※リハーサル直前の控室でのエピソード
+- start_sec: 0.0
+  end_sec: 3.0
+  text: ※歌詞を書かずに即興で録音するため曲を忘れる
+rendered_lines:
+- start_sec: 0.0
+  end_sec: 3.02
+  ja: ここのスタッフが本当に
+- start_sec: 3.02
+  end_sec: 4.12
+  ja: 親切でさ
+- start_sec: 4.6
+  end_sec: 5.55
+  ja: 俺の歌詞を文字起こし
+- start_sec: 5.55
+  end_sec: 6.02
+  ja: してくれた
+- start_sec: 6.18
+  end_sec: 8.84
+  ja: 楽屋で必死に勉強してたんだ
+- start_sec: 8.84
+  end_sec: 9.42
+  ja: ウソだけどね

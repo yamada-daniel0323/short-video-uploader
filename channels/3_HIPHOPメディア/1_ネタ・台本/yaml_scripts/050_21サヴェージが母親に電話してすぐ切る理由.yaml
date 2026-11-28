@@ -1,0 +1,100 @@
+video_id: phzdoLmOl2I
+source_title: 21 Savage Shows his Soft Side on The Breakfast Club
+format: single
+viral_score: 95
+background_research: 人気ラジオ番組The Breakfast Clubに21サヴェージが出演し、自身のメンタルや過去のトラウマについてユーモアを交えて語ったシーン。
+story_check:
+  setup: トラウマにどう向き合っているかを聞かれた21サヴェージが、母親との独特な電話のやり取りを明かす。
+  punchline: 母親に電話して『母さん愛してる』と言ってすぐ切ることで、相手を心配させてから重要な話を始めている。
+  is_complete: true
+  viral_reason: トラウマの乗り越え方を聞かれて『母親に電話してすぐ切る』という予想外すぎる返しと独特のユーモアが強く印象に残るため。
+title_selection:
+  trigger: 予想外の返しへの好奇心
+  candidates:
+  - 21サヴェージの独特すぎる母親への連絡方法
+  - トラウマの乗り越え方を語る21サヴェージ
+  - 21サヴェージが母親に電話してすぐ切る理由
+  - 予想外すぎる21サヴェージのメンタルケア
+  score_reason: ネタバレや大げさな表現を避け、動画の最大の驚きである母親とのユニークなやり取りに自然に焦点を当てたため。
+title: 21サヴェージが母親に電話してすぐ切る理由
+title_sub: トラウマの向き合い方
+title_main: 母親に電話してすぐ切る
+headline: 母親に電話してすぐ切る理由
+bottom_comment: ''
+cta_text: あなたのトラウマの解消法は？
+bgm_query: 21 Savage instrumental
+emphasis_words:
+- トラウマ
+- 母親
+- 電話
+- 愛してる
+- すぐ切る
+description: 21サヴェージがトラウマとの向き合い方について聞かれ、母親に電話をかけてすぐに切るという衝撃的かつユーモアのあるエピソードを明かします。
+scenes:
+- part: 1
+  start_sec: 4.2
+  end_sec: 25.5
+  duration_sec: 21.3
+  hook_start_sec: 15.51
+  hook_end_sec: 15.51
+dialogue:
+- time: 0:04〜0:04
+  start_sec: 0.0
+  end_sec: 4.23
+  en: Angele Charlamagne tha God We Are The
+  ja: アンジェラとシャーラメインだ俺たちは
+  annotation: ''
+- time: 0:04〜0:05
+  start_sec: 2.16
+  end_sec: 5.28
+  en: Breakfast Club we got a special guest in
+  ja: ブレックファスト・クラブスペシャルなゲストがいるぞ
+  annotation: ''
+- time: 0:04〜0:10
+  start_sec: 4.23
+  end_sec: 10.01
+  en: the building yes sir
+  ja: スタジオにねよろしく
+  annotation: ''
+- time: 0:05〜0:13
+  start_sec: 5.28
+  end_sec: 13.47
+  en: 21 savage present Jesus Christ though a
+  ja: 21サヴェージだ参上だそれにしても
+  annotation: ''
+- time: 0:10〜0:15
+  start_sec: 10.01
+  end_sec: 15.51
+  en: lot yeah how you deal with all this
+  ja: 色々と大変だったな数々の
+  annotation: ''
+- time: 0:13〜0:17
+  start_sec: 13.47
+  end_sec: 17.85
+  en: trauma I will call my mama
+  ja: トラウマにどう打ち勝つ？母親に電話して
+  annotation: ''
+- time: 0:15〜0:21
+  start_sec: 15.51
+  end_sec: 21.06
+  en: that's a beautiful man hi mama [ __ ] oh
+  ja: いい話だな『母さん愛してる』と
+  annotation: ''
+- time: 0:17〜0:23
+  start_sec: 17.85
+  end_sec: 23.61
+  en: and I hang up on my mama hang up on my
+  ja: 言って母親の電話をすぐ切るんだすぐ切る
+  annotation: ※愛してると伝え即切りして焦らせる
+- time: 0:21〜0:25
+  start_sec: 21.06
+  end_sec: 25.5
+  en: mom I've been Savin your mama probably
+  ja: マジでサヴェージだなお袋さん
+  annotation: ''
+- time: 0:23〜0:25
+  start_sec: 23.61
+  end_sec: 27.63
+  en: crying all morning man that's the most
+  ja: 朝から泣いてるぞ超ヤバいな
+  annotation: ''
