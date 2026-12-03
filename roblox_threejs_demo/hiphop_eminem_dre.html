@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIPHOP 3Dショート動画デモ：エミネム × Dr.ドレー</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0a0b0f;
+      color: #f3f5f8;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      gap: 28px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* 9:16 縦型ショート枠 */
+    .phone-frame {
+      position: relative;
+      width: 360px;
+      height: 640px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 0 2px #272c38;
+      flex-shrink: 0;
+    }
+
+    /* 書き出し専用モード (?export=1) */
+    body.export-mode {
+      padding: 0;
+      margin: 0;
+      gap: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    body.export-mode .panel,
+    body.export-mode .click-sound-hint,
+    body.export-mode .badge-top {
+      display: none !important;
+    }
+    body.export-mode .phone-frame {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    #stage {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 上部2段固定タイトル（YouTube Shorts UI回避位置） */
+    .top-title-wrap {
+      position: absolute;
+      top: 42px;
+      left: 12px;
+      right: 12px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .top-title-line1 {
+      display: inline-block;
+      background: #ffffff;
+      color: #111111;
+      font-size: 14.5px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 4px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.65);
+      letter-spacing: 0.02em;
+    }
+
+    .top-title-line2 {
+      display: inline-block;
+      background: linear-gradient(90deg, #e62e4d, #ff5e3a);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 4px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.75);
+      letter-spacing: 0.02em;
+    }
+
+    /* シーンバッジ */
+    .badge-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #d8dee9;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    /* ツッコミ吹き出し（シーン5等） */
+    .tsukkomi-box {
+      position: absolute;
+      top: 145px;
+      right: 14px;
+      background: #ffe047;
+      color: #111;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 2px solid #111;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+      transform: rotate(3deg) scale(0);
+      opacity: 0;
+      transition: transform 0.2s cubic-bezier(0.2, 1.3, 0.4, 1), opacity 0.2s;
+      pointer-events: none;
+      z-index: 13;
+    }
+
+    .tsukkomi-box.show {
+      transform: rotate(3deg) scale(1);
+      opacity: 1;
+    }
+
+    /* 下部メインテロップ */
+    .subtitle-overlay {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 72px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .subtitle-text {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.42;
+      color: #ffffff;
+      text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+         0px  4px 12px rgba(0,0,0,0.95);
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.36);
+      transition: transform 0.14s ease;
+    }
+
+    .subtitle-text .hl { color: #ffe047; }
+    .subtitle-text .red { color: #ff4d5a; }
+    .subtitle-text .gold { color: #ffd166; }
+
+    .click-sound-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 20;
+      cursor: pointer;
+      transition: opacity 0.25s;
+    }
+
+    .click-sound-hint span {
+      background: rgba(230, 46, 77, 0.94);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .click-sound-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .progress-bar-wrap {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 5px;
+      background: rgba(255,255,255,0.18);
+      z-index: 15;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff3b5c, #ffd166);
+    }
+
+    /* コントロールパネル */
+    .panel {
+      width: 360px;
+      background: #141720;
+      border: 1px solid #262c3a;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .panel h1 {
+      font-size: 16.5px;
+      line-height: 1.4;
+      color: #fff;
+    }
+
+    .panel .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .panel p.desc {
+      font-size: 12px;
+      color: #9ba5b8;
+      line-height: 1.6;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      background: #252c3d;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    button:hover { background: #333d54; }
+    button:active { transform: scale(0.97); }
+    button.primary { background: #e62e4d; }
+    button.primary:hover { background: #ff4262; }
+    button.sound-on { background: #2b7fff; }
+    button.record { background: #1e7e4e; width: 100%; }
+    button.record:hover { background: #249b5f; }
+    button.record.recording { background: #d92d20; animation: pulse 1s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .scene-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #1b202d;
+      font-size: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .scene-item:hover { background: #232a3b; }
+    .scene-item.active {
+      background: #2b2030;
+      border-color: #e62e4d;
+      color: #fff;
+    }
+
+    .scene-time {
+      color: #8b95a8;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+    }
+
+    .status-line {
+      font-size: 11.5px;
+      color: #8b95a8;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #262c3a;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <canvas id="stage"></canvas>
+    <div class="badge-top" id="sceneBadge">SCENE 1 / 8</div>
+
+    <div class="top-title-wrap">
+      <div class="top-title-line1">床に捨てられた1枚のデモCD</div>
+      <div class="top-title-line2">ドレーが10秒で叫んだ「今すぐ探せ！」</div>
+    </div>
+
+    <div class="click-sound-hint" id="clickSoundHint">
+      <span>🔊 タップしてナレーション＆ビートON</span>
+    </div>
+
+    <div class="tsukkomi-box" id="tsukkomiBox">※ドレー「バナナみたいだったｗ」</div>
+
+    <div class="subtitle-overlay">
+      <div class="subtitle-text" id="subtitleBox"></div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div>
+      <span class="tag">HIPHOP実話 × Three.js 3D</span>
+      <h1>エミネムを10秒で即決した伝説の夜</h1>
+    </div>
+    <p class="desc">
+      エミネム（黒パーカー→全身黄色ジャージ→白T＆金髪）とDr.ドレー（スキンヘッド・ヒゲ・ヘッドホン・金チェーン）をブロック3Dで再現。音ONで90s風HIPHOPビート連動！
+    </p>
+
+    <div class="btn-row">
+      <button class="primary" id="btnPlayPause">⏸ 一時停止</button>
+      <button id="btnRestart">↺ 最初から</button>
+      <button id="btnSound">🔇 音: OFF</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="record" id="btnRecord">🎥 9:16 3D映像を録画 (.webm)</button>
+    </div>
+
+    <div class="scene-list" id="sceneList"></div>
+
+    <div class="status-line">
+      <span id="timeLabel">0.0s / 61.6s</span>
+      <span>9:16 (720×1280)</span>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
+  <script>
+    // =========================================================
+    // 1. 台本＆シーン定義（ナレーション実測尺に完全同期：計61.6秒）
+    // =========================================================
+    const TOTAL_DURATION = 61.6;
+    const SCENES = [
+      {
+        id: 1, start: 0.0, end: 7.9,
+        title: "強フック：ドレーの叫び→床のCD",
+        html: '<span class="red">「今すぐ、こいつを探し出せ！」</span><br>床に捨てられた1枚のCDが歴史を変えた。'
+      },
+      {
+        id: 2, start: 7.9, end: 15.3,
+        title: "どん底：デトロイトの無名時代",
+        html: '1997年。家賃滞納で追い出された<br>デトロイトの無名な白人ラッパー。'
+      },
+      {
+        id: 3, start: 15.3, end: 22.8,
+        title: "奇跡の再生：Dr.ドレー",
+        html: '社長室の床に転がっていたデモCDを、<br>伝説の<span class="hl">ドクター・ドレー</span>が再生した。'
+      },
+      {
+        id: 4, start: 22.8, end: 30.1,
+        title: "10秒の衝撃：「今すぐ連れてこい！」",
+        html: 'わずか10秒後。ドレーは目を見開いて叫んだ。<br><span class="red">「今すぐこいつを連れてこい！」</span>'
+      },
+      {
+        id: 5, start: 30.1, end: 36.1,
+        title: "伝説の初対面：全身黄色ジャージ",
+        html: '呼び出されたエミネムは着る服がなく、<br><span class="hl">全身真っ黄色のジャージ</span>で現れたｗ',
+        tsukkomi: '※ドレー「バナナみたいだったｗ」'
+      },
+      {
+        id: 6, start: 36.1, end: 44.3,
+        title: "2秒で神曲『My Name Is』誕生",
+        html: 'だがビートを流した2秒後、<br>即興で生まれたのが伝説の<span class="hl">『My Name Is』</span>。'
+      },
+      {
+        id: 7, start: 44.3, end: 51.5,
+        title: "周囲の猛反対",
+        html: '周囲の重役は全員猛反対。<br>「白人ラッパーなんて<span class="red">絶対売れない</span>」'
+      },
+      {
+        id: 8, start: 51.5, end: 61.6,
+        title: "名言＆史上最も売れたラッパー誕生",
+        html: 'ドレーは一蹴した。<br><span class="gold">「紫の宇宙人でも関係ない。うまい奴が勝つ」</span><br>→ 史上最も売れたラッパー、誕生。'
+      }
+    ];
+
+    // ナレーション音声（audio/scene_1.mp3 〜 scene_8.mp3）
+    const narrationAudios = SCENES.map(s => {
+      const a = new Audio(`audio/scene_${s.id}.mp3`);
+      a.preload = "auto";
+      a.volume = 1.0;
+      return a;
+    });
+    let activeNarrationAudio = null;
+
+    function stopAllNarration() {
+      narrationAudios.forEach(a => {
+        a.pause();
+        a.currentTime = 0;
+      });
+      activeNarrationAudio = null;
+    }
+
+    function playNarrationForScene(idx, offsetSec = 0) {
+      stopAllNarration();
+      if (!soundEnabled) return;
+      const a = narrationAudios[idx];
+      if (!a) return;
+      a.currentTime = Math.max(0, offsetSec);
+      a.play().catch(() => {});
+      activeNarrationAudio = a;
+    }
+
+    // =========================================================
+    // 2. Web Audio API：90s HIPHOPビート＆効果音シンセ
+    // =========================================================
+    let audioCtx = null;
+    let soundEnabled = false;
+    let lastTriggeredScene = -1;
+    let lastBeatStep = -1;
+    const BPM = 92; // Boom Bap / 90s West Coast テンポ
+    const STEP_SEC = (60 / BPM) / 4; // 16分音符
+
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playKick(time) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(145, time);
+      osc.frequency.exponentialRampToValueAtTime(42, time + 0.14);
+      gain.gain.setValueAtTime(0.22, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(time); osc.stop(time + 0.24);
+    }
+
+    function playSnare(time) {
+      const bufferSize = audioCtx.sampleRate * 0.14;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "highpass"; filter.frequency.value = 900;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.13, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.14);
+      noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      noise.start(time);
+    }
+
+    function playHiHat(time, accent = false) {
+      const bufferSize = audioCtx.sampleRate * 0.04;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "highpass"; filter.frequency.value = 6500;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(accent ? 0.06 : 0.03, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.04);
+      noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      noise.start(time);
+    }
+
+    function playBassNote(time, freq) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, time);
+      gain.gain.setValueAtTime(0.11, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.28);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(time); osc.stop(time + 0.3);
+    }
+
+    function playImpactSE() {
+      if (!soundEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(120, now);
+      osc.frequency.exponentialRampToValueAtTime(34, now + 0.65);
+      gain.gain.setValueAtTime(0.32, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.72);
+    }
+
+    function playFunnyPopSE() {
+      if (!soundEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(680, now + 0.12);
+      gain.gain.setValueAtTime(0.24, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.18);
+    }
+
+    function triggerBeatForTime(t, sceneId) {
+      if (!soundEnabled || !audioCtx) return;
+      // Scene 1冒頭・Scene 3後半〜Scene 4・Scene 6・Scene 8でビートを薄く鳴らす
+      const beatActive = (sceneId === 1 && t < 2.2) || (sceneId === 3 && t > 16.5) || sceneId === 4 || sceneId === 6 || sceneId === 8;
+      if (!beatActive) return;
+
+      const step = Math.floor(t / STEP_SEC);
+      if (step === lastBeatStep) return;
+      lastBeatStep = step;
+
+      const s16 = step % 16;
+      const now = audioCtx.currentTime;
+      // 90s Boom Bap パターン
+      if (s16 === 0 || s16 === 7 || s16 === 10) playKick(now);
+      if (s16 === 4 || s16 === 12) playSnare(now);
+      if (s16 % 2 === 0) playHiHat(now, s16 % 4 === 0);
+      // ファンキーベースライン
+      if (s16 === 0) playBassNote(now, 65.41);  // C2
+      if (s16 === 6) playBassNote(now, 77.78);  // Eb2
+      if (s16 === 10) playBassNote(now, 87.31); // F2
+      if (s16 === 14) playBassNote(now, 73.42); // D2
+    }
+
+    // =========================================================
+    // 3. Three.js 基本セットアップ
+    // =========================================================
+    const canvas = document.getElementById("stage");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(720, 1280, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0d14);
+    scene.fog = new THREE.FogExp2(0x0b0d14, 0.024);
+
+    const camera = new THREE.PerspectiveCamera(46, 9 / 16, 0.1, 150);
+
+    // ライティング
+    const hemiLight = new THREE.HemisphereLight(0xdce8ff, 0x222633, 0.55);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    keyLight.position.set(8, 16, 10);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 1024;
+    keyLight.shadow.mapSize.height = 1024;
+    scene.add(keyLight);
+
+    const spotLight = new THREE.SpotLight(0xfff1cc, 2.2, 40, Math.PI / 5, 0.45);
+    spotLight.position.set(0, 10, 2);
+    spotLight.castShadow = true;
+    scene.add(spotLight);
+    scene.add(spotLight.target);
+
+    const accentLight = new THREE.PointLight(0xff2e54, 0, 20, 1.5);
+    accentLight.position.set(-4, 4, 2);
+    scene.add(accentLight);
+
+    const goldLight = new THREE.PointLight(0xffcf56, 0, 25, 1.2);
+    goldLight.position.set(0, 7, -2);
+    scene.add(goldLight);
+
+    // =========================================================
+    // 4. ラッパー用の表情・小道具テクスチャ生成（Canvas 2D）
+    // =========================================================
+    function createRapperFace(type, mood) {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+
+      const skin = type === "eminem" ? "#f4d7c1"
+                 : type === "dre"    ? "#7b4b2a"
+                 : "#e8c4a6";
+      ctx.fillStyle = skin;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // エミネム：青い目＋鋭い眉
+      if (type === "eminem") {
+        // 目
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(66, 98, 42, 24);
+        ctx.fillRect(148, 98, 42, 24);
+        ctx.fillStyle = "#3a86ff";
+        ctx.beginPath(); ctx.arc(88, 110, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(168, 110, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#111";
+        ctx.beginPath(); ctx.arc(88, 110, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(168, 110, 4.5, 0, Math.PI * 2); ctx.fill();
+
+        // 眉
+        ctx.strokeStyle = "#8d6e3f";
+        ctx.lineWidth = 10;
+        ctx.lineCap = "round";
+        if (mood === "awkward") {
+          ctx.beginPath(); ctx.moveTo(62, 88); ctx.lineTo(106, 82); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(194, 88); ctx.lineTo(150, 82); ctx.stroke();
+          // 苦笑い口
+          ctx.strokeStyle = "#2b1d14"; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.moveTo(98, 174); ctx.quadraticCurveTo(128, 166, 158, 176); ctx.stroke();
+        } else if (mood === "rap") {
+          ctx.beginPath(); ctx.moveTo(60, 80); ctx.lineTo(108, 92); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(196, 80); ctx.lineTo(148, 92); ctx.stroke();
+          // ラップで大きく開けた口
+          ctx.fillStyle = "#2b1216";
+          ctx.beginPath(); ctx.ellipse(128, 176, 28, 22, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(108, 158, 40, 10);
+        } else {
+          // シリアス / 自信
+          ctx.beginPath(); ctx.moveTo(60, 82); ctx.lineTo(108, 94); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(196, 82); ctx.lineTo(148, 94); ctx.stroke();
+          ctx.strokeStyle = "#2b1d14"; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(100, 174); ctx.lineTo(156, 170); ctx.stroke();
+        }
+      }
+
+      // ドクター・ドレー：アゴヒゲ＆口ヒゲ（ゴートイー）＋鋭い目
+      else if (type === "dre") {
+        // ヒゲ（口周り）
+        ctx.fillStyle = "#181412";
+        ctx.fillRect(82, 154, 92, 14); // 口ヒゲ
+        ctx.fillRect(88, 198, 80, 42); // アゴヒゲ
+        ctx.fillRect(82, 162, 14, 54);
+        ctx.fillRect(160, 162, 14, 54);
+
+        if (mood === "shock") {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(88, 108, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(168, 108, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#111";
+          ctx.beginPath(); ctx.arc(88, 108, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(168, 108, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#1a0b0b";
+          ctx.beginPath(); ctx.ellipse(128, 182, 22, 16, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (mood === "smirk") {
+          ctx.fillStyle = "#111";
+          ctx.fillRect(72, 102, 32, 12);
+          ctx.fillRect(152, 102, 32, 12);
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.arc(128, 174, 24, 0.1 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        } else {
+          // クール / 誇らしげ
+          ctx.fillStyle = "#111";
+          ctx.fillRect(70, 102, 34, 14);
+          ctx.fillRect(152, 102, 34, 14);
+          ctx.strokeStyle = "#111"; ctx.lineWidth = 9;
+          ctx.beginPath(); ctx.moveTo(64, 88); ctx.lineTo(108, 92); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(192, 88); ctx.lineTo(148, 92); ctx.stroke();
+          ctx.strokeStyle = "#e8d5c8"; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(104, 182); ctx.lineTo(152, 180); ctx.stroke();
+        }
+      }
+
+      // 重役たち：怒り顔
+      else {
+        ctx.fillStyle = "#111";
+        ctx.beginPath(); ctx.arc(88, 114, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(168, 114, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#333"; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(62, 84); ctx.lineTo(108, 102); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(194, 84); ctx.lineTo(148, 102); ctx.stroke();
+        ctx.beginPath(); ctx.arc(128, 192, 26, 1.15 * Math.PI, 1.85 * Math.PI); ctx.stroke();
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    const emFaces = {
+      serious: createRapperFace("eminem", "serious"),
+      awkward: createRapperFace("eminem", "awkward"),
+      rap:     createRapperFace("eminem", "rap")
+    };
+
+    const dreFaces = {
+      cool:  createRapperFace("dre", "cool"),
+      shock: createRapperFace("dre", "shock"),
+      smirk: createRapperFace("dre", "smirk")
+    };
+
+    const execFace = createRapperFace("exec", "angry");
+
+    // デモCDジャケットテクスチャ（SLIM SHADY EP風）
+    function createCDCoverTexture() {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#14161f";
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = "#e62e4d";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(10, 10, 236, 236);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 32px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("SLIM SHADY", 128, 95);
+      ctx.fillStyle = "#ffe047";
+      ctx.font = "900 44px sans-serif";
+      ctx.fillText("DEMO EP", 128, 152);
+      ctx.fillStyle = "#9aa4b8";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText("DETROIT - 1997", 128, 206);
+      return new THREE.CanvasTexture(c);
+    }
+
+    // 立ち退き通知ポスターテクスチャ
+    function createEvictionTexture() {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 320;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#f5f1e6";
+      ctx.fillRect(0, 0, 256, 320);
+      ctx.fillStyle = "#d92d20";
+      ctx.fillRect(14, 18, 228, 64);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 30px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("EVICTION", 128, 60);
+      ctx.fillStyle = "#111";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("立ち退き通知", 128, 130);
+      ctx.fillStyle = "#555";
+      for (let y = 170; y <= 260; y += 26) ctx.fillRect(36, y, 184, 8);
+      return new THREE.CanvasTexture(c);
+    }
+
+    // =========================================================
+    // 5. ラッパー専用 3Dキャラクタービルダー
+    // =========================================================
+    function buildEminem() {
+      const root = new THREE.Group();
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf4d7c1, roughness: 0.42 });
+      const torsoMat = new THREE.MeshStandardMaterial({ color: 0x1b1e24, roughness: 0.5 });
+      const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x1b1e24, roughness: 0.5 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1d222c, roughness: 0.6 });
+
+      // 胴体
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(1.12, 1.28, 0.6), torsoMat);
+      torso.position.y = 1.66;
+      torso.castShadow = true;
+      root.add(torso);
+
+      // 銀チェーン（白T覚醒時に表示）
+      const chainGroup = new THREE.Group();
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0xe6ecf5, metalness: 0.85, roughness: 0.18 });
+      const chainFront = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.04, 8, 20, Math.PI), silverMat);
+      chainFront.position.set(0, 2.22, 0.31);
+      chainFront.rotation.z = Math.PI;
+      chainGroup.add(chainFront);
+      root.add(chainGroup);
+
+      // 頭＋金髪＋着脱式フード
+      const headPivot = new THREE.Group();
+      headPivot.position.set(0, 2.34, 0);
+      const faceMat = new THREE.MeshStandardMaterial({ map: emFaces.serious, roughness: 0.38 });
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.76, 0.76), [skinMat, skinMat, skinMat, skinMat, faceMat, skinMat]);
+      head.position.y = 0.38;
+      head.castShadow = true;
+      headPivot.add(head);
+
+      // 金髪短髪ブロック（スリム・シェイディの象徴）
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0xf6df7b, roughness: 0.55 });
+      const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.22, 0.80), hairMat);
+      hairTop.position.set(0, 0.76, 0);
+      headPivot.add(hairTop);
+      const hairBack = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.45, 0.14), hairMat);
+      hairBack.position.set(0, 0.56, -0.36);
+      headPivot.add(hairBack);
+      const hairSideL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28, 0.60), hairMat);
+      hairSideL.position.set(-0.39, 0.62, -0.08);
+      const hairSideR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28, 0.60), hairMat);
+      hairSideR.position.set(0.39, 0.62, -0.08);
+      headPivot.add(hairSideL, hairSideR);
+
+      // 黒パーカーの背中に垂れたフード（頭の周りに黒枠が出ないように背中側だけ配置）
+      const hoodMat = new THREE.MeshStandardMaterial({ color: 0x16181f, roughness: 0.65 });
+      const hoodRest = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.36, 0.34), hoodMat);
+      hoodRest.position.set(0, 2.24, -0.44);
+      hoodRest.rotation.x = 0.25;
+      root.add(hoodRest);
+
+      root.add(headPivot);
+
+      // 腕
+      const leftArmPivot = new THREE.Group();
+      leftArmPivot.position.set(-0.78, 2.2, 0);
+      const leftUpper = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.65, 0.42), sleeveMat);
+      leftUpper.position.y = -0.26;
+      const leftFore = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.52, 0.38), skinMat);
+      leftFore.position.y = -0.82;
+      leftArmPivot.add(leftUpper, leftFore);
+      root.add(leftArmPivot);
+
+      const rightArmPivot = new THREE.Group();
+      rightArmPivot.position.set(0.78, 2.2, 0);
+      const rightUpper = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.65, 0.42), sleeveMat);
+      rightUpper.position.y = -0.26;
+      const rightFore = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.52, 0.38), skinMat);
+      rightFore.position.y = -0.82;
+
+      // 手持ちマイク（覚醒＆ラスト用）
+      const micGroup = new THREE.Group();
+      const micHandle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.06, 0.045, 0.48, 10),
+        new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.6, roughness: 0.3 })
+      );
+      const micHead = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 12, 12),
+        new THREE.MeshStandardMaterial({ color: 0xbcc5d3, metalness: 0.8, roughness: 0.25 })
+      );
+      micHead.position.y = 0.26;
+      micGroup.add(micHandle, micHead);
+      micGroup.position.set(0, -1.05, 0.22);
+      micGroup.rotation.x = Math.PI / 2.2;
+      rightArmPivot.add(rightUpper, rightFore, micGroup);
+      root.add(rightArmPivot);
+
+      // 脚
+      const leftLegPivot = new THREE.Group();
+      leftLegPivot.position.set(-0.28, 1.02, 0);
+      const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.02, 0.48), pantsMat);
+      leftLeg.position.y = -0.51;
+      leftLegPivot.add(leftLeg);
+      root.add(leftLegPivot);
+
+      const rightLegPivot = new THREE.Group();
+      rightLegPivot.position.set(0.28, 1.02, 0);
+      const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.02, 0.48), pantsMat);
+      rightLeg.position.y = -0.51;
+      rightLegPivot.add(rightLeg);
+      root.add(rightLegPivot);
+
+      return {
+        root, headPivot, faceMat, leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot,
+        setOutfit(mode) {
+          if (mode === "hoodie") {
+            torsoMat.color.setHex(0x1b1e24);
+            sleeveMat.color.setHex(0x1b1e24);
+            pantsMat.color.setHex(0x1d222c);
+            leftFore.material = sleeveMat;
+            rightFore.material = sleeveMat;
+            hoodRest.visible = true;
+            chainGroup.visible = false;
+            micGroup.visible = false;
+          } else if (mode === "yellow") {
+            // 伝説の全身真っ黄色ジャージ！
+            torsoMat.color.setHex(0xffd60a);
+            sleeveMat.color.setHex(0xffd60a);
+            pantsMat.color.setHex(0xffd60a);
+            leftFore.material = sleeveMat;
+            rightFore.material = sleeveMat;
+            hoodRest.visible = false;
+            chainGroup.visible = false;
+            micGroup.visible = false;
+          } else if (mode === "whiteT") {
+            // 覚醒後：白オーバーサイズT＋金髪＋銀チェーン＋マイク
+            torsoMat.color.setHex(0xf5f7fa);
+            sleeveMat.color.setHex(0xf5f7fa);
+            pantsMat.color.setHex(0x2b3648);
+            leftFore.material = skinMat;
+            rightFore.material = skinMat;
+            hoodRest.visible = false;
+            chainGroup.visible = true;
+            micGroup.visible = true;
+          }
+        },
+        setMood(m) {
+          faceMat.map = emFaces[m];
+          faceMat.needsUpdate = true;
+        }
+      };
+    }
+
+    function buildDrDre() {
+      const root = new THREE.Group();
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0x7b4b2a, roughness: 0.4 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.45 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1b1f27, roughness: 0.55 });
+
+      // ガタイの良い胴体（少し幅広）
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(1.26, 1.32, 0.66), shirtMat);
+      torso.position.y = 1.68;
+      torso.castShadow = true;
+      root.add(torso);
+
+      // 極太ゴールドチェーン
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xffc300, metalness: 0.9, roughness: 0.16 });
+      const chain = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.055, 8, 22, Math.PI), goldMat);
+      chain.position.set(0, 2.25, 0.35);
+      chain.rotation.z = Math.PI;
+      root.add(chain);
+
+      // 頭（スキンヘッド＋大型スタジオヘッドホン）
+      const headPivot = new THREE.Group();
+      headPivot.position.set(0, 2.38, 0);
+      const faceMat = new THREE.MeshStandardMaterial({ map: dreFaces.cool, roughness: 0.35 });
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.78, 0.78), [skinMat, skinMat, skinMat, skinMat, faceMat, skinMat]);
+      head.position.y = 0.39;
+      head.castShadow = true;
+      headPivot.add(head);
+
+      // スタジオヘッドホン（Beats風の赤アクセント付き）
+      const hpMat = new THREE.MeshStandardMaterial({ color: 0x1a1c22, metalness: 0.4, roughness: 0.3 });
+      const hpAccent = new THREE.MeshStandardMaterial({ color: 0xe62e4d, roughness: 0.3 });
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.055, 8, 20, Math.PI), hpMat);
+      band.position.set(0, 0.46, 0);
+      const earL = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 14), hpMat);
+      earL.rotation.z = Math.PI / 2; earL.position.set(-0.44, 0.38, 0);
+      const earR = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 14), hpMat);
+      earR.rotation.z = Math.PI / 2; earR.position.set(0.44, 0.38, 0);
+      const ringL = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.14, 12), hpAccent);
+      ringL.rotation.z = Math.PI / 2; ringL.position.set(-0.45, 0.38, 0);
+      const ringR = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.14, 12), hpAccent);
+      ringR.rotation.z = Math.PI / 2; ringR.position.set(0.45, 0.38, 0);
+      headPivot.add(band, earL, earR, ringL, ringR);
+      root.add(headPivot);
+
+      // 腕
+      const leftArmPivot = new THREE.Group();
+      leftArmPivot.position.set(-0.84, 2.22, 0);
+      const lTop = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.52, 0.46), shirtMat);
+      lTop.position.y = -0.22;
+      const lLow = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.65, 0.42), skinMat);
+      lLow.position.y = -0.78;
+      leftArmPivot.add(lTop, lLow);
+      root.add(leftArmPivot);
+
+      const rightArmPivot = new THREE.Group();
+      rightArmPivot.position.set(0.84, 2.22, 0);
+      const rTop = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.52, 0.46), shirtMat);
+      rTop.position.y = -0.22;
+      const rLow = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.65, 0.42), skinMat);
+      rLow.position.y = -0.78;
+      rightArmPivot.add(rTop, rLow);
+      root.add(rightArmPivot);
+
+      // 脚
+      const leftLegPivot = new THREE.Group();
+      leftLegPivot.position.set(-0.30, 1.02, 0);
+      const lLeg = new THREE.Mesh(new THREE.BoxGeometry(0.50, 1.02, 0.52), pantsMat);
+      lLeg.position.y = -0.51;
+      leftLegPivot.add(lLeg);
+      root.add(leftLegPivot);
+
+      const rightLegPivot = new THREE.Group();
+      rightLegPivot.position.set(0.30, 1.02, 0);
+      const rLeg = new THREE.Mesh(new THREE.BoxGeometry(0.50, 1.02, 0.52), pantsMat);
+      rLeg.position.y = -0.51;
+      rightLegPivot.add(rLeg);
+      root.add(rightLegPivot);
+
+      root.scale.setScalar(1.06); // エミネムより少し背が高い
+
+      return {
+        root, headPivot, faceMat, leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot,
+        setMood(m) {
+          faceMat.map = dreFaces[m];
+          faceMat.needsUpdate = true;
+        }
+      };
+    }
+
+    function buildExecutive(tieColor = 0xb81d24) {
+      const root = new THREE.Group();
+      const suitMat = new THREE.MeshStandardMaterial({ color: 0x161922, roughness: 0.6 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xe8c4a6, roughness: 0.45 });
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(1.14, 1.28, 0.6), suitMat);
+      torso.position.y = 1.66;
+      root.add(torso);
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.85, 0.63), new THREE.MeshStandardMaterial({ color: tieColor }));
+      tie.position.y = 1.68;
+      root.add(tie);
+
+      const headPivot = new THREE.Group();
+      headPivot.position.set(0, 2.34, 0);
+      const head = new THREE.Mesh(
+        new THREE.BoxGeometry(0.74, 0.74, 0.74),
+        [skinMat, skinMat, skinMat, skinMat, new THREE.MeshStandardMaterial({ map: execFace }), skinMat]
+      );
+      head.position.y = 0.37;
+      headPivot.add(head);
+      root.add(headPivot);
+
+      const lArm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.15, 0.40), suitMat);
+      lArm.position.set(-0.76, 1.65, 0);
+      const rArm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.15, 0.40), suitMat);
+      rArm.position.set(0.76, 1.65, 0);
+      const lLeg = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.02, 0.48), suitMat);
+      lLeg.position.set(-0.28, 0.51, 0);
+      const rLeg = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.02, 0.48), suitMat);
+      rLeg.position.set(0.28, 0.51, 0);
+      root.add(lArm, rArm, lLeg, rLeg);
+
+      return { root, headPivot };
+    }
+
+    // =========================================================
+    // 6. 各シーンの3Dセット構築
+    // =========================================================
+    // 共通の床
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(60, 60),
+      new THREE.MeshStandardMaterial({ color: 0x1d212b, roughness: 0.75 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // --- セットA：床のデモCD（Scene 1） ---
+    const cdSet = new THREE.Group();
+    const cdCase = new THREE.Mesh(
+      new THREE.BoxGeometry(1.4, 0.12, 1.4),
+      new THREE.MeshStandardMaterial({ map: createCDCoverTexture(), roughness: 0.2, metalness: 0.15 })
+    );
+    cdCase.position.set(0, 0.06, 0);
+    cdCase.rotation.y = 0.3;
+    cdCase.castShadow = true;
+    cdSet.add(cdCase);
+
+    const cdDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.58, 0.58, 0.03, 28),
+      new THREE.MeshStandardMaterial({ color: 0xcce8ff, metalness: 0.95, roughness: 0.12 })
+    );
+    cdDisc.position.set(0.85, 0.02, 0.35);
+    cdSet.add(cdDisc);
+
+    // 周囲の段ボール（ガレージ感）
+    const boxMat = new THREE.MeshStandardMaterial({ color: 0x8d6748, roughness: 0.85 });
+    [[-3.2, 0.8, -2.5], [3.0, 0.6, -2.8], [-2.8, 0.6, 1.8]].forEach(([x, y, z]) => {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(1.6, y * 2, 1.6), boxMat);
+      b.position.set(x, y, z);
+      b.castShadow = true;
+      cdSet.add(b);
+    });
+    scene.add(cdSet);
+
+    // --- セットB：デトロイトの暗い部屋（Scene 2） ---
+    const roomSet = new THREE.Group();
+    const backWall = new THREE.Mesh(
+      new THREE.BoxGeometry(14, 8, 0.4),
+      new THREE.MeshStandardMaterial({ color: 0x2a2e38, roughness: 0.9 })
+    );
+    backWall.position.set(0, 4, -3.5);
+    roomSet.add(backWall);
+
+    const evictionPoster = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.4, 1.8),
+      new THREE.MeshStandardMaterial({ map: createEvictionTexture(), roughness: 0.7 })
+    );
+    evictionPoster.position.set(-2.0, 3.2, -3.28);
+    evictionPoster.rotation.z = 0.08;
+    roomSet.add(evictionPoster);
+
+    const desk = new THREE.Mesh(
+      new THREE.BoxGeometry(3.2, 1.4, 1.4),
+      new THREE.MeshStandardMaterial({ color: 0x4a3728, roughness: 0.8 })
+    );
+    desk.position.set(0, 0.7, -1.2);
+    desk.castShadow = true;
+    roomSet.add(desk);
+
+    const notebook = new THREE.Mesh(
+      new THREE.BoxGeometry(0.85, 0.06, 0.65),
+      new THREE.MeshStandardMaterial({ color: 0xf4f1de })
+    );
+    notebook.position.set(0, 1.43, -1.0);
+    roomSet.add(notebook);
+
+    // 床の丸めた紙くず
+    const paperMat = new THREE.MeshStandardMaterial({ color: 0xe6e2d3, roughness: 0.9 });
+    [[-1.8, 0.12, 0.4], [1.6, 0.12, 0.1], [-1.2, 0.12, 1.0], [1.9, 0.12, 0.9], [0.5, 0.12, 0.7]].forEach(([x, y, z]) => {
+      const ball = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14, 0), paperMat);
+      ball.position.set(x, y, z);
+      roomSet.add(ball);
+    });
+    scene.add(roomSet);
+
+    // --- セットC：LAの豪華スタジオ＆イコライザー（Scene 3〜6） ---
+    const studioSet = new THREE.Group();
+    const studioWall = new THREE.Mesh(
+      new THREE.BoxGeometry(18, 9, 0.4),
+      new THREE.MeshStandardMaterial({ color: 0x161924, roughness: 0.85 })
+    );
+    studioWall.position.set(0, 4.5, -5.0);
+    studioSet.add(studioWall);
+
+    // ミキサー卓
+    const consoleBase = new THREE.Mesh(
+      new THREE.BoxGeometry(5.2, 1.35, 1.8),
+      new THREE.MeshStandardMaterial({ color: 0x202532, roughness: 0.4, metalness: 0.3 })
+    );
+    consoleBase.position.set(0, 0.68, -0.8);
+    consoleBase.castShadow = true;
+    studioSet.add(consoleBase);
+
+    // LEDボタン群（点滅用）
+    const ledMeshes = [];
+    for (let i = 0; i < 12; i++) {
+      const ledMat = new THREE.MeshStandardMaterial({
+        color: i % 2 === 0 ? 0xff2e54 : 0x2ec4b6,
+        emissive: 0x000000
+      });
+      const led = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.16), ledMat);
+      led.position.set(-2.0 + i * 0.36, 1.40, -0.5 + (i % 2) * 0.25);
+      studioSet.add(led);
+      ledMeshes.push(led);
+    }
+
+    // 大型モニタースピーカー×2
+    [-3.6, 3.6].forEach((sx) => {
+      const spk = new THREE.Mesh(
+        new THREE.BoxGeometry(1.2, 2.2, 1.1),
+        new THREE.MeshStandardMaterial({ color: 0x11131a, roughness: 0.5 })
+      );
+      spk.position.set(sx, 1.9, -2.2);
+      studioSet.add(spk);
+      const cone = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.38, 0.38, 0.08, 16),
+        new THREE.MeshStandardMaterial({ color: 0xffc300, roughness: 0.3 })
+      );
+      cone.rotation.x = Math.PI / 2;
+      cone.position.set(sx, 2.2, -1.63);
+      studioSet.add(cone);
+    });
+
+    // ビート連動イコライザーバー（Scene 6で激しく光って上下）
+    const eqBars = [];
+    const eqGroup = new THREE.Group();
+    for (let i = 0; i < 12; i++) {
+      const barMat = new THREE.MeshStandardMaterial({
+        color: i % 2 === 0 ? 0xff3b5c : 0xffd166,
+        emissive: i % 2 === 0 ? 0xff1e44 : 0xffb703,
+        emissiveIntensity: 0.85
+      });
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.0, 0.2), barMat);
+      bar.position.set(-3.3 + i * 0.6, 1.0, -4.5);
+      eqGroup.add(bar);
+      eqBars.push(bar);
+    }
+    studioSet.add(eqGroup);
+    scene.add(studioSet);
+
+    // --- セットD：ラストの金色スポット柱（Scene 8） ---
+    const stageBeam = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.4, 3.6, 12, 24, 1, true),
+      new THREE.MeshBasicMaterial({
+        color: 0xffd166,
+        transparent: true,
+        opacity: 0.14,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      })
+    );
+    stageBeam.position.set(0, 6, -1.5);
+    scene.add(stageBeam);
+
+    // =========================================================
+    // 7. キャラクター生成＆配置
+    // =========================================================
+    const eminem = buildEminem();
+    scene.add(eminem.root);
+
+    const dre = buildDrDre();
+    scene.add(dre.root);
+
+    const execs = [
+      buildExecutive(0xb81d24),
+      buildExecutive(0x1d4ed8),
+      buildExecutive(0x6b7280),
+      buildExecutive(0xb81d24)
+    ];
+    execs.forEach((ex, i) => {
+      ex.root.position.set(-3.0 + i * 2.0, 0, -1.5);
+      scene.add(ex.root);
+    });
+
+    // =========================================================
+    // 8. シーンごとのアニメーション更新
+    // =========================================================
+    let currentTime = 0;
+    let isPlaying = true;
+    let lastTimestamp = performance.now();
+
+    function resetCharPose(c) {
+      c.headPivot.rotation.set(0, 0, 0);
+      c.leftArmPivot.rotation.set(0, 0, 0);
+      c.rightArmPivot.rotation.set(0, 0, 0);
+      c.leftLegPivot.rotation.set(0, 0, 0);
+      c.rightLegPivot.rotation.set(0, 0, 0);
+    }
+
+    function updateSceneAt(t) {
+      let idx = SCENES.findIndex(s => t >= s.start && t < s.end);
+      if (idx === -1) idx = SCENES.length - 1;
+      const sc = SCENES[idx];
+
+      if (idx !== lastTriggeredScene) {
+        lastTriggeredScene = idx;
+        if (sc.id === 1 || sc.id === 4 || sc.id === 8) playImpactSE();
+        if (sc.id === 5) playFunnyPopSE();
+        playNarrationForScene(idx, t - sc.start);
+        updateUIForScene(idx);
+      }
+
+      triggerBeatForTime(t, sc.id);
+
+      const localT = t - sc.start;
+      const ratio = Math.min(1, Math.max(0, localT / (sc.end - sc.start)));
+
+      // 一旦すべてのセット＆キャラを非表示
+      cdSet.visible = false;
+      roomSet.visible = false;
+      studioSet.visible = false;
+      eqGroup.visible = false;
+      stageBeam.visible = false;
+      eminem.root.visible = false;
+      dre.root.visible = false;
+      execs.forEach(e => e.root.visible = false);
+      accentLight.intensity = 0;
+      goldLight.intensity = 0;
+
+      // ビートの脈動値（0〜1）
+      const beatPulse = Math.pow(Math.max(0, Math.cos((t / (60 / BPM)) * Math.PI * 2)), 4);
+
+      // ---------- SCENE 1: コールドオープン強フック（叫ぶドレー → 床のデモCD） ----------
+      if (sc.id === 1) {
+        if (localT < 2.2) {
+          // 0.0〜2.2秒：いきなり叫ぶDr.ドレーの衝撃カット！
+          studioSet.visible = true;
+          dre.root.visible = true;
+          dre.setMood("shock");
+          resetCharPose(dre);
+
+          scene.background.setHex(0x1b0b12);
+          scene.fog.color.setHex(0x1b0b12);
+          hemiLight.intensity = 0.55;
+          keyLight.intensity = 1.0;
+          accentLight.intensity = 3.0;
+          accentLight.position.set(0, 4, 2);
+
+          dre.root.position.set(0, 0, -2.0);
+          dre.root.rotation.set(0, 0, 0);
+          dre.leftArmPivot.rotation.z = -1.1; dre.leftArmPivot.rotation.x = -1.2;
+          dre.rightArmPivot.rotation.z = 1.1; dre.rightArmPivot.rotation.x = -1.2;
+
+          const shake = (Math.random() - 0.5) * 0.14;
+          const r1 = localT / 2.2;
+          camera.position.set(shake, 2.8 + shake, THREE.MathUtils.lerp(1.4, 0.35, r1));
+          camera.lookAt(0, 2.75, -2.0);
+        } else {
+          // 2.2〜7.9秒：暗いガレージの床に光る1枚のデモCDへ急降下ズーム
+          cdSet.visible = true;
+          scene.background.setHex(0x090b10);
+          scene.fog.color.setHex(0x090b10);
+          hemiLight.intensity = 0.28;
+          keyLight.intensity = 0.4;
+          spotLight.color.setHex(0xfff1cc);
+          spotLight.intensity = 3.5;
+          spotLight.position.set(0, 8, 1);
+          spotLight.target.position.set(0, 0, 0);
+
+          const r2 = (localT - 2.2) / (sc.end - sc.start - 2.2);
+          cdDisc.rotation.y = t * 1.6;
+          camera.position.set(
+            THREE.MathUtils.lerp(1.6, 0.35, r2),
+            THREE.MathUtils.lerp(5.5, 1.35, r2),
+            THREE.MathUtils.lerp(4.0, 1.5, r2)
+          );
+          camera.lookAt(0.15, 0.08, 0.1);
+        }
+      }
+
+      // ---------- SCENE 2: デトロイトの暗い部屋（無名時代） ----------
+      else if (sc.id === 2) {
+        roomSet.visible = true;
+        eminem.root.visible = true;
+        eminem.setOutfit("hoodie");
+        eminem.setMood("serious");
+        resetCharPose(eminem);
+
+        scene.background.setHex(0x101116);
+        scene.fog.color.setHex(0x101116);
+        hemiLight.intensity = 0.32;
+        keyLight.intensity = 0.45;
+        spotLight.intensity = 2.0;
+        spotLight.color.setHex(0xffc98b);
+        spotLight.position.set(0, 6.5, -0.5);
+        spotLight.target.position.set(0, 1.5, -1.2);
+
+        eminem.root.position.set(0, 0, -2.2);
+        eminem.root.rotation.set(0, 0, 0);
+        eminem.headPivot.rotation.x = 0.35;
+        eminem.rightArmPivot.rotation.x = -0.85 + Math.sin(t * 14) * 0.14; // リリック書き殴り
+        eminem.leftArmPivot.rotation.x = -0.75;
+
+        camera.position.set(
+          THREE.MathUtils.lerp(2.4, -1.6, ratio),
+          THREE.MathUtils.lerp(2.8, 2.3, ratio),
+          THREE.MathUtils.lerp(2.6, 1.6, ratio)
+        );
+        camera.lookAt(0, 2.1, -1.8);
+      }
+
+      // ---------- SCENE 3: ドレーがスタジオで再生 ----------
+      else if (sc.id === 3) {
+        studioSet.visible = true;
+        dre.root.visible = true;
+        dre.setMood("cool");
+        resetCharPose(dre);
+
+        scene.background.setHex(0x0d101b);
+        scene.fog.color.setHex(0x0d101b);
+        hemiLight.intensity = 0.55;
+        keyLight.intensity = 0.85;
+        spotLight.color.setHex(0xffffff);
+        spotLight.intensity = 1.6;
+        spotLight.position.set(0, 9, 2);
+        spotLight.target.position.set(0, 1.5, -1.5);
+
+        dre.root.position.set(0, 0, -2.1);
+        dre.root.rotation.set(0, 0, 0);
+
+        const pressed = localT > 1.1;
+        dre.rightArmPivot.rotation.x = pressed ? -0.95 : THREE.MathUtils.lerp(0, -0.95, Math.min(1, localT));
+        dre.headPivot.rotation.x = pressed ? 0.18 + beatPulse * 0.15 : 0.25;
+
+        ledMeshes.forEach((led, i) => {
+          led.material.emissive.setHex(pressed ? (i % 2 === 0 ? 0xff2e54 : 0x2ec4b6) : 0x000000);
+          led.material.emissiveIntensity = pressed ? (0.4 + beatPulse * 1.1) : 0;
+        });
+
+        camera.position.set(
+          THREE.MathUtils.lerp(3.2, 1.6, ratio),
+          THREE.MathUtils.lerp(3.2, 2.6, ratio),
+          THREE.MathUtils.lerp(3.5, 2.0, ratio)
+        );
+        camera.lookAt(0, 1.9, -1.4);
+      }
+
+      // ---------- SCENE 4: 10秒の衝撃「今すぐ探せ！」 ----------
+      else if (sc.id === 4) {
+        studioSet.visible = true;
+        dre.root.visible = true;
+        dre.setMood("shock");
+        resetCharPose(dre);
+
+        scene.background.setHex(0x160d18);
+        scene.fog.color.setHex(0x160d18);
+        hemiLight.intensity = 0.5;
+        keyLight.intensity = 0.9;
+        accentLight.intensity = 2.4;
+
+        dre.root.position.set(0, 0, -2.0);
+        dre.root.rotation.set(0, 0, 0);
+        // 両手でヘッドホンを押さえて驚愕
+        dre.leftArmPivot.rotation.z = -1.1; dre.leftArmPivot.rotation.x = -1.2;
+        dre.rightArmPivot.rotation.z = 1.1; dre.rightArmPivot.rotation.x = -1.2;
+
+        ledMeshes.forEach((led, i) => {
+          led.material.emissive.setHex(i % 2 === 0 ? 0xff2e54 : 0xffd166);
+          led.material.emissiveIntensity = 0.7 + beatPulse * 1.2;
+        });
+
+        const shake = localT < 0.8 ? (Math.random() - 0.5) * 0.16 : 0;
+        camera.position.set(
+          shake,
+          2.85 + shake,
+          THREE.MathUtils.lerp(2.2, 0.25, Math.min(1, ratio * 1.4))
+        );
+        camera.lookAt(0, 2.75, -2.0);
+      }
+
+      // ---------- SCENE 5: 伝説の初対面（全身真っ黄色のジャージｗ） ----------
+      else if (sc.id === 5) {
+        studioSet.visible = true;
+        eminem.root.visible = true;
+        dre.root.visible = true;
+
+        eminem.setOutfit("yellow");
+        eminem.setMood("awkward");
+        resetCharPose(eminem);
+
+        dre.setMood("smirk");
+        resetCharPose(dre);
+
+        scene.background.setHex(0x161b26);
+        scene.fog.color.setHex(0x161b26);
+        hemiLight.intensity = 0.8;
+        keyLight.intensity = 1.05;
+        spotLight.intensity = 1.4;
+
+        // 全身真っ黄色のエミネムが中央にドーンと立つ
+        eminem.root.position.set(-0.65, 0, -2.4);
+        eminem.root.rotation.set(0, 0.25, 0);
+        eminem.headPivot.rotation.z = Math.sin(localT * 3) * 0.08;
+
+        // 横でドレーが苦笑い
+        dre.root.position.set(1.25, 0, -2.1);
+        dre.root.rotation.set(0, -0.55, 0);
+        dre.headPivot.rotation.y = -0.2;
+
+        camera.position.set(
+          THREE.MathUtils.lerp(-0.4, 0.2, ratio),
+          2.1,
+          THREE.MathUtils.lerp(3.2, 2.2, ratio)
+        );
+        camera.lookAt(0.1, 1.9, -2.3);
+      }
+
+      // ---------- SCENE 6: 2秒で神曲『My Name Is』誕生 ----------
+      else if (sc.id === 6) {
+        studioSet.visible = true;
+        eqGroup.visible = true;
+        eminem.root.visible = true;
+        eminem.setOutfit("whiteT");
+        eminem.setMood("rap");
+        resetCharPose(eminem);
+
+        scene.background.setHex(0x120e1c);
+        scene.fog.color.setHex(0x120e1c);
+        hemiLight.intensity = 0.55;
+        keyLight.intensity = 0.9;
+        accentLight.intensity = 1.8 + beatPulse * 1.5;
+
+        eminem.root.position.set(0, 0, -2.2);
+        eminem.root.rotation.set(0, Math.sin(t * 2.5) * 0.18, 0);
+
+        // ビートに合わせてノリノリでラップ！
+        eminem.headPivot.rotation.x = -0.05 + beatPulse * 0.26;
+        eminem.rightArmPivot.rotation.x = -1.35 + beatPulse * 0.15; // マイクを口元へ
+        eminem.leftArmPivot.rotation.x = -0.9 + Math.sin(t * 9) * 0.45; // 左手でリズム刻む
+
+        // イコライザーバーをビート連動で上下
+        eqBars.forEach((bar, i) => {
+          const h = 0.8 + Math.abs(Math.sin(t * 7 + i * 0.8)) * (2.5 + beatPulse * 3.0);
+          bar.scale.y = h;
+          bar.position.y = h * 0.5 + 0.5;
+        });
+
+        camera.position.set(
+          Math.sin(localT * 1.2) * 1.6,
+          2.35 + beatPulse * 0.08,
+          THREE.MathUtils.lerp(2.2, 1.0, ratio)
+        );
+        camera.lookAt(0, 2.25, -2.2);
+      }
+
+      // ---------- SCENE 7: 重役たちの猛反対 ----------
+      else if (sc.id === 7) {
+        scene.background.setHex(0x190b0f);
+        scene.fog.color.setHex(0x190b0f);
+        hemiLight.intensity = 0.35;
+        keyLight.intensity = 0.65;
+        accentLight.intensity = 2.6;
+        accentLight.position.set(0, 5, 2);
+
+        execs.forEach((ex, i) => {
+          ex.root.visible = true;
+          ex.headPivot.rotation.y = Math.sin(t * 10 + i * 0.7) * 0.45; // 首をブンブン横に振る
+        });
+
+        camera.position.set(
+          THREE.MathUtils.lerp(-3.2, 3.2, ratio),
+          2.55,
+          2.2
+        );
+        camera.lookAt(THREE.MathUtils.lerp(-2.5, 2.5, ratio), 2.3, -1.5);
+      }
+
+      // ---------- SCENE 8: 名言＆史上最も売れたラッパー誕生 ----------
+      else if (sc.id === 8) {
+        stageBeam.visible = true;
+        eminem.root.visible = true;
+        dre.root.visible = true;
+
+        eminem.setOutfit("whiteT");
+        eminem.setMood("serious");
+        resetCharPose(eminem);
+
+        dre.setMood("cool");
+        resetCharPose(dre);
+
+        scene.background.setHex(0x090a10);
+        scene.fog.color.setHex(0x090a10);
+        hemiLight.intensity = 0.45;
+        keyLight.intensity = 0.9;
+        goldLight.intensity = 3.2;
+        spotLight.color.setHex(0xffe6a3);
+        spotLight.intensity = 2.8;
+        spotLight.position.set(0, 11, 2);
+        spotLight.target.position.set(0, 1.8, -1.5);
+
+        // 中央でマイクを掲げるエミネム
+        eminem.root.position.set(-0.75, 0, -1.5);
+        eminem.root.rotation.set(0, 0.15, 0);
+        eminem.rightArmPivot.rotation.x = -2.35; // マイクを高く掲げる！
+        eminem.headPivot.rotation.x = -0.1 + beatPulse * 0.08;
+
+        // 隣で堂々と頷くドレー
+        dre.root.position.set(0.9, 0, -1.7);
+        dre.root.rotation.set(0, -0.18, 0);
+        dre.headPivot.rotation.x = Math.sin(localT * 3.5) * 0.12;
+        dre.leftArmPivot.rotation.x = -0.6;
+        dre.rightArmPivot.rotation.x = -0.6;
+
+        camera.position.set(
+          THREE.MathUtils.lerp(0, 0.6, ratio),
+          THREE.MathUtils.lerp(2.0, 2.8, ratio),
+          THREE.MathUtils.lerp(2.6, 5.4, ratio)
+        );
+        camera.lookAt(0.05, 2.2, -1.6);
+      }
+    }
+
+    // =========================================================
+    // 9. UI連携＆録画機能＆メインループ
+    // =========================================================
+    const subtitleBox = document.getElementById("subtitleBox");
+    const sceneBadge = document.getElementById("sceneBadge");
+    const tsukkomiBox = document.getElementById("tsukkomiBox");
+    const progressFill = document.getElementById("progressFill");
+    const timeLabel = document.getElementById("timeLabel");
+    const sceneListEl = document.getElementById("sceneList");
+
+    SCENES.forEach((s, idx) => {
+      const div = document.createElement("div");
+      div.className = "scene-item";
+      div.innerHTML = `<span>#${s.id} ${s.title}</span><span class="scene-time">${s.start.toFixed(1)}s</span>`;
+      div.addEventListener("click", () => {
+        currentTime = s.start + 0.01;
+        lastTriggeredScene = -1;
+        lastBeatStep = -1;
+        updateSceneAt(currentTime);
+        renderer.render(scene, camera);
+      });
+      sceneListEl.appendChild(div);
+    });
+
+    function updateUIForScene(idx) {
+      const sc = SCENES[idx];
+      sceneBadge.textContent = `SCENE ${sc.id} / ${SCENES.length}`;
+      subtitleBox.innerHTML = sc.html;
+      subtitleBox.style.transform = "scale(1.06)";
+      setTimeout(() => { subtitleBox.style.transform = "scale(1)"; }, 120);
+
+      if (sc.tsukkomi) {
+        tsukkomiBox.textContent = sc.tsukkomi;
+        tsukkomiBox.classList.add("show");
+      } else {
+        tsukkomiBox.classList.remove("show");
+      }
+
+      Array.from(sceneListEl.children).forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+    }
+
+    document.getElementById("btnPlayPause").addEventListener("click", (e) => {
+      isPlaying = !isPlaying;
+      e.target.textContent = isPlaying ? "⏸ 一時停止" : "▶ 再生";
+      lastTimestamp = performance.now();
+      if (!isPlaying && activeNarrationAudio) {
+        activeNarrationAudio.pause();
+      } else if (isPlaying && soundEnabled && activeNarrationAudio) {
+        activeNarrationAudio.play().catch(() => {});
+      }
+    });
+
+    document.getElementById("btnRestart").addEventListener("click", () => {
+      currentTime = 0;
+      lastTriggeredScene = -1;
+      lastBeatStep = -1;
+      isPlaying = true;
+      document.getElementById("btnPlayPause").textContent = "⏸ 一時停止";
+    });
+
+    const btnSound = document.getElementById("btnSound");
+    const clickSoundHint = document.getElementById("clickSoundHint");
+
+    function enableSoundAndRestart() {
+      initAudio();
+      soundEnabled = true;
+      btnSound.textContent = "🔊 音: ON (ナレーション＋ビート)";
+      btnSound.classList.add("sound-on");
+      clickSoundHint.classList.add("hidden");
+      currentTime = 0;
+      lastTriggeredScene = -1;
+      lastBeatStep = -1;
+      isPlaying = true;
+      document.getElementById("btnPlayPause").textContent = "⏸ 一時停止";
+    }
+
+    clickSoundHint.addEventListener("click", enableSoundAndRestart);
+
+    btnSound.addEventListener("click", () => {
+      initAudio();
+      soundEnabled = !soundEnabled;
+      btnSound.textContent = soundEnabled ? "🔊 音: ON (ナレーション＋ビート)" : "🔇 音: OFF";
+      btnSound.classList.toggle("sound-on", soundEnabled);
+      clickSoundHint.classList.toggle("hidden", soundEnabled);
+      if (!soundEnabled) {
+        stopAllNarration();
+      } else {
+        const idx = SCENES.findIndex(s => currentTime >= s.start && currentTime < s.end);
+        if (idx !== -1) playNarrationForScene(idx, currentTime - SCENES[idx].start);
+      }
+    });
+
+    // 録画機能（9:16 WebM 出力）
+    const btnRecord = document.getElementById("btnRecord");
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    btnRecord.addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        return;
+      }
+      currentTime = 0;
+      lastTriggeredScene = -1;
+      lastBeatStep = -1;
+      isPlaying = true;
+      document.getElementById("btnPlayPause").textContent = "⏸ 一時停止";
+
+      const stream = canvas.captureStream(30);
+      mediaRecorder = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp9" });
+      recordedChunks = [];
+      mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) recordedChunks.push(ev.data); };
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "eminem_dre_hiphop_3d_9x16.webm";
+        a.click();
+        URL.revokeObjectURL(url);
+        btnRecord.classList.remove("recording");
+        btnRecord.textContent = "🎥 9:16 3D映像を録画 (.webm)";
+      };
+      mediaRecorder.start();
+      btnRecord.classList.add("recording");
+      btnRecord.textContent = "⏹ 録画停止＆保存中...";
+    });
+
+    function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min(0.1, (now - lastTimestamp) / 1000);
+      lastTimestamp = now;
+
+      if (isPlaying) {
+        currentTime += dt;
+        if (currentTime >= TOTAL_DURATION) {
+          if (mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+          }
+          currentTime = 0;
+          lastTriggeredScene = -1;
+          lastBeatStep = -1;
+        }
+      }
+
+      updateSceneAt(currentTime);
+      renderer.render(scene, camera);
+
+      progressFill.style.width = `${(currentTime / TOTAL_DURATION) * 100}%`;
+      timeLabel.textContent = `${currentTime.toFixed(1)}s / ${TOTAL_DURATION.toFixed(1)}s`;
+    }
+
+    const isExportMode = new URLSearchParams(location.search).get("export") === "1";
+    if (isExportMode) {
+      document.body.classList.add("export-mode");
+      isPlaying = false;
+    }
+
+    // 外部（Playwright）からフレーム単位で正確に描画するフック
+    window.renderAt = function(t) {
+      currentTime = t;
+      updateSceneAt(t);
+      renderer.render(scene, camera);
+      progressFill.style.width = `${(t / TOTAL_DURATION) * 100}%`;
+      timeLabel.textContent = `${t.toFixed(1)}s / ${TOTAL_DURATION.toFixed(1)}s`;
+    };
+    window.TOTAL_DURATION = TOTAL_DURATION;
+
+    updateSceneAt(0);
+    renderer.render(scene, camera);
+    if (!isExportMode) {
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

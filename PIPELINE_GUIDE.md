@@ -1,6 +1,6 @@
 # ショート動画パイプライン＆3チャンネル管理ガイド
 
-最終整理日: 2026-11-29
+最終整理日: 2026-12-03
 
 このドキュメントは、**「現在稼働している最新の決定版パイプライン」**、**「3つの運営チャンネル別フォルダ」**、および**「過去に作成した旧パイプラインのアーカイブ（バズった時にいつでも復活できる保存場所）」**の一覧です。
 
@@ -37,6 +37,22 @@
 - **動物・ギャップ系台本例**: [script_config_animal_lion.json](file:///c:/Users/RD/dev/short-video-uploader/hiphop_short_builder/script_config_animal_lion.json)
 - **HIPHOPライブ系台本例**: [script_config_final.json](file:///c:/Users/RD/dev/short-video-uploader/hiphop_short_builder/script_config_final.json)
 - **CapCutドラフト→MP4レンダラー**: [export_capcut_to_mp4.py](file:///c:/Users/RD/dev/short-video-uploader/hiphop_short_builder/export_capcut_to_mp4.py)
+
+---
+
+## 2-2. 【新規・現役】Three.js 3Dブロックアニメ自動ビルダー（`roblox_3d_short_builder/` / v7）
+
+元映像を使わず、**Three.js の3Dブロックキャラ（実在ラッパー風）＋ `edge-tts` ナレーション（実測尺自動同期）＋ 90s HIPHOPビート＆SE合成 ＋ Playwright GPUレンダリング ＋ FFmpeg 1080×1920 MP4出力 ＋ サムネイル＆投稿文自動生成**を1コマンドで完結させる新パイプラインです。
+
+- **3Dアニメ全自動ビルダー**: [build_3d_short.py](file:///c:/Users/RD/dev/short-video-uploader/roblox_3d_short_builder/build_3d_short.py)
+  ```powershell
+  cd c:\Users\RD\dev\short-video-uploader\roblox_3d_short_builder
+  python -u build_3d_short.py --config configs/eminem_dre_1997.json
+  ```
+- **使い方・量産ガイド**: [README.md](file:///c:/Users/RD/dev/short-video-uploader/roblox_3d_short_builder/README.md)
+- **第1号サンプル設定（エミネム×Dr.ドレー）**: [eminem_dre_1997.json](file:///c:/Users/RD/dev/short-video-uploader/roblox_3d_short_builder/configs/eminem_dre_1997.json)
+- **3DシーンHTMLテンプレート**: [hiphop_eminem_dre.html](file:///c:/Users/RD/dev/short-video-uploader/roblox_3d_short_builder/scenes/hiphop_eminem_dre.html)
+- **公開済み第1号動画**: [20261203_エミネムを10秒で即決した伝説の夜_3Dアニメ](file:///c:/Users/RD/dev/short-video-uploader/channels/1_hiphopチャート/3_公開済み/20261203_エミネムを10秒で即決した伝説の夜_3Dアニメ)
 
 ---
 

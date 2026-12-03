@@ -1,0 +1,118 @@
+{
+  "project_name": "eminem_dre_1997_3d",
+  "channel": "1_hiphopチャート",
+  "scene_html": "scenes/hiphop_eminem_dre.html",
+  "output_mp4_name": "eminem_dre_shorts.mp4",
+  "output_thumb_name": "thumbnail_eminem_dre.png",
+  "fps": 30,
+  "bpm": 92.0,
+  "tts": {
+    "voice": "ja-JP-NanamiNeural",
+    "rate": "+12%",
+    "pad_sec": 0.15
+  },
+  "top_title": {
+    "line1": "床に捨てられた1枚のデモCD",
+    "line2": "ドレーが10秒で叫んだ「今すぐ探せ！」"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "title": "強フック：ドレーの叫び→床のCD",
+      "narration": "今すぐ、こいつを探し出せ！床に捨てられた一枚のCDが、ヒップホップの歴史を変えた。",
+      "subtitle_html": "<span class=\"red\">「今すぐ、こいつを探し出せ！」</span><br>床に捨てられた1枚のCDが歴史を変えた。",
+      "se": "impact",
+      "beat_mode": "first_2.2s"
+    },
+    {
+      "id": 2,
+      "title": "どん底：デトロイトの無名時代",
+      "narration": "1997年。家賃滞納で追い出された、デトロイトの無名な白人ラッパー。",
+      "subtitle_html": "1997年。家賃滞納で追い出された<br>デトロイトの無名な白人ラッパー。",
+      "se": null,
+      "beat_mode": "off"
+    },
+    {
+      "id": 3,
+      "title": "奇跡の再生：Dr.ドレー",
+      "narration": "社長室の床に転がっていたデモCDを、伝説のプロデューサー、ドクター・ドレーが再生した。",
+      "subtitle_html": "社長室の床に転がっていたデモCDを、<br>伝説の<span class=\"hl\">ドクター・ドレー</span>が再生した。",
+      "se": null,
+      "beat_mode": "after_1.2s"
+    },
+    {
+      "id": 4,
+      "title": "10秒の衝撃：「今すぐ連れてこい！」",
+      "narration": "わずか10秒後。ドレーは目を見開いて叫んだ。今すぐこいつを連れてこい！",
+      "subtitle_html": "わずか10秒後。ドレーは目を見開いて叫んだ。<br><span class=\"red\">「今すぐこいつを連れてこい！」</span>",
+      "se": "impact",
+      "beat_mode": "on"
+    },
+    {
+      "id": 5,
+      "title": "伝説の初対面：全身黄色ジャージ",
+      "narration": "呼び出されたエミネムは着る服がなく、なんと全身真っ黄色のジャージで現れた。",
+      "subtitle_html": "呼び出されたエミネムは着る服がなく、<br><span class=\"hl\">全身真っ黄色のジャージ</span>で現れたｗ",
+      "tsukkomi": "※ドレー「バナナみたいだったｗ」",
+      "se": "funny_pop",
+      "beat_mode": "off"
+    },
+    {
+      "id": 6,
+      "title": "2秒で神曲『My Name Is』誕生",
+      "narration": "だがドレーがビートを流した2秒後。即興で生まれたのが、伝説の名曲、マイ・ネーム・イズ。",
+      "subtitle_html": "だがビートを流した2秒後、<br>即興で生まれたのが伝説の<span class=\"hl\">『My Name Is』</span>。",
+      "se": null,
+      "beat_mode": "on"
+    },
+    {
+      "id": 7,
+      "title": "周囲の猛反対",
+      "narration": "周囲の重役は全員猛反対。白人ラッパーなんて、絶対に売れるわけがない。",
+      "subtitle_html": "周囲の重役は全員猛反対。<br>「白人ラッパーなんて<span class=\"red\">絶対売れない</span>」",
+      "se": null,
+      "beat_mode": "off"
+    },
+    {
+      "id": 8,
+      "title": "名言＆史上最も売れたラッパー誕生",
+      "narration": "ドレーは一蹴した。紫の宇宙人でも関係ない、うまい奴が勝つ。こうして史上最も売れたラッパーが誕生した。",
+      "subtitle_html": "ドレーは一蹴した。<br><span class=\"gold\">「紫の宇宙人でも関係ない。うまい奴が勝つ」</span><br>→ 史上最も売れたラッパー、誕生。",
+      "se": "impact",
+      "beat_mode": "on"
+    }
+  ],
+  "thumbnail": {
+    "capture_scene_id": 8,
+    "capture_offset_sec": 3.7,
+    "pill": "HIPHOP 伝説の実話",
+    "main1": "再生10秒で即決！",
+    "main2": "「今すぐ探せ！」",
+    "sub": "床の1枚のCDから最強ラッパー誕生",
+    "names": "EMINEM × Dr. DRE"
+  },
+  "post": {
+    "titles": [
+      "床に捨てられたCDを再生10秒で即決！エミネムとDr.ドレーの伝説の夜 #Shorts",
+      "Dr.ドレーが再生10秒で「今すぐ探せ！」エミネム誕生の瞬間がヤバすぎた #Shorts",
+      "「白人ラッパーは絶対売れない」全員の反対をDr.ドレーが一蹴した名言 #Shorts"
+    ],
+    "description_lead": "1997年、家賃滞納で追い出されたデトロイトの無名ラッパー・エミネム（Eminem）。社長室の床に転がっていた1枚のデモCD『Slim Shady EP』を、伝説のプロデューサー Dr.ドレー（Dr. Dre）が再生したわずか10秒後、「今すぐこいつを探し出せ！」と叫んだことでHIPHOPの歴史が動きました。",
+    "description_detail": "呼び出されたエミネムは着る服がなく「全身真っ黄色のジャージ」で登場するも、ビートを流した2秒後に即興で名曲『My Name Is』を生み出し、周囲の猛反対をドレーが「紫の宇宙人でも関係ない、うまい奴が勝つ」と一蹴。史上最も売れたラッパーが誕生した実話エピソードを3Dアニメで再現しました。",
+    "artist_info": [
+      "・アーティスト：Eminem（エミネム） / Dr. Dre（ドクター・ドレー）",
+      "・登場楽曲・デモ：『Slim Shady EP』 / 『My Name Is』",
+      "・時代背景：1997〜1998年 デトロイト〜ロサンゼルス（Aftermath / Interscope）"
+    ],
+    "hashtags": "#Eminem #エミネム #DrDre #HIPHOP #ヒップホップ #洋楽 #Shorts",
+    "studio_tags": [
+      "Eminem", "エミネム", "Dr. Dre", "ドクタードレー", "My Name Is",
+      "Slim Shady", "HIPHOP", "ヒップホップ", "洋楽", "ラッパー",
+      "実話", "名言", "3Dアニメ", "ロブロックス風", "Shorts"
+    ],
+    "pinned_comments": [
+      "家賃滞納で追い出されて、ドレーとの初対面に「全身真っ黄色のジャージ」で現れたのに、ビート流した2秒後に『My Name Is』を即興で生み出すエミネムが主人公すぎる…🔥 ドレーの「紫の宇宙人でも関係ない」っていう名言、しびれた人はコメントで教えて👇",
+      "社長室の床に転がっていた1枚のCDをドレーが拾わなかったら、今のHIPHOP史は全く別物になってたと思うと鳥肌…😳 みんなが一番好きなエミネムの曲はどれ？コメント欄で教えて💬"
+    ]
+  }
+}
